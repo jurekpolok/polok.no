@@ -30,9 +30,11 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 ## Edit
 
 - Copy lives in `public/index.html` and `public/en/index.html`. Keep both in step.
-- The sentence and the service slider: the first screen stays pinned for five scroll steps (`.story__mark`, numbered by `--k`). Step 0 is the intro, steps 1 to 4 are the services in order. Each step pairs with one `.phrase__item` in the `<h1>` and one `.panel__item`, and the slider names link to the `.panel__item` ids.
-- The finale card (`.finale`) repeats the essentials in short form. If you change a service, principle or the about text, update its row in the card too.
-- Photo, phone and org number are prepared as HTML comments. Search for `uncomment`.
+- The whole site is one pinned screen with nine scroll steps (`.story__mark`, numbered by `--k`): 0 the intro, 1 to 4 the services, 5 how I work, 6 about, 7 contact, 8 the card. Steps 0 to 7 each pair with one `.panel__item`, in order. The sentence endings in the `<h1>` follow steps 0 to 4, and steps 5 to 8 reuse the last one. Links to a panel id (the slider names, the menu) move the slider to that step.
+- The card (`.finale`) repeats the essentials in short form. If you change a service, principle or the about text, update its line in the card too. The card's contact part is the contact panel itself, moved into place by `site.js`.
+- Icons are Lucide (ISC licence), inlined as SVG. To swap one, copy another icon's paths from lucide.dev into the same `<svg class="icon" viewBox="0 0 24 24">`.
+- Portrait: About shows `assets/img/portrait-placeholder.svg` until the real photo is in. Save the photo with a transparent background as `assets/img/jurek.webp` (about 720 x 920) and point the `<img>` in both pages at it.
+- Phone and org number are prepared as HTML comments. Search for `uncomment`.
 
 ## Deploy
 

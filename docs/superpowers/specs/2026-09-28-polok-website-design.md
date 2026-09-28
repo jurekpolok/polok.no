@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (sections 8 and 9)
+Status: direction A chosen; revised after Jurek's review (sections 8 to 10)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -170,3 +170,23 @@ The knob is a pointer shortcut. The names are ordinary links, and keyboard, scre
 The contact block drops and shrinks into that band from where it stood as a headline. site.js measures the move, because the card is narrower than the page. The other pieces fall in on top, lowest first. Phones keep a full-screen version of the same card.
 
 **Fallbacks.** Without JavaScript the services are simply listed under the slider names, and those names jump to them. Under 521 px tall the page scrolls normally. The finale is the finished card without JavaScript, with reduced motion, or under 600 px tall.
+
+## 10. Revision 4: icons, one slider for the whole site
+
+**Icons.** Every service has an icon on a soft brass tile beside its full name, and every detail line has a small icon. The icons are Lucide, 1.5 px strokes. The principles and the about text get an icon too. In dark mode the tile is a brass tint with a brass icon.
+
+**One slider.** The slider now runs through the whole site: Tjenester (four services), then Slik jobber jeg, Om meg and Kontakt. The separate full-page sections are gone; each is a step of the slider instead. From step 5 the sentence goes back to "En ekstra hånd med IT-en."
+
+**The card, in the same screen.** One step after Kontakt, the business card forms right there:
+
+- The sentence, the slider and the header lift away.
+- The contact text slides from beside the slider into the foot of the card.
+- The rest falls in on top, lowest first.
+
+Scrolling up takes it apart again. PageUp, PageDown, Home and End all land on whole steps.
+
+**Phones.** The part on show sits under the sentence, and the slider rests at the bottom, under the thumb. Every name is at least 24 px tall. Phones under 641 px tall, and any screen under 521 px, get a plain scrolling page instead. Without JavaScript the page is plain too: the slider names become a table of contents, followed by every part.
+
+**Accessibility.** All parts stay in the page for screen readers. Tabbing into a part that isn't on show (the email link, say) moves the slider to it. axe reports nothing in any state, and Lighthouse gives 100 in all four categories on both languages.
+
+**About, with a portrait.** Om meg uses the same type sizes as the services: title, lead and an icon list of example jobs (a migration, a security review, an upgrade, taken from the approved text). The portrait sits on the right, beside the text, and rises into view from its faded foot when About comes on screen. On phones it sits beside the heading, and the examples run on underneath. Until the real photo is added, a brass silhouette stands in for it.

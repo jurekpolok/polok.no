@@ -11,23 +11,11 @@
   const ready = Promise.race([fontsReady, new Promise((resolve) => setTimeout(resolve, 700))]);
   ready.then(() => requestAnimationFrame(() => root.classList.add("is-ready")));
 
-  /* 2. Scroll reveals. They start after the entrance, so the headline always comes first. */
-  const revealer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-in");
-        revealer.unobserve(entry.target);
-      }
-    },
-    { rootMargin: "0px 0px -10% 0px" }
-  );
-  ready.then(() => {
-    setTimeout(() => document.querySelectorAll("[data-reveal], [data-mask]").forEach((el) => revealer.observe(el)), 900);
-  });
-
-  /* 3. The service slider. Each screen of scrolling is one step: the intro, then one service per step.
-        The step on screen sets the ending of the sentence, the knob and the text beside it. */
+  /* 2. The slider. The site is one pinned screen, and each screen of scrolling is one step:
+        0 the intro, 1-4 the services, 5 how I work, 6 about, 7 contact, 8 the card.
+        The step on screen sets the ending of the sentence, the knob and the part beside it. */
+  const story = document.querySelector(".story");
+  const stage = document.querySelector(".story__stage");
   const marks = [...document.querySelectorAll(".story__mark")];
   const endings = [...document.querySelectorAll(".phrase__item")];
   const items = [...document.querySelectorAll(".panel__item")];
@@ -36,13 +24,15 @@
   const rail = document.querySelector(".slider__rail");
   const label = document.querySelector(".slider__label");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const last = marks.length - 1; // the card
   let current = 0;
-  let stopY = []; // where the knob rests: beside the label, then beside each service
+  let stopY = []; // where the knob rests: beside the label, then beside each name
   let dragging = false;
   let aim = 0;
 
   // The screen is pinned only when the steps are laid out (JavaScript on, and the screen tall enough).
   const pinned = () => marks.length > 1 && marks[1].offsetParent !== null;
+  const clampTo = (list, step) => Math.min(step, list.length - 1);
 
   // Only the outgoing and incoming items animate; the others jump out of sight.
   const roll = (list, next, prev) => {
@@ -52,7 +42,7 @@
     });
   };
 
-  const placeKnob = (y = stopY[current]) => {
+  const placeKnob = (y = stopY[clampTo(stopY, current)]) => {
     if (!rail || y === undefined) return;
     const len = stopY[stopY.length - 1] - stopY[0];
     rail.style.setProperty("--y", `${y}px`);
@@ -72,21 +62,22 @@
   };
 
   const show = (next) => {
-    if (next === current || !endings[next]) return;
-    roll(endings, next, current);
-    roll(items, next - 1, current - 1);
+    if (next === current) return;
+    roll(endings, clampTo(endings, next), clampTo(endings, current));
+    roll(items, clampTo(items, next), clampTo(items, current));
     stops.forEach((stop, i) => {
       if (i === next - 1) stop.setAttribute("aria-current", "true");
       else stop.removeAttribute("aria-current");
     });
+    if (story) story.classList.toggle("is-card", next === last);
     current = next;
     if (!dragging) placeKnob();
   };
 
-  const goTo = (step) => {
+  const goTo = (step, instant) => {
     const mark = marks[step];
     if (!mark) return;
-    window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY, behavior: calm.matches ? "instant" : "smooth" });
+    window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY, behavior: instant || calm.matches ? "instant" : "smooth" });
   };
 
   if (marks.length && endings.length) {
@@ -102,16 +93,33 @@
     marks.forEach((mark) => watcher.observe(mark));
   }
 
-  // A service name moves the slider to that service.
-  stops.forEach((stop, i) => {
-    stop.addEventListener("click", (event) => {
-      if (!pinned()) return;
+  // Links to a part (the slider names, the menu) move the slider to that part.
+  const stepOf = (hash) => items.findIndex((item) => item.id && `#${item.id}` === hash);
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const step = stepOf(link.getAttribute("href"));
+      if (step < 0 || !pinned()) return;
       event.preventDefault();
-      goTo(i + 1);
+      goTo(step);
     });
   });
 
-  // Hold the knob (or the rail) and drag: the knob follows, and the page steps to the nearest service.
+  // Tabbing into a part that is not on show (the email link, say) moves the slider to it.
+  const panel = document.querySelector(".panel");
+  if (panel) {
+    panel.addEventListener("focusin", (event) => {
+      const step = items.indexOf(event.target.closest(".panel__item"));
+      if (step >= 0 && step !== clampTo(items, current) && pinned()) goTo(step);
+    });
+  }
+
+  // Arriving with a part in the address (#kontakt): go to its step.
+  ready.then(() => {
+    const step = stepOf(window.location.hash);
+    if (step > 0 && pinned()) goTo(step, true);
+  });
+
+  // Hold the knob (or the rail) and drag: the knob follows, and the page steps to the nearest name.
   if (slider && rail) {
     const nearest = (y) => stopY.reduce((best, stopAt, i) => (Math.abs(stopAt - y) < Math.abs(stopY[best] - y) ? i : best), 0);
     const drag = (event) => {
@@ -133,7 +141,7 @@
       if (!pinned() || !stopY.length) return;
       event.preventDefault();
       dragging = true;
-      aim = current;
+      aim = clampTo(stopY, current);
       rail.setPointerCapture(event.pointerId);
       slider.classList.add("is-dragging");
       drag(event);
@@ -148,23 +156,10 @@
     ready.then(measure);
   }
 
-  // Arriving with a service in the address (#sikkerhet): go to its step.
-  ready.then(() => {
-    const i = items.findIndex((item) => `#${item.id}` === window.location.hash);
-    if (i >= 0 && pinned()) window.scrollTo({ top: marks[i + 1].getBoundingClientRect().top + window.scrollY, behavior: "instant" });
-  });
-
-  /* 4. The finale: one more step at the bottom and everything falls into one card. Scrolling up takes it apart.
-        Before that step the contact part stands where every headline stands, at headline size. */
-  const finale = document.querySelector(".finale");
-  const cardMark = document.querySelector("[data-card-mark]");
-  const stage = document.querySelector(".finale__stage");
-  const contact = document.querySelector(".finale__contact");
-  const anchor = document.querySelector(".finale__anchor");
-  const cardTitle = document.querySelector(".finale__title");
-  const pageTitle = document.querySelector(".section__title");
-
-  // Layout positions ignore transforms, so the card position and the headline position are measured alike.
+  /* 3. The card. On the last step the contact part moves from beside the slider into the foot of the card.
+        Layout positions ignore transforms, so both places are measured alike. */
+  const contact = document.querySelector(".panel__item--contact");
+  const slot = document.querySelector(".finale__slot");
   const offset = (el) => {
     let x = 0;
     let y = 0;
@@ -174,29 +169,22 @@
     }
     return [x, y];
   };
-  const lift = () => {
-    if (!contact || !anchor) return;
+  const land = () => {
+    if (!contact || !slot) return;
+    slot.style.height = `${contact.offsetHeight}px`;
     const [cx, cy] = offset(contact);
-    const [ax, ay] = offset(anchor);
-    const scale = pageTitle && cardTitle ? parseFloat(getComputedStyle(pageTitle).fontSize) / parseFloat(getComputedStyle(cardTitle).fontSize) : 1;
-    contact.style.setProperty("--lift-x", `${ax - cx}px`);
-    contact.style.setProperty("--lift-y", `${ay - cy}px`);
-    contact.style.setProperty("--lift-s", scale.toFixed(4));
+    const [sx, sy] = offset(slot);
+    contact.style.setProperty("--to-x", `${sx - cx}px`);
+    contact.style.setProperty("--to-y", `${sy - cy}px`);
   };
   if (stage && contact && "ResizeObserver" in window) {
-    const watchSize = new ResizeObserver(lift);
+    const watchSize = new ResizeObserver(land);
     watchSize.observe(stage);
     watchSize.observe(contact);
   }
-  ready.then(lift);
+  ready.then(land);
 
-  if (finale && cardMark) {
-    new IntersectionObserver(([entry]) => finale.classList.toggle("is-card", entry.isIntersecting), {
-      rootMargin: "-50% 0px -49% 0px",
-    }).observe(cardMark);
-  }
-
-  /* 5. Copy the email address. */
+  /* 4. Copy the email address. */
   const status = document.querySelector("[data-copy-status]");
   document.querySelectorAll("[data-copy]").forEach((button) => {
     if (!navigator.clipboard) return;

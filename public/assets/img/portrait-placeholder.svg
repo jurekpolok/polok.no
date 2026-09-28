@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 920" width="720" height="920">
+  <!-- Stand-in for the portrait: a soft brass silhouette that fades out at the foot, like the real photo will. -->
+  <defs>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="920">
+      <stop offset="0.7" stop-color="#e8d8b4" stop-opacity="1"/>
+      <stop offset="1" stop-color="#e8d8b4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#fade)">
+    <circle cx="380" cy="250" r="150"/>
+    <path d="M80 920c0-230 130-420 300-420s300 190 300 420z"/>
+  </g>
+</svg>

@@ -61,6 +61,8 @@
   --btn-bg: var(--ink);
   --btn-bg-hover: var(--ink-2);
   --btn-text: var(--ink-paper);
+  --tile-bg: var(--brass-soft); /* site: icon tiles */
+  --tile-ink: var(--ink-2);
 
   /* Layout */
   --max-w: 1200px;
@@ -85,6 +87,8 @@
     --btn-bg: var(--ink-paper);
     --btn-bg-hover: var(--ink-paper-2);
     --btn-text: var(--ink);
+    --tile-bg: rgba(201, 169, 110, 0.16);
+    --tile-ink: var(--brass);
     color-scheme: dark;
   }
 }
@@ -100,6 +104,8 @@
   --btn-bg: var(--ink-paper);
   --btn-bg-hover: var(--ink-paper-2);
   --btn-text: var(--ink);
+  --tile-bg: rgba(201, 169, 110, 0.16);
+  --tile-ink: var(--brass);
   color-scheme: dark;
 }
 
@@ -356,33 +362,20 @@ svg {
   transform: translate(2px, -2px);
 }
 
-/* ---------- Pages: one screen at a time ---------- */
+/* ---------- The site: one pinned screen ---------- */
 
-/* site: scrolling always comes to rest on a whole screen, and a quick swipe never skips one. */
+/* site: scrolling always comes to rest on a whole step, and a quick swipe never skips one. */
 .snap {
   scroll-snap-type: y mandatory;
 }
 
-.header,
-.page {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.page {
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-/* ---------- Story: the sentence and the service slider ---------- */
-
 .story {
   /* The headline follows the page width, and the screen height so a short laptop keeps room for the slider. */
-  --title-size: clamp(30px, min((min(100vw, var(--max-w)) - 2 * var(--gutter)) * 0.113, 9svh), 84px);
+  --title-size: clamp(30px, min((min(100vw, var(--max-w)) - 2 * var(--gutter)) * 0.113, 8.4svh), 80px);
   position: relative;
 }
 
-/* One invisible step per screen of scrolling: the intro, then each service. */
+/* One invisible step per screen of scrolling: the intro, the four services, how I work, about, contact, the card. */
 .story__mark {
   display: none;
 }
@@ -393,9 +386,9 @@ svg {
 
 .story__wrap {
   display: grid;
-  padding-top: clamp(8px, 3svh, 40px);
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
+  padding-top: clamp(8px, 2.4svh, 36px);
 }
 
 /* "En ekstra hånd med" is 8.6em wide and must stay on one line. */
@@ -447,22 +440,24 @@ svg {
 .story__lead {
   grid-column: 1 / span 8;
   max-width: 36ch;
-  margin-top: clamp(14px, 2.6svh, 28px);
+  margin-top: clamp(12px, 2.2svh, 26px);
   color: var(--text-2);
-  font-size: clamp(18px, min(1.9vw, 3.4svh), 26px);
+  font-size: clamp(18px, min(1.8vw, 3.2svh), 25px);
   line-height: 1.45;
   text-wrap: pretty;
 }
 
-/* Services: a vertical slider, and the chosen service beside it. */
-.services {
+/* The deck: the slider on the left, the part it points at beside it. */
+.deck {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
   align-items: start;
-  margin-top: clamp(28px, 6svh, 72px);
+  margin-top: clamp(20px, 4.4svh, 64px);
 }
+
+/* ---------- The slider ---------- */
 
 .slider {
   --rail-w: 40px;
@@ -479,14 +474,19 @@ svg {
 }
 
 .slider__stops {
-  margin-top: clamp(6px, 1.4svh, 14px);
+  margin-top: clamp(4px, 1svh, 12px);
+}
+
+.slider__stops--more {
+  margin-top: clamp(8px, 2.2svh, 24px);
 }
 
 .slider__stop {
-  display: inline-block;
-  padding-block: clamp(3px, 0.8svh, 8px);
+  display: block;
+  width: fit-content;
+  padding-block: clamp(2px, 0.6svh, 6px);
   color: var(--text-2);
-  font-size: clamp(24px, min(2.6vw, 4.6svh), 38px);
+  font-size: clamp(18px, min(2.2vw, 3.4svh), 32px);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -555,223 +555,201 @@ svg {
   cursor: grabbing;
 }
 
-/* The chosen service. Without JavaScript all four are simply listed. */
+/* ---------- The panel: what the slider points at. Without JavaScript every part is simply listed. ---------- */
+
 .panel {
-  grid-column: 6 / -1;
+  grid-column: 5 / -1;
   display: grid;
-  gap: 40px;
+  gap: 48px;
 }
 
 .panel__item {
+  position: relative;
   transition: opacity 360ms var(--ease-out), transform 560ms var(--ease-out);
 }
 
+/* On large screens the lead already stands under the sentence. */
+.panel__item--intro {
+  display: none;
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 18px);
+}
+
+/* Icons sit on a soft brass tile. */
+.panel__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tile, clamp(44px, 7svh, 60px));
+  height: var(--tile, clamp(44px, 7svh, 60px));
+  border-radius: 14px;
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+}
+
+.panel__icon .icon {
+  width: 50%;
+  height: 50%;
+}
+
+.panel__icon--small {
+  --tile: clamp(34px, 5svh, 44px);
+  border-radius: 11px;
+}
+
 .panel__title {
-  margin-bottom: 10px;
-  font-size: clamp(22px, 2.2vw, 30px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: clamp(22px, min(2.2vw, 4svh), 32px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.panel__title--section {
+  margin-bottom: clamp(12px, 2.4svh, 24px);
 }
 
 .panel__lead {
-  max-width: 30ch;
+  max-width: 32ch;
+  margin-top: clamp(12px, 2.2svh, 24px);
   color: var(--text);
-  font-size: clamp(20px, min(2vw, 3.6svh), 28px);
-  line-height: 1.4;
+  font-size: clamp(18px, min(1.8vw, 3.2svh), 25px);
+  line-height: 1.42;
   text-wrap: pretty;
+}
+
+.panel__item--intro .panel__lead {
+  margin-top: 0;
+  color: var(--text-2);
 }
 
 .panel__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gap);
-  margin-top: clamp(16px, 3svh, 32px);
-  font-size: clamp(16px, min(1.3vw, 2.6svh), 19px);
+  margin-top: clamp(14px, 2.6svh, 30px);
+  color: var(--text-2);
+  font-size: clamp(15px, min(1.3vw, 2.5svh), 18px);
+  line-height: 1.4;
 }
 
 .panel__list li {
-  padding-block: clamp(8px, 1.4svh, 12px);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-block: clamp(7px, 1.3svh, 12px);
   border-top: 1px solid var(--line);
 }
 
-/* With JavaScript and room, the first screen, header included, is pinned: five steps of scrolling move the slider through the services. */
-@media (min-height: 521px) {
-  .js .story {
-    height: 500vh;
-    height: 500svh;
-  }
-
-  .js .story__mark {
-    position: absolute;
-    top: calc(var(--k) * 100vh);
-    top: calc(var(--k) * 100svh);
-    left: 0;
-    display: block;
-    width: 1px;
-    height: 100vh;
-    height: 100svh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  .js .story__stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-  }
-
-  .js .slider {
-    padding-left: var(--rail-w);
-  }
-
-  .js .slider__rail {
-    display: block;
-  }
-
-  .js .panel {
-    gap: 0;
-    /* Level with the first service in the slider. */
-    margin-top: calc(15px * 1.4 + clamp(6px, 1.4svh, 14px));
-  }
-
-  .js .panel__item {
-    grid-area: 1 / 1;
-  }
-
-  .js .panel__item[data-pos="above"],
-  .js .panel__item[data-pos="below"] {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .js .panel__item[data-pos="above"] {
-    transform: translateY(-32px);
-  }
-
-  .js .panel__item[data-pos="below"] {
-    transform: translateY(32px);
-  }
-
-  .js .panel__item.is-instant {
-    transition: none;
-  }
-
-  /* The slider already names the service. */
-  .js .panel__title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+.panel__list .icon {
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: 0.12em;
+  color: var(--text);
 }
 
-/* ---------- Sections ---------- */
+/* How I work: three principles, each with its icon. */
+.principles {
+  display: grid;
+  gap: clamp(12px, 2.4svh, 26px);
+}
+
+.principle {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 1.4vw, 18px);
+}
+
+.principle__title {
+  font-size: clamp(18px, min(1.7vw, 3svh), 24px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.principle p {
+  max-width: 44ch;
+  margin-top: 4px;
+  font-size: clamp(15px, min(1.3vw, 2.5svh), 18px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Headings of the about and contact parts. */
+.panel__heading {
+  font-size: clamp(26px, min(2.8vw, 5svh), 40px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* About: what I do on the left, the portrait on the right. The type matches the services. */
+.about {
+  display: grid;
+  grid-template-areas: "text photo" "list photo";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+.about__text {
+  grid-area: text;
+}
+
+.about__list {
+  grid-area: list;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.about__photo {
+  grid-area: photo;
+  margin: 0;
+}
+
+.about__photo img {
+  display: block;
+  width: auto;
+  height: min(460px, 50svh);
+  clip-path: inset(0 0 0 0);
+  transform-origin: 50% 100%;
+}
+
+/* Contact: this block is also the foot of the card, so it sits above the card when the card forms. */
+.panel__item--contact {
+  z-index: 3;
+}
+
+.panel__item--contact .contact__lead {
+  max-width: 40ch;
+  margin-top: 10px;
+  font-size: clamp(16px, min(1.3vw, 2.4svh), 18px);
+}
+
+.panel__item--contact .contact__row {
+  margin-top: clamp(12px, 2.4svh, 24px);
+}
+
+.panel .email {
+  font-size: clamp(26px, min(2.8vw, 5svh), 40px);
+}
+
+/* ---------- Contact parts (shared with the concept prototypes) ---------- */
 
 .section {
-  padding-block: var(--page-top) clamp(48px, 8svh, 96px);
+  padding-block: clamp(72px, 9vw, 120px) clamp(80px, 10vw, 136px);
   /* The divider is a hairline on the text column, not across the whole screen. */
   background: linear-gradient(var(--line), var(--line)) center top / min(calc(100% - 2 * var(--gutter)), calc(var(--max-w) - 2 * var(--gutter))) 1px no-repeat;
 }
 
-/* A whole screen needs no divider: it would sit on the top edge of the screen. */
-.page.section {
-  background: none;
-}
-
-/* One size for every section heading. */
 .section__title {
   font-size: clamp(30px, min(4.6vw, 7svh), 60px);
   line-height: 1.05;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-
-/* How I work: three principles as rows, each under a brass rule that draws in */
-
-.principles {
-  margin-top: clamp(28px, 6svh, 72px);
-}
-
-.principle {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  align-items: baseline;
-  padding-block: clamp(18px, 3svh, 28px) clamp(22px, 4svh, 36px);
-  border-top: 1px solid var(--line);
-}
-
-.principle::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--accent);
-  transform-origin: left;
-}
-
-.principle__title {
-  grid-column: 1 / span 5;
-  font-size: clamp(22px, 2.2vw, 28px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.principle p {
-  grid-column: 6 / span 7;
-  max-width: 40ch;
-  font-size: 19px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-/* About */
-
-.about__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-}
-
-.about__title,
-.about__body {
-  grid-column: 1 / span 8;
-}
-
-.about__body {
-  display: grid;
-  gap: 20px;
-  max-width: 34em;
-  margin-top: clamp(24px, 5svh, 40px);
-  font-size: 19px;
-  line-height: 1.6;
-}
-
-/* Portrait slot, used once a real photo is added (see the comment in the HTML). */
-.about__photo {
-  grid-column: 10 / span 3;
-  grid-row: 1 / span 2;
-  align-self: start;
-}
-
-.about__photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 4px;
-  filter: saturate(0.85);
-}
-
-/* Contact */
 
 .contact {
   padding-bottom: clamp(64px, 8vw, 104px);
@@ -833,19 +811,6 @@ svg {
   display: none;
 }
 
-/* Optional phone link (commented out in the HTML until there is a number). */
-.phone {
-  color: var(--text);
-  font-size: 20px;
-  font-weight: 500;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--line);
-}
-
-.phone:hover {
-  text-decoration-color: var(--accent);
-}
-
 .copy:hover {
   border-color: var(--text-3);
 }
@@ -868,7 +833,18 @@ svg {
   display: block;
 }
 
-/* Footer (used by the concept prototypes) */
+/* Optional phone link (commented out in the HTML until there is a number). */
+.phone {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 500;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+
+.phone:hover {
+  text-decoration-color: var(--accent);
+}
 
 .footer {
   border-top: 1px solid var(--line);
@@ -894,64 +870,43 @@ svg {
   text-decoration-color: var(--accent);
 }
 
+/* ---------- The card everything falls into ---------- */
 
-/* ---------- Finale: the last screen, and the card everything falls into ---------- */
-
+/* Without the pinned screen the parts above already say it all, so there is no card. */
 .finale {
-  --card-top: clamp(8px, 2svh, 24px);
-  --card-pad: clamp(16px, 3.5svh, 48px);
-  --base-h: 56px;
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.finale__mark {
   display: none;
-}
-
-.finale__stage {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
+  --card-top: clamp(8px, 2svh, 24px);
+  --card-pad: clamp(12px, 2.4svh, 24px);
+  --base-h: 44px;
 }
 
 .finale__wrap {
   position: relative;
   display: flex;
-  flex: 1;
   flex-direction: column;
+  height: 100%;
   padding-top: var(--card-top);
-}
-
-/* Where the contact heading stands before the card forms: the same place as every other headline. */
-.finale__anchor {
-  position: absolute;
-  top: var(--page-top);
-  left: var(--gutter);
 }
 
 .finale__place {
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-height: 0;
 }
 
-.finale__card {
+.finale__box {
   position: relative;
   isolation: isolate;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: clamp(16px, 3svh, 40px);
+  gap: clamp(10px, 2svh, 32px);
   padding-block: var(--card-pad);
 }
 
-/* On phones the card's edge sits in the page gutter, so the text inside keeps its place. */
-.finale__card::before {
+/* On phones the card's edge sits in the page gutter, so the contact text keeps its left edge. */
+.finale__box::before {
   content: "";
   position: absolute;
   inset: 0 calc(8px - var(--gutter));
@@ -963,7 +918,7 @@ svg {
 
 .finale__brand svg {
   width: auto;
-  height: 26px;
+  height: 22px;
   color: var(--text);
 }
 
@@ -972,7 +927,7 @@ svg {
 }
 
 .finale__sentence {
-  margin-top: clamp(10px, 2.4svh, 32px);
+  margin-top: clamp(8px, 2svh, 32px);
   color: var(--text);
   font-size: clamp(24px, min(3.4vw, 6svh), 52px);
   font-weight: 500;
@@ -982,9 +937,9 @@ svg {
 }
 
 .finale__name {
-  margin-top: clamp(10px, 2.4svh, 32px);
+  margin-top: clamp(8px, 2svh, 32px);
   color: var(--text);
-  font-size: clamp(16px, 1.5vw, 21px);
+  font-size: clamp(16px, min(1.6vw, 2.8svh), 22px);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -997,12 +952,12 @@ svg {
 }
 
 .finale__group + .finale__group {
-  margin-top: clamp(12px, 3svh, 32px);
+  margin-top: clamp(10px, 2.6svh, 32px);
 }
 
 .finale__label {
   color: var(--text-2);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -1010,37 +965,28 @@ svg {
 .finale__list {
   margin-top: 4px;
   color: var(--text);
-  font-size: clamp(15px, min(1.3vw, 2.8svh), 19px);
+  font-size: clamp(15px, min(1.5vw, 3svh), 21px);
   line-height: 1.5;
+}
+
+/* Phones: the lists run on, a middle dot between parts. */
+.finale__list li {
+  display: inline;
+}
+
+.finale__list li:not(:last-child)::after {
+  content: "·";
+  margin-inline: 0.4em;
+  color: var(--text-3);
 }
 
 .finale__rule {
   display: none;
 }
 
-.finale__contact {
+/* Where the contact block lands. site.js gives it the block's height. */
+.finale__slot {
   margin-top: auto;
-}
-
-/* A section heading until the card forms; in the card it is smaller, and site.js scales it up to match. */
-.finale__title {
-  font-size: clamp(30px, min(4.6vw, 7svh), 60px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.finale__contact .contact__lead {
-  margin-top: 10px;
-  font-size: 16px;
-}
-
-.finale__contact .contact__row {
-  margin-top: clamp(10px, 2.4svh, 24px);
-}
-
-.finale .email {
-  font-size: clamp(28px, min(5vw, 6svh), 64px);
 }
 
 .finale__base {
@@ -1049,19 +995,24 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 0 24px;
-  min-height: var(--base-h);
+  height: var(--base-h);
   font-size: 14px;
 }
 
 /* Desktop: a business card, centred, with everything in one place. */
 @media (min-width: 900px) {
+  .finale {
+    --card-pad: clamp(24px, 5svh, 56px);
+    --base-h: 56px;
+  }
+
   .finale__place {
     flex-direction: row;
     align-items: center;
     justify-content: center;
   }
 
-  .finale__card {
+  .finale__box {
     display: grid;
     flex: none;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -1070,12 +1021,16 @@ svg {
     width: min(1040px, 100%, (100vh - var(--base-h) - 2 * var(--card-top)) * 1.6);
     width: min(1040px, 100%, (100svh - var(--base-h) - 2 * var(--card-top)) * 1.6);
     aspect-ratio: 1.6;
-    padding: clamp(24px, 5svh, 56px) clamp(28px, 4.4vw, 64px);
+    padding: var(--card-pad) clamp(28px, 4.4vw, 64px);
   }
 
-  .finale__card::before {
+  .finale__box::before {
     inset: 0;
     border-radius: 8px;
+  }
+
+  .finale__brand svg {
+    height: clamp(22px, 3.4svh, 30px);
   }
 
   .finale__who {
@@ -1084,6 +1039,18 @@ svg {
 
   .finale__what {
     grid-area: 1 / 2;
+  }
+
+  .finale__label {
+    font-size: 15px;
+  }
+
+  .finale__list li {
+    display: list-item;
+  }
+
+  .finale__list li:not(:last-child)::after {
+    content: none;
   }
 
   .finale__rule {
@@ -1095,37 +1062,142 @@ svg {
     background: var(--line);
   }
 
-  .finale__contact {
+  .finale__slot {
     grid-area: 3 / 1 / 4 / -1;
     margin-top: 0;
   }
+}
 
-  .finale__title {
-    font-size: clamp(24px, min(2.8vw, 5svh), 40px);
+/* ---------- Pinned: JavaScript on and the screen tall enough (phones need a little more height) ---------- */
+
+@media (min-width: 900px) and (min-height: 521px), (max-width: 899px) and (min-height: 641px) {
+  .js .story {
+    height: 900vh;
+    height: 900svh;
   }
 
-  .finale__contact .contact__lead {
-    font-size: clamp(15px, min(1.3vw, 2.4svh), 18px);
+  .js .story__mark {
+    position: absolute;
+    top: calc(var(--k) * 100vh);
+    top: calc(var(--k) * 100svh);
+    left: 0;
+    display: block;
+    width: 1px;
+    height: 100vh;
+    height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
-  .finale .email {
-    font-size: clamp(24px, min(2.8vw, 5svh), 40px);
+  .js .story__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    overflow: clip;
   }
 
-  .finale__brand svg {
-    height: clamp(22px, 3.4svh, 30px);
+  .js .slider {
+    padding-left: var(--rail-w);
   }
 
-  .finale__name {
-    font-size: clamp(17px, min(1.6vw, 2.8svh), 22px);
+  .js .slider__rail {
+    display: block;
   }
 
-  .finale__label {
-    font-size: 15px;
+  .js .panel {
+    gap: 0;
+    /* Level with the first name in the slider. */
+    margin-top: calc(15px * 1.4 + clamp(4px, 1svh, 12px));
   }
 
-  .finale__list {
-    font-size: clamp(16px, min(1.5vw, 3svh), 21px);
+  .js .panel__item {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  /* Parts not on show stay readable for screen readers; site.js moves the slider when one takes keyboard focus. */
+  .js .panel__item[data-pos="above"],
+  .js .panel__item[data-pos="below"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .js .panel__item[data-pos="above"] {
+    transform: translateY(-32px);
+  }
+
+  .js .panel__item[data-pos="below"] {
+    transform: translateY(32px);
+  }
+
+  .js .panel__item.is-instant {
+    transition: none;
+  }
+
+  .js .panel__item--about:not([data-pos="current"]) .about__photo img {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(40px) scale(1.04);
+  }
+
+  .js .finale {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 900ms;
+  }
+
+  .js .story.is-card .finale {
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  /* Before the last step the card's parts wait above the screen. */
+  .js .finale__row {
+    transform: translateY(-100vh);
+    transform: translateY(-100svh);
+  }
+
+  .js .finale__box::before,
+  .js .finale__rule,
+  .js .finale__base {
+    opacity: 0;
+  }
+
+  .js .finale__box::before {
+    transform: scale(1.03);
+  }
+
+  /* The last step: the screen lifts away, the contact part moves into the foot of the card,
+     the card's edge forms and the rest falls in on top, lowest first. */
+  .js .story.is-card .story__stage > .header,
+  .js .story.is-card .story__title,
+  .js .story.is-card .story__lead,
+  .js .story.is-card .slider {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+
+  .js .story.is-card .panel__item--contact {
+    transform: translate(var(--to-x, 0px), var(--to-y, 0px));
+  }
+
+  .js .story.is-card .finale__row,
+  .js .story.is-card .finale__box::before {
+    transform: none;
+  }
+
+  .js .story.is-card .finale__box::before,
+  .js .story.is-card .finale__rule,
+  .js .story.is-card .finale__base {
+    opacity: 1;
   }
 }
 
@@ -1145,14 +1217,18 @@ svg {
     margin-left: auto;
   }
 
-  /* Phones: the slider sits above the chosen service. */
-  .story__lead {
-    grid-column: 1 / -1;
-    font-size: clamp(17px, 2.8svh, 19px);
+  /* Twelve columns carry 352px of gaps, wider than a small phone: one column here. */
+  .story__wrap,
+  .deck {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .services {
-    margin-top: clamp(14px, 3.5svh, 40px);
+  .story__lead {
+    grid-column: 1 / -1;
+  }
+
+  .deck {
+    row-gap: 40px;
   }
 
   .slider,
@@ -1161,108 +1237,178 @@ svg {
   }
 
   .slider {
-    --rail-w: 34px;
+    --rail-w: 32px;
   }
 
+  /* At least 24px tall, so every name is easy to tap. */
   .slider__stop {
-    padding-block: clamp(2px, 0.6svh, 6px);
-    font-size: clamp(21px, 3.6svh, 26px);
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    padding-block: clamp(1px, 0.2svh, 3px);
+    font-size: clamp(15px, 2.6svh, 19px);
   }
 
-  .js .panel {
-    margin-top: clamp(14px, 2.6svh, 28px);
+  .slider__stops--more {
+    margin-top: clamp(6px, 1.6svh, 14px);
+  }
+
+  .story__stage {
+    padding-bottom: clamp(12px, 2.4svh, 24px);
+  }
+
+  .panel__icon {
+    --tile: clamp(34px, 5.6svh, 44px);
+    border-radius: 11px;
+  }
+
+  /* The principles carry a plain icon here, so their text gets the full width. */
+  .panel__icon--small {
+    --tile: 20px;
+    margin-top: 1px;
+    border-radius: 0;
+    background: none;
+  }
+
+  .panel__icon--small .icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  .principle {
+    gap: 10px;
+  }
+
+  .principles {
+    gap: clamp(8px, 1.6svh, 14px);
+  }
+
+
+  .panel__title {
+    font-size: clamp(19px, 3.4svh, 24px);
   }
 
   .panel__lead {
     max-width: none;
-    font-size: 18px;
+    margin-top: clamp(8px, 1.6svh, 14px);
+    font-size: clamp(16px, 2.7svh, 19px);
   }
 
-  /* The details run on in one paragraph, so a service still fits one screen. */
   .panel__list {
-    display: block;
-    margin-top: 10px;
-    color: var(--text-2);
-    font-size: 16px;
-    line-height: 1.5;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: clamp(8px, 1.6svh, 16px);
+    font-size: clamp(14px, 2.3svh, 16px);
   }
 
   .panel__list li {
-    display: inline;
-    padding: 0;
-    border: 0;
-  }
-
-  .panel__list li:not(:last-child)::after {
-    content: "·";
-    margin-inline: 0.4em;
-    color: var(--text-3);
-  }
-
-  .principle {
-    display: block;
-    padding-block: 16px 20px;
+    gap: 8px;
+    padding-block: clamp(2px, 0.5svh, 6px);
+    border-top: 0;
   }
 
   .principle__title {
-    margin-bottom: 6px;
+    font-size: clamp(16px, 2.7svh, 19px);
   }
 
   .principle p {
-    font-size: 17px;
+    margin-top: 2px;
+    font-size: clamp(14px, 2.3svh, 16px);
+    line-height: 1.4;
   }
 
-  /* Twelve columns carry 352px of gaps, wider than a small phone: one column here. */
-  .about__grid {
-    grid-template-columns: minmax(0, 1fr);
+  .panel__heading {
+    font-size: clamp(24px, 4.2svh, 30px);
   }
 
-  .about__title,
-  .about__body,
-  .about__photo {
-    grid-column: 1 / -1;
+  /* Phones: the portrait sits beside the text, and the examples run on underneath. */
+  .about {
+    grid-template-areas: "text photo" "list list";
+    grid-template-columns: minmax(0, 1fr) 27%;
+    column-gap: 12px;
   }
 
-  .about__photo {
-    grid-row: auto;
-    max-width: 280px;
-    margin-bottom: 40px;
+  .about__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
   }
 
-  .finale {
-    --card-pad: clamp(12px, 2.4svh, 24px);
-    --base-h: 44px;
+  .about__list li {
+    display: inline-flex;
   }
 
-  .finale__brand svg {
-    height: 22px;
+  .about__photo img {
+    width: 100%;
+    height: auto;
   }
 
-  .finale__label {
-    font-size: 13px;
+  .panel .email {
+    font-size: clamp(24px, 4.2svh, 28px);
   }
 
-  .finale__list li {
-    display: inline;
-  }
-
-  .finale__list li:not(:last-child)::after {
-    content: "·";
-    margin-inline: 0.4em;
-    color: var(--text-3);
+  .panel__item--contact .contact__lead {
+    font-size: clamp(15px, 2.5svh, 17px);
   }
 }
 
-/* Too short for one screen per page (a phone on its side): an ordinary scrolling page. */
+/* Phones, pinned: the part on show sits under the sentence and the slider rests at the bottom, under the thumb. */
+@media (max-width: 899px) and (min-height: 641px) {
+  /* The lead moves into the panel, where it is the first step. */
+  .js .story__lead {
+    display: none;
+  }
+
+  .js .panel__item--intro {
+    display: block;
+  }
+
+  /* The slider already names it, right under the thumb. */
+  .js .panel__title--section {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .js .story__stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .js .story__wrap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .js .deck {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0;
+    margin-top: clamp(12px, 2.4svh, 24px);
+  }
+
+  .js .panel {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .js .slider {
+    order: 2;
+    margin-top: auto;
+    padding-top: clamp(10px, 2svh, 20px);
+  }
+}
+
+/* Too short for one screen per step (a phone on its side): an ordinary scrolling page. */
 @media (max-height: 520px) {
   .snap {
     scroll-snap-type: none;
-  }
-
-  .page,
-  .finale,
-  .finale__stage {
-    min-height: 0;
   }
 }
 
@@ -1273,7 +1419,7 @@ svg {
     scroll-behavior: smooth;
   }
 
-  /* Entrance: header, headline lines, then the lead and the services. Waits for the brand font. */
+  /* Entrance: header, headline lines, then the lead and the slider. Waits for the brand font. */
   .js [data-hero] {
     opacity: 0;
     transform: translateY(12px);
@@ -1287,16 +1433,6 @@ svg {
     display: inline-block;
     transform: scale(0);
     transform-origin: 50% 85%;
-  }
-
-  .js [data-mask].is-in .line__inner {
-    transform: none;
-    transition: transform 900ms var(--ease-out);
-  }
-
-  .js [data-mask].is-in .line .dot {
-    transform: none;
-    transition: transform 500ms var(--ease-out) 650ms;
   }
 
   .js.is-ready [data-hero] {
@@ -1316,126 +1452,67 @@ svg {
     transform: none;
     transition: transform 500ms var(--ease-out) 900ms;
   }
-
-  /* Scroll reveals */
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 90ms);
-  }
-
-  .js [data-reveal].is-in {
-    opacity: 1;
-    transform: none;
-  }
-
-  .js .principles:not(.is-in) .principle::before {
-    transform: scaleX(0);
-  }
-
-  .js .principle::before {
-    transition: transform 900ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 180ms + 200ms);
-  }
 }
 
-/* With motion and room to spare, the last screen holds still for one more step while the card forms.
-   Without either, the card is simply the last screen. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
-  .js .finale {
-    height: 200vh;
-    height: 200svh;
-    scroll-snap-align: none;
+/* Motion for the card step, placed after the entrance rules so the lift wins over them. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 521px), (prefers-reduced-motion: no-preference) and (max-width: 899px) and (min-height: 641px) {
+  .js .story__stage > .header,
+  .js .story__title,
+  .js.is-ready .story__lead,
+  .js.is-ready .slider {
+    transition: opacity 420ms var(--ease-out) 380ms, transform 620ms var(--ease-out) 380ms, visibility 0s;
   }
 
-  .js .finale__mark {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 1px;
-    height: 100vh;
-    height: 100svh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+  .js .story.is-card .story__stage > .header,
+  .js .story.is-card .story__title,
+  .js.is-ready .story.is-card .story__lead,
+  .js.is-ready .story.is-card .slider {
+    transition: opacity 280ms var(--ease), transform 460ms var(--ease), visibility 0s linear 460ms;
   }
 
-  .js .finale__mark + .finale__mark {
-    top: 100vh;
-    top: 100svh;
+  .js .panel__item--contact {
+    transition: opacity 360ms var(--ease-out), transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  .js .finale__stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-    overflow: clip;
+  /* The portrait rises into view from its faded foot, and sinks away again when About leaves. */
+  .js .panel__item--about .about__photo img {
+    transition: opacity 240ms var(--ease), clip-path 360ms var(--ease), transform 360ms var(--ease);
   }
 
-  .js .finale__base {
-    height: var(--base-h);
+  .js .panel__item--about[data-pos="current"] .about__photo img {
+    transition: opacity 500ms var(--ease-out) 140ms, clip-path 1100ms var(--ease-out) 140ms, transform 1100ms var(--ease-out) 140ms;
   }
 
-  /* Before the last step the contact part stands, full size, where every headline stands (site.js measures it),
-     and the rest waits above the screen. */
-  .js .finale__contact {
-    transform-origin: 0 0;
-    transform: translate(var(--lift-x, 0px), var(--lift-y, 0px)) scale(var(--lift-s, 1));
-    transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1) 240ms;
+  .js .story.is-card .panel__item--contact {
+    transition: transform 760ms cubic-bezier(0.7, 0, 0.25, 1) 60ms;
   }
 
   .js .finale__row {
-    transform: translateY(-100vh);
-    transform: translateY(-100svh);
     transition: transform 460ms cubic-bezier(0.55, 0, 0.8, 0.2);
     transition-delay: calc((5 - var(--i, 0)) * 40ms);
   }
 
-  .js .finale__card::before,
+  .js .story.is-card .finale__row {
+    transition: transform 760ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    transition-delay: calc(var(--i, 0) * 60ms + 160ms);
+  }
+
+  .js .finale__box::before,
   .js .finale__rule {
-    opacity: 0;
     transition: opacity 360ms var(--ease) 300ms, transform 520ms var(--ease) 300ms;
   }
 
-  .js .finale__card::before {
-    transform: scale(1.03);
+  .js .story.is-card .finale__box::before,
+  .js .story.is-card .finale__rule {
+    transition: opacity 480ms var(--ease-out) 60ms, transform 640ms var(--ease-out) 60ms;
   }
 
-  /* The small print waits for the card, so the step before it does not look like the end of the page. */
   .js .finale__base {
-    opacity: 0;
     transition: opacity 200ms var(--ease);
   }
 
-  .js .finale__base:focus-within {
-    opacity: 1;
-  }
-
-  /* The last step: the contact part drops into the foot of the card and the rest falls in on top of it, lowest first. */
-  .js .finale.is-card .finale__contact {
-    transform: none;
-    transition: transform 760ms cubic-bezier(0.7, 0, 0.25, 1);
-  }
-
-  .js .finale.is-card .finale__row {
-    transform: none;
-    transition: transform 760ms cubic-bezier(0.2, 0.75, 0.25, 1);
-    transition-delay: calc(var(--i, 0) * 60ms + 100ms);
-  }
-
-  .js .finale.is-card .finale__card::before,
-  .js .finale.is-card .finale__rule {
-    opacity: 1;
-    transform: none;
-    transition: opacity 480ms var(--ease-out), transform 640ms var(--ease-out);
-  }
-
-  .js .finale.is-card .finale__base {
-    opacity: 1;
-    transition: opacity 600ms var(--ease-out) 700ms;
+  .js .story.is-card .finale__base {
+    transition: opacity 600ms var(--ease-out) 800ms;
   }
 }
 
@@ -1444,7 +1521,8 @@ svg {
   .phrase__item,
   .panel__item,
   .slider__knob,
-  .slider__fill {
+  .slider__fill,
+  .about__photo img {
     transition: none;
   }
 }
