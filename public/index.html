@@ -56,10 +56,11 @@
   <a class="skip" href="#tittel">Hopp til innhold</a>
 
   <main id="innhold">
-    <!-- The whole site is one pinned screen. Each step of scrolling moves the slider on: the four services, how I work
-         and about. The knob can be held and dragged, and every name is a link. The last step, Kontakt, is the card:
-         everything falls into it, and scrolling up takes it apart again. -->
-    <section class="story" aria-labelledby="tittel">
+    <!-- The whole site is one pinned screen, and each screen of scrolling is one step. Step 0 is the landing: the
+         sentence, the lead and a button. From step 1 the sidebar on the left shows where you are, and every name in it
+         is a link: the four services (the sentence gets a new ending for each), how I work, about, and Kontakt, the
+         business card. Without JavaScript, or on a short screen, it is an ordinary page. -->
+    <section class="story" aria-labelledby="tittel" data-step="0">
       <span class="story__mark" aria-hidden="true" style="--k: 0"></span>
       <span class="story__mark" aria-hidden="true" style="--k: 1"></span>
       <span class="story__mark" aria-hidden="true" style="--k: 2"></span>
@@ -70,13 +71,13 @@
       <span class="story__mark" aria-hidden="true" style="--k: 7"></span>
       <div class="story__stage">
         <header class="header">
-          <div class="wrap header__inner" data-hero>
+          <div class="header__inner header__inner--wide" data-hero>
             <a class="brand" href="./">
               <svg viewBox="0 0 132 44" role="img" aria-label="Polok">
                 <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
               </svg>
             </a>
-            <nav class="nav" aria-label="Hovedmeny">
+            <nav class="nav" aria-label="Hovedmeny" data-from="0" data-to="0">
               <a href="#slik-jobber-jeg">Slik jobber jeg</a>
               <a href="#om-meg">Om meg</a>
               <a href="#kontakt">Kontakt</a>
@@ -88,46 +89,45 @@
           </div>
         </header>
 
-        <div class="wrap story__wrap">
-          <h1 class="story__title" id="tittel">
-            <span class="sr-only">En ekstra hånd med IT-en.</span>
-            <span aria-hidden="true">
-              <span class="line"><span class="line__inner" style="--i: 0">En ekstra hånd med</span></span>
-              <span class="line"><span class="line__inner" style="--i: 1"><span class="phrase">
-                <span class="phrase__item" data-pos="current">IT-en<span class="dot">.</span></span>
-                <span class="phrase__item" data-pos="below">sikkerheten<span class="dot">.</span></span>
-                <span class="phrase__item" data-pos="below">IT-støtten<span class="dot">.</span></span>
-                <span class="phrase__item" data-pos="below">Microsoft 365<span class="dot">.</span></span>
-                <span class="phrase__item" data-pos="below">veivalgene<span class="dot">.</span></span>
-                <span class="phrase__item" data-pos="below">IT-en<span class="dot">.</span></span>
-              </span></span></span>
-            </span>
-          </h1>
-          <p class="story__lead" data-hero style="--i: 2">Jeg hjelper små bedrifter med IT&#8209;oppgavene de ikke har tid eller folk til selv.</p>
+        <nav class="sidebar" aria-label="Innhold" data-from="1" data-to="7" data-pos="below">
+          <p class="sidebar__label">Tjenester</p>
+          <ul class="sidebar__stops">
+            <li><a class="sidebar__stop" href="#sikkerhet">Sikkerhet</a></li>
+            <li><a class="sidebar__stop" href="#it-stotte">IT-støtte</a></li>
+            <li><a class="sidebar__stop" href="#microsoft-365">Microsoft 365</a></li>
+            <li><a class="sidebar__stop" href="#radgivning">Rådgivning</a></li>
+          </ul>
+          <ul class="sidebar__stops sidebar__stops--more">
+            <li><a class="sidebar__stop" href="#slik-jobber-jeg">Slik jobber jeg</a></li>
+            <li><a class="sidebar__stop" href="#om-meg">Om meg</a></li>
+            <li><a class="sidebar__stop" href="#kontakt">Kontakt</a></li>
+          </ul>
+          <span class="sidebar__rail" aria-hidden="true"><span class="sidebar__fill"></span><span class="sidebar__knob"></span></span>
+        </nav>
 
-          <div class="deck" data-hero style="--i: 3">
-            <nav class="slider" aria-label="Innhold">
-              <p class="slider__label">Tjenester</p>
-              <ul class="slider__stops">
-                <li><a class="slider__stop" href="#sikkerhet">Sikkerhet</a></li>
-                <li><a class="slider__stop" href="#it-stotte">IT-støtte</a></li>
-                <li><a class="slider__stop" href="#microsoft-365">Microsoft 365</a></li>
-                <li><a class="slider__stop" href="#radgivning">Rådgivning</a></li>
-              </ul>
-              <ul class="slider__stops slider__stops--more">
-                <li><a class="slider__stop" href="#slik-jobber-jeg">Slik jobber jeg</a></li>
-                <li><a class="slider__stop" href="#om-meg">Om meg</a></li>
-                <li><a class="slider__stop" href="#kontakt">Kontakt</a></li>
-              </ul>
-              <span class="slider__rail" aria-hidden="true"><span class="slider__fill"></span><span class="slider__knob"></span></span>
-            </nav>
+        <div class="story__main">
+          <div class="story__wrap" data-from="0" data-to="4" data-pos="current">
+            <h1 class="story__title" id="tittel">
+              <span class="sr-only">En ekstra hånd med IT-en.</span>
+              <span aria-hidden="true">
+                <span class="line"><span class="line__inner" style="--i: 0">En ekstra hånd med</span></span>
+                <span class="line"><span class="line__inner" style="--i: 1"><span class="phrase">
+                  <span class="phrase__item" data-pos="current">IT-en<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="below">sikkerheten<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="below">IT-støtten<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="below">Microsoft 365<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="below">veivalgene<span class="dot">.</span></span>
+                </span></span></span>
+              </span>
+            </h1>
 
             <div class="panel">
-              <div class="panel__item panel__item--intro" data-pos="current">
-                <p class="panel__lead">Jeg hjelper små bedrifter med IT&#8209;oppgavene de ikke har tid eller folk til selv.</p>
+              <div class="panel__item panel__item--intro" data-from="0" data-to="0" data-pos="current">
+                <p class="story__lead" data-hero style="--i: 2">Jeg hjelper små bedrifter med IT&#8209;oppgavene de ikke har tid eller folk til selv.</p>
+                <p class="panel__go" data-hero style="--i: 3"><a class="btn btn--go" href="#sikkerhet">Se tjenestene<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></p>
               </div>
 
-              <article class="panel__item" id="sikkerhet" data-pos="below" aria-labelledby="sikkerhet-tittel">
+              <article class="panel__item" id="sikkerhet" data-from="1" data-to="1" data-pos="below" aria-labelledby="sikkerhet-tittel">
                 <h2 class="sr-only">Tjenester</h2>
                 <div class="panel__head">
                   <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
@@ -135,154 +135,138 @@
                 </div>
                 <p class="panel__lead">Tofaktor, backup og de enkle grepene som gjør det vanskeligere for uvedkommende.</p>
                 <ul class="panel__list">
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg><span>Gjennomgang av det dere har i dag</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Tofaktor og tilganger</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"/></svg><span>Backup</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M20 14v4"/><path d="M20 22v.01"/></svg><span>Opplæring i å kjenne igjen svindel</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg><span>Gjennomgang av det dere har i dag</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Tofaktor og tilganger</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"/></svg><span>Backup</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M20 14v4"/><path d="M20 22v.01"/></svg><span>Opplæring i å kjenne igjen svindel</span></li>
                 </ul>
               </article>
 
-              <article class="panel__item" id="it-stotte" data-pos="below" aria-labelledby="it-stotte-tittel">
+              <article class="panel__item" id="it-stotte" data-from="2" data-to="2" data-pos="below" aria-labelledby="it-stotte-tittel">
                 <div class="panel__head">
                   <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
                   <h3 class="panel__title" id="it-stotte-tittel">IT-støtte</h3>
                 </div>
                 <p class="panel__lead">En å spørre når noe ikke virker, uten at dere må ansette noen.</p>
                 <ul class="panel__list">
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Brukerstøtte</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg><span>PC-er, skrivere og nettverk</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg><span>Klargjøring når dere får nye ansatte</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Brukerstøtte</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg><span>PC-er, skrivere og nettverk</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg><span>Klargjøring når dere får nye ansatte</span></li>
                 </ul>
               </article>
 
-              <article class="panel__item" id="microsoft-365" data-pos="below" aria-labelledby="microsoft-365-tittel">
+              <article class="panel__item" id="microsoft-365" data-from="3" data-to="3" data-pos="below" aria-labelledby="microsoft-365-tittel">
                 <div class="panel__head">
                   <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
                   <h3 class="panel__title" id="microsoft-365-tittel">Microsoft 365 og Google Workspace</h3>
                 </div>
                 <p class="panel__lead">Hjelp med oppsett, flytting og rydding i Microsoft 365 og Google Workspace.</p>
                 <ul class="panel__list">
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><span>E-post og domene</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Lisenser</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>SharePoint og Teams</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span>Flytting fra gamle løsninger</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><span>E-post og domene</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Lisenser</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>SharePoint og Teams</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span>Flytting fra gamle løsninger</span></li>
                 </ul>
               </article>
 
-              <article class="panel__item" id="radgivning" data-pos="below" aria-labelledby="radgivning-tittel">
+              <article class="panel__item" id="radgivning" data-from="4" data-to="4" data-pos="below" aria-labelledby="radgivning-tittel">
                 <div class="panel__head">
                   <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
                   <h3 class="panel__title" id="radgivning-tittel">Rådgivning</h3>
                 </div>
                 <p class="panel__lead">Et uavhengig blikk når dere skal velge løsninger, leverandører eller hva som bør gjøres først.</p>
                 <ul class="panel__list">
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>IT-budsjett</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg><span>Valg av leverandører</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>En ærlig vurdering av det dere har i dag</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>IT-budsjett</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg><span>Valg av leverandører</span></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>En ærlig vurdering av det dere har i dag</span></li>
                 </ul>
-              </article>
-
-              <article class="panel__item" id="slik-jobber-jeg" data-pos="below" aria-labelledby="slik-tittel">
-                <h2 class="panel__title panel__title--section" id="slik-tittel">Slik jobber jeg</h2>
-                <ul class="principles">
-                  <li class="principle">
-                    <span class="panel__icon panel__icon--small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg></span>
-                    <div>
-                      <h3 class="principle__title">Der dere ikke rekker selv</h3>
-                      <p>Jeg tar oppgavene dere ikke har tid eller folk til selv.</p>
-                    </div>
-                  </li>
-                  <li class="principle">
-                    <span class="panel__icon panel__icon--small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
-                    <div>
-                      <h3 class="principle__title">Ærlig om det jeg ikke kan</h3>
-                      <p>Kan jeg ikke noe, sier jeg det rett ut, også når jeg prøver å finne ut av det.</p>
-                    </div>
-                  </li>
-                  <li class="principle">
-                    <span class="panel__icon panel__icon--small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></span>
-                    <div>
-                      <h3 class="principle__title">AI, men aldri blindt</h3>
-                      <p>Jeg bruker AI som et hjelpemiddel, ikke til å gjøre jobben for meg, og alt jeg sender har jeg kvalitetssikret selv.</p>
-                    </div>
-                  </li>
-                </ul>
-              </article>
-
-              <article class="panel__item panel__item--about" id="om-meg" data-pos="below" aria-labelledby="om-tittel">
-                <div class="about">
-                  <div class="about__text">
-                    <h2 class="panel__title" id="om-tittel">Hei, jeg er Jurek<span class="dot">.</span></h2>
-                    <p class="panel__lead">Jeg er uavhengig IT-konsulent. Små bedrifter henter meg inn til IT&#8209;oppgavene det ikke lønner seg å ansette noen for.</p>
-                  </div>
-                  <ul class="panel__list about__list">
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span>En flytting</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg><span>En sikkerhetsgjennomgang</span></li>
-                    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg><span>En oppgradering</span></li>
-                  </ul>
-                  <!-- Portrait: assets/img/jurek.webp, cut from jurek-bg.png (transparent background). -->
-                  <figure class="about__photo">
-                    <img src="assets/img/jurek.webp" alt="Jurek Polok" width="743" height="920" loading="lazy" decoding="async" fetchpriority="low">
-                  </figure>
-                </div>
               </article>
             </div>
           </div>
-        </div>
 
-        <!-- Kontakt: the card everything falls into. -->
-        <section class="finale" id="kontakt" aria-labelledby="kontakt-tittel">
-          <div class="wrap finale__wrap">
+          <section class="scene scene--how" id="slik-jobber-jeg" data-from="5" data-to="5" data-pos="below" aria-labelledby="slik-tittel">
+            <h2 class="scene__title" id="slik-tittel">Slik jobber jeg<span class="dot">.</span></h2>
+            <ul class="how">
+              <li class="how__cell how__cell--main" style="--i: 0">
+                <span class="how__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg></span>
+                <div class="how__body">
+                  <h3 class="how__title">Der dere ikke rekker selv</h3>
+                  <p>Jeg tar oppgavene dere ikke har tid eller folk til selv.</p>
+                </div>
+              </li>
+              <li class="how__cell" style="--i: 1">
+                <span class="how__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
+                <div class="how__body">
+                  <h3 class="how__title">Ærlig om det jeg ikke kan</h3>
+                  <p>Kan jeg ikke noe, sier jeg det rett ut, også når jeg prøver å finne ut av det.</p>
+                </div>
+              </li>
+              <li class="how__cell" style="--i: 2">
+                <span class="how__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></span>
+                <div class="how__body">
+                  <h3 class="how__title">AI, men aldri blindt</h3>
+                  <p>Jeg bruker AI som et hjelpemiddel, ikke til å gjøre jobben for meg, og alt jeg sender har jeg kvalitetssikret selv.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="scene scene--about" id="om-meg" data-from="6" data-to="6" data-pos="below" aria-labelledby="om-tittel">
+            <div class="about__text">
+              <h2 class="scene__title" id="om-tittel">Hei, jeg er Jurek<span class="dot">.</span></h2>
+              <p class="about__lead">Jeg er uavhengig IT-konsulent. Små bedrifter henter meg inn til IT&#8209;oppgavene det ikke lønner seg å ansette noen for.</p>
+              <ul class="about__jobs">
+                <li style="--i: 0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span>En flytting</span></li>
+                <li style="--i: 1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg><span>En sikkerhetsgjennomgang</span></li>
+                <li style="--i: 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg><span>En oppgradering</span></li>
+              </ul>
+            </div>
+            <!-- Portrait: assets/img/jurek.webp (and jurek-410.webp), cut from jurek-bg.webp. -->
+            <figure class="about__photo">
+              <img src="assets/img/jurek.webp" srcset="assets/img/jurek-410.webp 410w, assets/img/jurek.webp 820w" sizes="(min-width: 900px) 60vh, 45vw" alt="Jurek Polok" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
+            </figure>
+          </section>
+
+          <!-- Kontakt: the business card. -->
+          <section class="finale" id="kontakt" data-from="7" data-to="7" data-pos="below" aria-labelledby="kontakt-tittel">
+            <div class="finale__head">
+              <h2 class="scene__title finale__title" id="kontakt-tittel">En kort e-post er nok<span class="dot">.</span></h2>
+              <p class="finale__lead">Fortell hva dere trenger hjelp med. Er det noe jeg ikke kan, sier jeg det.</p>
+            </div>
             <div class="finale__place">
-              <div class="finale__box">
-                <div class="finale__who" aria-hidden="true">
-                  <div class="finale__row finale__brand" style="--i: 5">
-                    <svg viewBox="0 0 132 44">
-                      <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
-                    </svg>
-                  </div>
-                  <p class="finale__row finale__sentence" style="--i: 4">En ekstra hånd med IT&#8209;en<span class="dot">.</span></p>
+              <div class="bcard">
+                <svg class="bcard__mark" viewBox="0 0 132 44" aria-hidden="true">
+                  <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
+                </svg>
+                <p class="bcard__tag">En ekstra hånd med IT&#8209;en<span class="dot">.</span></p>
+                <div class="bcard__who">
+                  <p class="bcard__name">Jurek Polok</p>
+                  <p class="bcard__role">Uavhengig IT-konsulent</p>
                 </div>
-                <div class="finale__what" aria-hidden="true">
-                  <div class="finale__row finale__group" style="--i: 3">
-                    <p class="finale__label">Tjenester</p>
-                    <ul class="finale__list"><li>Sikkerhet</li><li>IT-støtte</li><li>Microsoft 365 og Google Workspace</li><li>Rådgivning</li></ul>
-                  </div>
-                  <div class="finale__row finale__group" style="--i: 2">
-                    <p class="finale__label">Slik jobber jeg</p>
-                    <ul class="finale__list"><li>Der dere ikke rekker selv</li><li>Ærlig om det jeg ikke kan</li><li>AI, men aldri blindt</li></ul>
-                  </div>
+                <div class="bcard__reach">
+                  <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
+                  <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Kopiert" data-fail="Kunne ikke kopiere" data-announce="E-postadressen er kopiert.">
+                    <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-label>Kopier</span><span class="sr-only"> e-postadressen</span>
+                  </button>
+                  <!-- Phone: add your number and uncomment.
+                  <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
+                  -->
                 </div>
-                <span class="finale__rule" aria-hidden="true"></span>
-                <div class="finale__row finale__contact" style="--i: 0">
-                  <h2 class="finale__title" id="kontakt-tittel">En kort e-post er nok<span class="dot">.</span></h2>
-                  <p class="contact__lead">Fortell hva dere trenger hjelp med. Er det noe jeg ikke kan, sier jeg det.</p>
-                  <div class="contact__row">
-                    <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
-                    <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Kopiert" data-fail="Kunne ikke kopiere" data-announce="E-postadressen er kopiert.">
-                      <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                      <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                      <span data-label>Kopier</span><span class="sr-only"> e-postadressen</span>
-                    </button>
-                    <!-- Phone: add your number and uncomment.
-                    <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
-                    -->
-                  </div>
-                  <p class="sr-only" role="status" data-copy-status></p>
-                </div>
-                <figure class="finale__me">
-                  <img src="assets/img/jurek.webp" alt="" width="743" height="920" loading="lazy" decoding="async" fetchpriority="low">
-                  <figcaption>Jurek Polok<span>Uavhengig IT-konsulent</span></figcaption>
+                <figure class="bcard__photo">
+                  <img src="assets/img/jurek.webp" srcset="assets/img/jurek-410.webp 410w, assets/img/jurek.webp 820w" sizes="(min-width: 900px) 46vh, 40vw" alt="" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
                 </figure>
               </div>
             </div>
+            <p class="sr-only" role="status" data-copy-status></p>
             <div class="finale__base">
               <p>© 2026 Polok IT Consulting</p>
               <!-- Org.nr.: add yours and uncomment. <p>Org.nr. 000 000 000</p> -->
               <p><a href="en/" hreflang="en" lang="en">English</a></p>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     </section>
   </main>

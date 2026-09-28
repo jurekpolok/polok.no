@@ -11,73 +11,96 @@
   const ready = Promise.race([fontsReady, new Promise((resolve) => setTimeout(resolve, 700))]);
   ready.then(() => requestAnimationFrame(() => root.classList.add("is-ready")));
 
-  /* 2. The slider. The site is one pinned screen, and each screen of scrolling is one step:
-        0 the intro, 1-4 the services, 5 how I work, 6 about, 7 Kontakt, which is the card.
-        The step on screen sets the ending of the sentence, the knob and the part beside it. */
+  /* 2. The steps. The site is one pinned screen, and each screen of scrolling is one step:
+        0 the landing, 1-4 the services, 5 how I work, 6 about, 7 Kontakt, the card.
+        Every part says which steps it is on show for (data-from, data-to); the step sets the ending of the sentence,
+        the part on show and the knob in the sidebar. */
   const story = document.querySelector(".story");
-  const finale = document.querySelector(".finale");
+  const main = document.querySelector(".story__main");
   const marks = [...document.querySelectorAll(".story__mark")];
   const endings = [...document.querySelectorAll(".phrase__item")];
-  const items = [...document.querySelectorAll(".panel__item")];
-  const stops = [...document.querySelectorAll(".slider__stop")];
-  const slider = document.querySelector(".slider");
-  const rail = document.querySelector(".slider__rail");
-  const label = document.querySelector(".slider__label");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const last = marks.length - 1; // the card
+  const parts = [...document.querySelectorAll("[data-from]")];
+  const stops = [...document.querySelectorAll(".sidebar__stop")];
+  const sidebar = document.querySelector(".sidebar");
+  const rail = document.querySelector(".sidebar__rail");
+  const wrap = document.querySelector(".story__wrap");
+  const title = document.querySelector(".story__title");
+  const intro = document.querySelector(".panel__item--intro");
+  const services = [...document.querySelectorAll(".panel__item:not(.panel__item--intro)")];
+  const phone = matchMedia("(max-width: 899px)");
   let current = 0;
-  let stopY = []; // where the knob rests: beside the label, then beside each name
-  let dragging = false;
-  let aim = 0;
+  let stopY = []; // where the knob rests beside each name in the sidebar
 
   // The screen is pinned only when the steps are laid out (JavaScript on, and the screen tall enough).
   const pinned = () => marks.length > 1 && marks[1].offsetParent !== null;
   const clampTo = (list, step) => Math.min(step, list.length - 1);
+  const posOf = (el, step) => (step < Number(el.dataset.from) ? "below" : step > Number(el.dataset.to) ? "above" : "current");
 
-  // Only the outgoing and incoming items animate; the others jump out of sight.
-  const roll = (list, next, prev) => {
-    list.forEach((el, i) => {
+  // Only the outgoing and incoming endings animate; the others jump out of sight.
+  const roll = (next, prev) => {
+    endings.forEach((el, i) => {
       el.classList.toggle("is-instant", i !== prev && i !== next);
       el.dataset.pos = i < next ? "above" : i > next ? "below" : "current";
     });
   };
 
-  const placeKnob = (y = stopY[clampTo(stopY, current)]) => {
-    if (!rail || y === undefined) return;
+  // The sidebar starts at the first service, so step 1 is its first name.
+  const placeKnob = () => {
+    if (!rail || !stopY.length) return;
+    const y = stopY[Math.min(Math.max(current - 1, 0), stopY.length - 1)];
     const len = stopY[stopY.length - 1] - stopY[0];
     rail.style.setProperty("--y", `${y}px`);
     rail.style.setProperty("--f", len ? (y - stopY[0]) / len : 0);
   };
 
   const measure = () => {
-    if (!rail || !label) return;
-    const base = rail.getBoundingClientRect().top;
-    stopY = [label, ...stops].map((el) => {
-      const box = el.getBoundingClientRect();
-      return box.top + box.height / 2 - base;
-    });
-    rail.style.setProperty("--top", `${stopY[0]}px`);
-    rail.style.setProperty("--len", `${stopY[stopY.length - 1] - stopY[0]}px`);
-    if (!dragging) placeKnob();
+    if (rail && stops.length) {
+      const base = rail.getBoundingClientRect().top;
+      stopY = stops.map((el) => {
+        const box = el.getBoundingClientRect();
+        return box.top + box.height / 2 - base;
+      });
+      rail.style.setProperty("--top", `${stopY[0]}px`);
+      rail.style.setProperty("--len", `${stopY[stopY.length - 1] - stopY[0]}px`);
+      placeKnob();
+    }
+    // Phones: the parts keep clear of the bar along the foot of the screen.
+    const bar = sidebar && phone.matches ? sidebar.offsetHeight : 0;
+    if (story) story.style.setProperty("--bar-h", `${bar}px`);
+    // The sentence and what stands under it sit a little above the middle of the screen: the lead and the button
+    // on the landing, then the tallest service, so the sentence holds still from one service to the next.
+    if (main && wrap && title && intro) {
+      const top = title.offsetTop;
+      const dropFor = (bottom) => `${Math.max(0, Math.round((main.clientHeight - bar - (bottom - top)) * 0.44 - top))}px`;
+      wrap.style.setProperty("--drop", dropFor(intro.offsetTop + intro.offsetHeight));
+      wrap.style.setProperty("--drop-services", dropFor(Math.max(...services.map((el) => el.offsetTop + el.offsetHeight))));
+    }
   };
 
   const show = (next) => {
     if (next === current) return;
-    roll(endings, clampTo(endings, next), clampTo(endings, current));
-    roll(items, clampTo(items, next), clampTo(items, current));
+    const prev = current;
+    roll(clampTo(endings, next), clampTo(endings, prev));
+    parts.forEach((el) => {
+      const pos = posOf(el, next);
+      el.classList.toggle("is-instant", pos !== "current" && posOf(el, prev) !== "current");
+      el.dataset.pos = pos;
+    });
     stops.forEach((stop, i) => {
       if (i === next - 1) stop.setAttribute("aria-current", "true");
       else stop.removeAttribute("aria-current");
     });
-    if (story) story.classList.toggle("is-card", next === last);
+    if (story) story.dataset.step = next;
     current = next;
-    if (!dragging) placeKnob();
+    placeKnob();
   };
 
-  const goTo = (step, instant) => {
+  // The screen is pinned, so a jump is instant: the parts themselves animate the change, and the steps in between
+  // never flash past.
+  const goTo = (step) => {
     const mark = marks[step];
     if (!mark) return;
-    window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY, behavior: instant || calm.matches ? "instant" : "smooth" });
+    window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
   };
 
   if (marks.length && endings.length) {
@@ -93,9 +116,11 @@
     marks.forEach((mark) => watcher.observe(mark));
   }
 
-  // Links to a part (the slider names, the menu) move the slider to that part; Kontakt goes straight to the card.
-  const parts = finale ? [...items, finale] : items;
-  const stepOf = (hash) => parts.findIndex((part) => part.id && `#${part.id}` === hash);
+  // Links to a part (the button, the sidebar, the menu) move to that part's step; Kontakt goes straight to the card.
+  const stepOf = (hash) => {
+    const part = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    return part && part.hasAttribute("data-from") ? Number(part.dataset.from) : -1;
+  };
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       const step = stepOf(link.getAttribute("href"));
@@ -105,55 +130,25 @@
     });
   });
 
-  // Tabbing into a part that is not on show (the email link in the card, say) moves the slider to it.
-  document.querySelectorAll(".panel, .finale").forEach((area) => {
-    area.addEventListener("focusin", (event) => {
-      const step = parts.indexOf(event.target.closest(".panel__item, .finale"));
-      if (step >= 0 && step !== current && pinned()) goTo(step);
+  // Tabbing into a part that is not on show (the email link in the card, say) moves to it.
+  if (main) {
+    main.addEventListener("focusin", (event) => {
+      const part = event.target.closest(".panel__item, .scene, .finale");
+      if (!part || !pinned() || posOf(part, current) === "current") return;
+      goTo(Number(part.dataset.from));
     });
-  });
+  }
 
   // Arriving with a part in the address (#kontakt): go to its step.
   ready.then(() => {
+    measure();
     const step = stepOf(window.location.hash);
-    if (step > 0 && pinned()) goTo(step, true);
+    if (step > 0 && pinned()) goTo(step);
   });
 
-  // Hold the knob (or the rail) and drag: the knob follows, and the page steps to the nearest name.
-  if (slider && rail) {
-    const nearest = (y) => stopY.reduce((best, stopAt, i) => (Math.abs(stopAt - y) < Math.abs(stopY[best] - y) ? i : best), 0);
-    const drag = (event) => {
-      const y = Math.min(Math.max(event.clientY - rail.getBoundingClientRect().top, stopY[0]), stopY[stopY.length - 1]);
-      placeKnob(y);
-      const step = nearest(y);
-      if (step !== aim) {
-        aim = step;
-        goTo(step);
-      }
-    };
-    const release = () => {
-      if (!dragging) return;
-      dragging = false;
-      slider.classList.remove("is-dragging");
-      placeKnob(stopY[aim]);
-    };
-    rail.addEventListener("pointerdown", (event) => {
-      if (!pinned() || !stopY.length) return;
-      event.preventDefault();
-      dragging = true;
-      aim = clampTo(stopY, current);
-      rail.setPointerCapture(event.pointerId);
-      slider.classList.add("is-dragging");
-      drag(event);
-    });
-    rail.addEventListener("pointermove", (event) => {
-      if (dragging) drag(event);
-    });
-    rail.addEventListener("pointerup", release);
-    rail.addEventListener("pointercancel", release);
-
-    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(slider);
-    ready.then(measure);
+  if ("ResizeObserver" in window) {
+    const resized = new ResizeObserver(measure);
+    [main, sidebar, intro, ...services].forEach((el) => el && resized.observe(el));
   }
 
   /* 3. Copy the email address. */

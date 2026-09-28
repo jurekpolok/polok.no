@@ -11,9 +11,9 @@ public/                 web root, deploy this folder
   index.html            Norwegian (default)
   en/index.html         English
   assets/css/site.css   tokens, layout, motion
-  assets/js/site.js     entrance, scroll reveals, the rolling sentence, the finale card, copy email
+  assets/js/site.js     entrance, the steps (sentence, sidebar, parts), copy email
   assets/fonts/         IBM Plex Sans, variable woff2 (OFL)
-  assets/img/           Open Graph images
+  assets/img/           Open Graph images and the portrait
   favicon.svg, favicon.ico, apple-touch-icon.png, robots.txt, sitemap.xml
 concepts/               throwaway prototypes of the two other directions
 docs/                   design spec
@@ -30,10 +30,11 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 ## Edit
 
 - Copy lives in `public/index.html` and `public/en/index.html`. Keep both in step.
-- The whole site is one pinned screen with eight scroll steps (`.story__mark`, numbered by `--k`): 0 the intro, 1 to 4 the services, 5 how I work, 6 about, 7 Kontakt, which is the card. Steps 0 to 6 each pair with one `.panel__item`, in order. The sentence endings in the `<h1>` follow steps 0 to 4, and steps 5 to 7 reuse the last one. Links to a part (the slider names, the menu) move the slider to it; `#kontakt` goes straight to the card.
-- The card (`.finale`) repeats the essentials in short form, and it holds the contact details. If you change a service, principle or the about text, update its line in the card too.
+- The whole site is one pinned screen with eight scroll steps (`.story__mark`, numbered by `--k`): 0 the landing, 1 to 4 the services, 5 how I work, 6 about, 7 Kontakt, which is the business card. Every part says which steps it is on show for with `data-from` and `data-to`. The sentence endings in the `<h1>` follow steps 0 to 4.
+- The sidebar (`.sidebar`) appears from step 1. Its names are plain links, like the button on the landing and the menu; each jumps to its step, and `#kontakt` goes straight to the card. On phones the sidebar is a bar along the foot of the screen.
+- The card (`.bcard`) holds the name, role and email. Its type is sized in container units, so it reads the same at every size.
 - Icons are Lucide (ISC licence), inlined as SVG. To swap one, copy another icon's paths from lucide.dev into the same `<svg class="icon" viewBox="0 0 24 24">`.
-- Portrait: `assets/img/jurek.webp` (743 x 920, transparent background) is cut from `jurek-bg.png`. It is used in About and in the card.
+- Portrait: `assets/img/jurek.webp` (820 x 1015) and `jurek-410.webp` are cut from `jurek-bg.webp`, the original with a transparent background. They are used in About and on the card.
 - Phone and org number are prepared as HTML comments. Search for `uncomment`.
 
 ## Deploy

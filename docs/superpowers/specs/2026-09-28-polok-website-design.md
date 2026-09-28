@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (sections 8 to 11)
+Status: direction A chosen; revised after Jurek's review (sections 8 to 12)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -198,3 +198,20 @@ Kontakt now goes straight to the business card, whether you get there by scrolli
 On desktop the card's bottom right corner holds the portrait, with the name and title under it. On phones the portrait sits at the top right, beside the sentence. Once the card has formed, the portrait rises into place the same way it does in About.
 
 The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask keeps its white-faded foot clean on the dark theme. Without the pinned screen, the card is simply the last part of the page.
+
+## 12. Revision 6: a landing screen, a sidebar, own sections and a real card
+
+**The landing** is only the sentence, the lead and one big button, "Se tjenestene". It stands a little above the middle of the screen. The button, or the first scroll, goes on to the services.
+
+**The sidebar.** From the first service, the slider sits at the screen's left edge, under the brand, centred on the height. It is click only: every name is a link, and the knob and brass fill show where you are. The menu in the header hands over to it. A jump is instant, because the parts animate the change themselves. On phones the same names form a bar along the foot of the screen, in two groups.
+
+**Services.** The sentence and the service under it sit a little above the middle of the screen, measured for the tallest service, so the sentence holds still from one service to the next.
+
+**Slik jobber jeg** is its own section: a title and three cells. The first cell is twice the height and in brass, with its icon standing alone; the other two carry an icon tile. On phones the cells stack.
+
+**Om meg** is its own section too: the greeting and the lead on the left, level with the face, the example jobs as tags, and the portrait rising from the foot of the screen on the right.
+
+**The card** is a business card: ID-1 proportions (85.6 x 54 mm), printed on ink in both themes. The wordmark and the line "En ekstra hånd med IT-en." at the top left; name, role, a hairline and the email with its copy button at the bottom left; the portrait on the right half, bleeding off the edge and fading into the card. "En kort e-post er nok." and the honest line stand above it. The card is put down (it comes up from a little lower, slightly turned) and then the portrait rises on it. On phones it stands upright.
+
+**The portrait** is the new green monochrome photo, `jurek-bg.webp`, cut to `jurek.webp`. A longer fade at its foot keeps the charcoal edge clean on paper as well as on ink.
+
