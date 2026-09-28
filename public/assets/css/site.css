@@ -375,7 +375,7 @@ svg {
   position: relative;
 }
 
-/* One invisible step per screen of scrolling: the intro, the four services, how I work, about, contact, the card. */
+/* One invisible step per screen of scrolling: the intro, the four services, how I work, about, and the card (Kontakt). */
 .story__mark {
   display: none;
 }
@@ -677,14 +677,6 @@ svg {
   text-wrap: pretty;
 }
 
-/* Headings of the about and contact parts. */
-.panel__heading {
-  font-size: clamp(26px, min(2.8vw, 5svh), 40px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
 /* About: what I do on the left, the portrait on the right. The type matches the services. */
 .about {
   display: grid;
@@ -712,28 +704,16 @@ svg {
 .about__photo img {
   display: block;
   width: auto;
-  height: min(460px, 50svh);
+  height: min(460px, 45svh);
   clip-path: inset(0 0 0 0);
   transform-origin: 50% 100%;
 }
 
-/* Contact: this block is also the foot of the card, so it sits above the card when the card forms. */
-.panel__item--contact {
-  z-index: 3;
-}
-
-.panel__item--contact .contact__lead {
-  max-width: 40ch;
-  margin-top: 10px;
-  font-size: clamp(16px, min(1.3vw, 2.4svh), 18px);
-}
-
-.panel__item--contact .contact__row {
-  margin-top: clamp(12px, 2.4svh, 24px);
-}
-
-.panel .email {
-  font-size: clamp(26px, min(2.8vw, 5svh), 40px);
+/* The photo's own fade was made on white; this shorter fade keeps its foot clean on the dark theme too. */
+.about__photo img,
+.finale__me img {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 16%);
+  mask-image: linear-gradient(to top, transparent, #000 16%);
 }
 
 /* ---------- Contact parts (shared with the concept prototypes) ---------- */
@@ -872,12 +852,12 @@ svg {
 
 /* ---------- The card everything falls into ---------- */
 
-/* Without the pinned screen the parts above already say it all, so there is no card. */
+/* Kontakt. Without the pinned screen it is simply the last part of the page. */
 .finale {
-  display: none;
   --card-top: clamp(8px, 2svh, 24px);
   --card-pad: clamp(12px, 2.4svh, 24px);
   --base-h: 44px;
+  margin-top: 48px;
 }
 
 .finale__wrap {
@@ -898,11 +878,22 @@ svg {
 .finale__box {
   position: relative;
   isolation: isolate;
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
-  gap: clamp(10px, 2svh, 32px);
+  grid-template-areas: "who me" "what what" "rule rule" "contact contact";
+  grid-template-columns: minmax(0, 1fr) 28%;
+  grid-template-rows: auto auto 1fr auto;
+  gap: clamp(10px, 2svh, 32px) 12px;
+  align-items: start;
   padding-block: var(--card-pad);
+}
+
+.finale__who {
+  grid-area: who;
+}
+
+.finale__what {
+  grid-area: what;
 }
 
 /* On phones the card's edge sits in the page gutter, so the contact text keeps its left edge. */
@@ -965,8 +956,8 @@ svg {
 .finale__list {
   margin-top: 4px;
   color: var(--text);
-  font-size: clamp(15px, min(1.5vw, 3svh), 21px);
-  line-height: 1.5;
+  font-size: clamp(15px, min(1.5vw, 2.8svh), 21px);
+  line-height: 1.4;
 }
 
 /* Phones: the lists run on, a middle dot between parts. */
@@ -984,9 +975,59 @@ svg {
   display: none;
 }
 
-/* Where the contact block lands. site.js gives it the block's height. */
-.finale__slot {
+.finale__contact {
+  grid-area: contact;
   margin-top: auto;
+}
+
+.finale__title {
+  font-size: clamp(26px, min(2.8vw, 5svh), 40px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.finale__contact .contact__lead {
+  max-width: 40ch;
+  margin-top: 10px;
+  font-size: clamp(16px, min(1.3vw, 2.4svh), 18px);
+}
+
+.finale__contact .contact__row {
+  margin-top: clamp(12px, 2.4svh, 24px);
+}
+
+.finale .email {
+  font-size: clamp(26px, min(2.8vw, 5svh), 40px);
+}
+
+/* The portrait, with the name and title under it. */
+.finale__me {
+  grid-area: me;
+  margin: 0;
+}
+
+.finale__me img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: inset(0 0 0 0);
+  transform-origin: 50% 100%;
+}
+
+.finale__me figcaption {
+  margin-top: 6px;
+  color: var(--text);
+  font-size: clamp(15px, min(1.5vw, 2.6svh), 20px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.finale__me figcaption span {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.82em;
+  font-weight: 400;
 }
 
 .finale__base {
@@ -1002,7 +1043,7 @@ svg {
 /* Desktop: a business card, centred, with everything in one place. */
 @media (min-width: 900px) {
   .finale {
-    --card-pad: clamp(24px, 5svh, 56px);
+    --card-pad: clamp(20px, 4.4svh, 56px);
     --base-h: 56px;
   }
 
@@ -1013,9 +1054,9 @@ svg {
   }
 
   .finale__box {
-    display: grid;
     flex: none;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: "who what what" "rule rule rule" "contact contact me";
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr);
     grid-template-rows: auto 1fr auto;
     column-gap: clamp(32px, 5vw, 80px);
     width: min(1040px, 100%, (100vh - var(--base-h) - 2 * var(--card-top)) * 1.6);
@@ -1033,13 +1074,6 @@ svg {
     height: clamp(22px, 3.4svh, 30px);
   }
 
-  .finale__who {
-    grid-area: 1 / 1;
-  }
-
-  .finale__what {
-    grid-area: 1 / 2;
-  }
 
   .finale__label {
     font-size: 15px;
@@ -1054,7 +1088,7 @@ svg {
   }
 
   .finale__rule {
-    grid-area: 2 / 1 / 3 / -1;
+    grid-area: rule;
     align-self: end;
     display: block;
     height: 1px;
@@ -1062,9 +1096,20 @@ svg {
     background: var(--line);
   }
 
-  .finale__slot {
-    grid-area: 3 / 1 / 4 / -1;
+  .finale__contact {
+    align-self: end;
     margin-top: 0;
+  }
+
+  /* The portrait takes the bottom right corner, the name and title under it. */
+  .finale__me {
+    align-self: end;
+    justify-self: end;
+  }
+
+  .finale__me img {
+    width: auto;
+    height: clamp(100px, min(26svh, 100svh - 420px), 250px);
   }
 }
 
@@ -1072,8 +1117,8 @@ svg {
 
 @media (min-width: 900px) and (min-height: 521px), (max-width: 899px) and (min-height: 641px) {
   .js .story {
-    height: 900vh;
-    height: 900svh;
+    height: 800vh;
+    height: 800svh;
   }
 
   .js .story__mark {
@@ -1142,20 +1187,18 @@ svg {
     transform: translateY(40px) scale(1.04);
   }
 
+  /* Kontakt is the last step: the card lies over the screen and only takes part once it has formed.
+     Its links stay reachable by keyboard; site.js brings the card forward when one takes focus. */
   .js .finale {
     position: absolute;
     inset: 0;
     z-index: 2;
-    display: block;
-    visibility: hidden;
+    margin: 0;
     pointer-events: none;
-    transition: visibility 0s linear 900ms;
   }
 
   .js .story.is-card .finale {
-    visibility: visible;
     pointer-events: auto;
-    transition: none;
   }
 
   /* Before the last step the card's parts wait above the screen. */
@@ -1174,30 +1217,45 @@ svg {
     transform: scale(1.03);
   }
 
-  /* The last step: the screen lifts away, the contact part moves into the foot of the card,
-     the card's edge forms and the rest falls in on top, lowest first. */
+  .js .finale__me img {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(40px) scale(1.04);
+  }
+
+  .js .finale__me figcaption {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  /* The last step: the screen lifts away, the card's edge forms, everything falls in, lowest first,
+     and the portrait rises into its corner. */
   .js .story.is-card .story__stage > .header,
   .js .story.is-card .story__title,
   .js .story.is-card .story__lead,
-  .js .story.is-card .slider {
+  .js .story.is-card .deck {
     visibility: hidden;
     opacity: 0;
     transform: translateY(-32px);
   }
 
-  .js .story.is-card .panel__item--contact {
-    transform: translate(var(--to-x, 0px), var(--to-y, 0px));
-  }
-
   .js .story.is-card .finale__row,
-  .js .story.is-card .finale__box::before {
+  .js .story.is-card .finale__box::before,
+  .js .story.is-card .finale__me img,
+  .js .story.is-card .finale__me figcaption {
     transform: none;
   }
 
   .js .story.is-card .finale__box::before,
   .js .story.is-card .finale__rule,
-  .js .story.is-card .finale__base {
+  .js .story.is-card .finale__base,
+  .js .story.is-card .finale__me img,
+  .js .story.is-card .finale__me figcaption {
     opacity: 1;
+  }
+
+  .js .story.is-card .finale__me img {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -1316,10 +1374,6 @@ svg {
     line-height: 1.4;
   }
 
-  .panel__heading {
-    font-size: clamp(24px, 4.2svh, 30px);
-  }
-
   /* Phones: the portrait sits beside the text, and the examples run on underneath. */
   .about {
     grid-template-areas: "text photo" "list list";
@@ -1342,12 +1396,20 @@ svg {
     height: auto;
   }
 
-  .panel .email {
+  .finale__title {
+    font-size: clamp(24px, 4.2svh, 30px);
+  }
+
+  .finale .email {
     font-size: clamp(24px, 4.2svh, 28px);
   }
 
-  .panel__item--contact .contact__lead {
+  .finale__contact .contact__lead {
     font-size: clamp(15px, 2.5svh, 17px);
+  }
+
+  .finale__me figcaption {
+    font-size: 14px;
   }
 }
 
@@ -1459,19 +1521,15 @@ svg {
   .js .story__stage > .header,
   .js .story__title,
   .js.is-ready .story__lead,
-  .js.is-ready .slider {
+  .js.is-ready .deck {
     transition: opacity 420ms var(--ease-out) 380ms, transform 620ms var(--ease-out) 380ms, visibility 0s;
   }
 
   .js .story.is-card .story__stage > .header,
   .js .story.is-card .story__title,
   .js.is-ready .story.is-card .story__lead,
-  .js.is-ready .story.is-card .slider {
+  .js.is-ready .story.is-card .deck {
     transition: opacity 280ms var(--ease), transform 460ms var(--ease), visibility 0s linear 460ms;
-  }
-
-  .js .panel__item--contact {
-    transition: opacity 360ms var(--ease-out), transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   /* The portrait rises into view from its faded foot, and sinks away again when About leaves. */
@@ -1483,8 +1541,18 @@ svg {
     transition: opacity 500ms var(--ease-out) 140ms, clip-path 1100ms var(--ease-out) 140ms, transform 1100ms var(--ease-out) 140ms;
   }
 
-  .js .story.is-card .panel__item--contact {
-    transition: transform 760ms cubic-bezier(0.7, 0, 0.25, 1) 60ms;
+  /* In the card the portrait rises into its corner once the card has formed; the name follows. */
+  .js .finale__me img,
+  .js .finale__me figcaption {
+    transition: opacity 200ms var(--ease), clip-path 300ms var(--ease), transform 300ms var(--ease);
+  }
+
+  .js .story.is-card .finale__me img {
+    transition: opacity 500ms var(--ease-out) 420ms, clip-path 1100ms var(--ease-out) 420ms, transform 1100ms var(--ease-out) 420ms;
+  }
+
+  .js .story.is-card .finale__me figcaption {
+    transition: opacity 500ms var(--ease-out) 900ms, transform 600ms var(--ease-out) 900ms;
   }
 
   .js .finale__row {
@@ -1522,7 +1590,9 @@ svg {
   .panel__item,
   .slider__knob,
   .slider__fill,
-  .about__photo img {
+  .about__photo img,
+  .finale__me img,
+  .finale__me figcaption {
     transition: none;
   }
 }

@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (sections 8 to 10)
+Status: direction A chosen; revised after Jurek's review (sections 8 to 11)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -190,3 +190,11 @@ Scrolling up takes it apart again. PageUp, PageDown, Home and End all land on wh
 **Accessibility.** All parts stay in the page for screen readers. Tabbing into a part that isn't on show (the email link, say) moves the slider to it. axe reports nothing in any state, and Lighthouse gives 100 in all four categories on both languages.
 
 **About, with a portrait.** Om meg uses the same type sizes as the services: title, lead and an icon list of example jobs (a migration, a security review, an upgrade, taken from the approved text). The portrait sits on the right, beside the text, and rises into view from its faded foot when About comes on screen. On phones it sits beside the heading, and the examples run on underneath. Until the real photo is added, a brass silhouette stands in for it.
+
+## 11. Revision 5: Kontakt is the card
+
+Kontakt now goes straight to the business card, whether you get there by scrolling, dragging, clicking "Kontakt" or pressing End. The separate contact screen is gone, and the email and copy button live in the card.
+
+On desktop the card's bottom right corner holds the portrait, with the name and title under it. On phones the portrait sits at the top right, beside the sentence. Once the card has formed, the portrait rises into place the same way it does in About.
+
+The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask keeps its white-faded foot clean on the dark theme. Without the pinned screen, the card is simply the last part of the page.

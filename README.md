@@ -30,10 +30,10 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 ## Edit
 
 - Copy lives in `public/index.html` and `public/en/index.html`. Keep both in step.
-- The whole site is one pinned screen with nine scroll steps (`.story__mark`, numbered by `--k`): 0 the intro, 1 to 4 the services, 5 how I work, 6 about, 7 contact, 8 the card. Steps 0 to 7 each pair with one `.panel__item`, in order. The sentence endings in the `<h1>` follow steps 0 to 4, and steps 5 to 8 reuse the last one. Links to a panel id (the slider names, the menu) move the slider to that step.
-- The card (`.finale`) repeats the essentials in short form. If you change a service, principle or the about text, update its line in the card too. The card's contact part is the contact panel itself, moved into place by `site.js`.
+- The whole site is one pinned screen with eight scroll steps (`.story__mark`, numbered by `--k`): 0 the intro, 1 to 4 the services, 5 how I work, 6 about, 7 Kontakt, which is the card. Steps 0 to 6 each pair with one `.panel__item`, in order. The sentence endings in the `<h1>` follow steps 0 to 4, and steps 5 to 7 reuse the last one. Links to a part (the slider names, the menu) move the slider to it; `#kontakt` goes straight to the card.
+- The card (`.finale`) repeats the essentials in short form, and it holds the contact details. If you change a service, principle or the about text, update its line in the card too.
 - Icons are Lucide (ISC licence), inlined as SVG. To swap one, copy another icon's paths from lucide.dev into the same `<svg class="icon" viewBox="0 0 24 24">`.
-- Portrait: About shows `assets/img/portrait-placeholder.svg` until the real photo is in. Save the photo with a transparent background as `assets/img/jurek.webp` (about 720 x 920) and point the `<img>` in both pages at it.
+- Portrait: `assets/img/jurek.webp` (743 x 920, transparent background) is cut from `jurek-bg.png`. It is used in About and in the card.
 - Phone and org number are prepared as HTML comments. Search for `uncomment`.
 
 ## Deploy

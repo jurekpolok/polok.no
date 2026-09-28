@@ -56,9 +56,9 @@
   <a class="skip" href="#title">Skip to content</a>
 
   <main id="content">
-    <!-- The whole site is one pinned screen. Each step of scrolling moves the slider on: the four services, how I work,
-         about and contact. The knob can be held and dragged, and every name is a link. One step after contact,
-         everything falls into one card; scrolling up takes it apart again. -->
+    <!-- The whole site is one pinned screen. Each step of scrolling moves the slider on: the four services, how I work
+         and about. The knob can be held and dragged, and every name is a link. The last step, Kontakt, is the card:
+         everything falls into it, and scrolling up takes it apart again. -->
     <section class="story" aria-labelledby="title">
       <span class="story__mark" aria-hidden="true" style="--k: 0"></span>
       <span class="story__mark" aria-hidden="true" style="--k: 1"></span>
@@ -68,7 +68,6 @@
       <span class="story__mark" aria-hidden="true" style="--k: 5"></span>
       <span class="story__mark" aria-hidden="true" style="--k: 6"></span>
       <span class="story__mark" aria-hidden="true" style="--k: 7"></span>
-      <span class="story__mark" aria-hidden="true" style="--k: 8"></span>
       <div class="story__stage">
         <header class="header">
           <div class="wrap header__inner" data-hero>
@@ -221,35 +220,18 @@
                     <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg><span>A security review</span></li>
                     <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg><span>An upgrade</span></li>
                   </ul>
-                  <!-- Portrait: a stand-in until the real photo is added as assets/img/jurek.webp (transparent background). -->
+                  <!-- Portrait: assets/img/jurek.webp, cut from jurek-bg.png (transparent background). -->
                   <figure class="about__photo">
-                    <img src="../assets/img/portrait-placeholder.svg" alt="Jurek Polok" width="720" height="920" decoding="async">
+                    <img src="../assets/img/jurek.webp" alt="Jurek Polok" width="743" height="920" loading="lazy" decoding="async" fetchpriority="low">
                   </figure>
                 </div>
-              </article>
-
-              <article class="panel__item panel__item--contact" id="contact" data-pos="below" aria-labelledby="contact-title">
-                <h2 class="panel__heading" id="contact-title">A short email is enough<span class="dot">.</span></h2>
-                <p class="contact__lead">Tell me what you need help with. If it’s something I can’t do, I’ll say so.</p>
-                <div class="contact__row">
-                  <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
-                  <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Copied" data-fail="Couldn’t copy" data-announce="Email address copied.">
-                    <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                    <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span data-label>Copy</span><span class="sr-only"> email address</span>
-                  </button>
-                  <!-- Phone: add your number and uncomment.
-                  <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
-                  -->
-                </div>
-                <p class="sr-only" role="status" data-copy-status></p>
               </article>
             </div>
           </div>
         </div>
 
-        <!-- The card everything falls into. Its contact part is the contact text above, moved into place by site.js. -->
-        <div class="finale">
+        <!-- Kontakt: the card everything falls into. -->
+        <section class="finale" id="contact" aria-labelledby="contact-title">
           <div class="wrap finale__wrap">
             <div class="finale__place">
               <div class="finale__box">
@@ -260,7 +242,6 @@
                     </svg>
                   </div>
                   <p class="finale__row finale__sentence" style="--i: 4">An extra hand with your IT<span class="dot">.</span></p>
-                  <p class="finale__row finale__name" style="--i: 1">Jurek Polok<span>Independent IT consultant</span></p>
                 </div>
                 <div class="finale__what" aria-hidden="true">
                   <div class="finale__row finale__group" style="--i: 3">
@@ -273,7 +254,26 @@
                   </div>
                 </div>
                 <span class="finale__rule" aria-hidden="true"></span>
-                <span class="finale__slot" aria-hidden="true"></span>
+                <div class="finale__row finale__contact" style="--i: 0">
+                  <h2 class="finale__title" id="contact-title">A short email is enough<span class="dot">.</span></h2>
+                  <p class="contact__lead">Tell me what you need help with. If it’s something I can’t do, I’ll say so.</p>
+                  <div class="contact__row">
+                    <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
+                    <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Copied" data-fail="Couldn’t copy" data-announce="Email address copied.">
+                      <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                      <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span data-label>Copy</span><span class="sr-only"> email address</span>
+                    </button>
+                    <!-- Phone: add your number and uncomment.
+                    <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
+                    -->
+                  </div>
+                  <p class="sr-only" role="status" data-copy-status></p>
+                </div>
+                <figure class="finale__me">
+                  <img src="../assets/img/jurek.webp" alt="" width="743" height="920" loading="lazy" decoding="async" fetchpriority="low">
+                  <figcaption>Jurek Polok<span>Independent IT consultant</span></figcaption>
+                </figure>
               </div>
             </div>
             <div class="finale__base">
@@ -282,7 +282,7 @@
               <p><a href="../" hreflang="nb" lang="nb">Norsk</a></p>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   </main>

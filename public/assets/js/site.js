@@ -12,10 +12,10 @@
   ready.then(() => requestAnimationFrame(() => root.classList.add("is-ready")));
 
   /* 2. The slider. The site is one pinned screen, and each screen of scrolling is one step:
-        0 the intro, 1-4 the services, 5 how I work, 6 about, 7 contact, 8 the card.
+        0 the intro, 1-4 the services, 5 how I work, 6 about, 7 Kontakt, which is the card.
         The step on screen sets the ending of the sentence, the knob and the part beside it. */
   const story = document.querySelector(".story");
-  const stage = document.querySelector(".story__stage");
+  const finale = document.querySelector(".finale");
   const marks = [...document.querySelectorAll(".story__mark")];
   const endings = [...document.querySelectorAll(".phrase__item")];
   const items = [...document.querySelectorAll(".panel__item")];
@@ -93,8 +93,9 @@
     marks.forEach((mark) => watcher.observe(mark));
   }
 
-  // Links to a part (the slider names, the menu) move the slider to that part.
-  const stepOf = (hash) => items.findIndex((item) => item.id && `#${item.id}` === hash);
+  // Links to a part (the slider names, the menu) move the slider to that part; Kontakt goes straight to the card.
+  const parts = finale ? [...items, finale] : items;
+  const stepOf = (hash) => parts.findIndex((part) => part.id && `#${part.id}` === hash);
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       const step = stepOf(link.getAttribute("href"));
@@ -104,14 +105,13 @@
     });
   });
 
-  // Tabbing into a part that is not on show (the email link, say) moves the slider to it.
-  const panel = document.querySelector(".panel");
-  if (panel) {
-    panel.addEventListener("focusin", (event) => {
-      const step = items.indexOf(event.target.closest(".panel__item"));
-      if (step >= 0 && step !== clampTo(items, current) && pinned()) goTo(step);
+  // Tabbing into a part that is not on show (the email link in the card, say) moves the slider to it.
+  document.querySelectorAll(".panel, .finale").forEach((area) => {
+    area.addEventListener("focusin", (event) => {
+      const step = parts.indexOf(event.target.closest(".panel__item, .finale"));
+      if (step >= 0 && step !== current && pinned()) goTo(step);
     });
-  }
+  });
 
   // Arriving with a part in the address (#kontakt): go to its step.
   ready.then(() => {
@@ -156,35 +156,7 @@
     ready.then(measure);
   }
 
-  /* 3. The card. On the last step the contact part moves from beside the slider into the foot of the card.
-        Layout positions ignore transforms, so both places are measured alike. */
-  const contact = document.querySelector(".panel__item--contact");
-  const slot = document.querySelector(".finale__slot");
-  const offset = (el) => {
-    let x = 0;
-    let y = 0;
-    for (let node = el; node && node !== stage; node = node.offsetParent) {
-      x += node.offsetLeft;
-      y += node.offsetTop;
-    }
-    return [x, y];
-  };
-  const land = () => {
-    if (!contact || !slot) return;
-    slot.style.height = `${contact.offsetHeight}px`;
-    const [cx, cy] = offset(contact);
-    const [sx, sy] = offset(slot);
-    contact.style.setProperty("--to-x", `${sx - cx}px`);
-    contact.style.setProperty("--to-y", `${sy - cy}px`);
-  };
-  if (stage && contact && "ResizeObserver" in window) {
-    const watchSize = new ResizeObserver(land);
-    watchSize.observe(stage);
-    watchSize.observe(contact);
-  }
-  ready.then(land);
-
-  /* 4. Copy the email address. */
+  /* 3. Copy the email address. */
   const status = document.querySelector("[data-copy-status]");
   document.querySelectorAll("[data-copy]").forEach((button) => {
     if (!navigator.clipboard) return;
