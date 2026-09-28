@@ -23,7 +23,7 @@
     { rootMargin: "0px 0px -10% 0px" }
   );
   ready.then(() => {
-    setTimeout(() => document.querySelectorAll("[data-reveal]").forEach((el) => revealer.observe(el)), 450);
+    setTimeout(() => document.querySelectorAll("[data-reveal]").forEach((el) => revealer.observe(el)), 900);
   });
 
   /* 3. The sentence: its ending follows whichever block crosses the reading line.

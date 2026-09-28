@@ -381,7 +381,7 @@ svg {
   position: sticky;
   top: var(--story-top);
   font-size: clamp(34px, 4.8vw, 59px);
-  font-size: clamp(28px, 9.2cqi, 60px);
+  font-size: clamp(26px, 9.2cqi, 60px);
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
@@ -827,6 +827,11 @@ svg {
   .step__line {
     --line-hidden: scaleY(0);
     transform-origin: top;
+  }
+
+  /* Twelve columns carry 352px of gaps, wider than a small phone: one column here. */
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about__title,
