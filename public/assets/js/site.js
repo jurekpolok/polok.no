@@ -89,7 +89,15 @@
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
       } catch {
+        // Clipboard refused: select the address so it can be copied by hand.
         copied = false;
+        const email = button.parentElement.querySelector(".email");
+        if (email) {
+          const range = document.createRange();
+          range.selectNodeContents(email);
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+        }
       }
       button.classList.toggle("is-done", copied);
       label.textContent = copied ? button.dataset.done : button.dataset.fail;
