@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Konsept C · Sjekken · Polok</title>
+  <link rel="icon" href="../public/favicon.svg" type="image/svg+xml">
+  <!-- Throwaway prototype of direction C. Shares tokens, fonts and base styles with the real site. -->
+  <link rel="stylesheet" href="../public/assets/css/site.css">
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 48px var(--gap);
+      align-items: start;
+      padding-block: clamp(32px, 6vw, 88px) clamp(80px, 10vw, 128px);
+    }
+
+    .hero__text {
+      grid-column: 1 / span 5;
+    }
+
+    .hero__title {
+      font-size: clamp(38px, 4.6vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .hero__lead {
+      max-width: 30ch;
+      margin-top: 24px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .hero__note {
+      max-width: 36ch;
+      margin-top: 24px;
+      color: var(--text-2);
+      font-size: 14px;
+    }
+
+    /* The check: one hairline panel, no shadow (design system card). */
+    .check {
+      grid-column: 7 / span 6;
+      padding: clamp(24px, 3vw, 40px);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .progress li {
+      position: relative;
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .progress li::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 480ms var(--ease-out);
+    }
+
+    .progress li.is-done::after {
+      transform: none;
+    }
+
+    .count {
+      margin-top: 16px;
+      color: var(--text-2);
+      font-size: 13px;
+    }
+
+    /* Questions sit in one grid cell and roll, like the sentence on the main site. */
+    .stage {
+      display: grid;
+      margin-top: 12px;
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .q {
+      grid-area: 1 / 1;
+      min-height: 3.6em;
+      font-size: clamp(24px, 2.4vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      transition: transform 600ms var(--ease-out), opacity 400ms var(--ease-out);
+    }
+
+    .q:focus {
+      outline: none;
+    }
+
+    .q[data-pos="above"] {
+      opacity: 0;
+      transform: translateY(-40%);
+      visibility: hidden;
+      transition: transform 600ms var(--ease-out), opacity 400ms var(--ease-out), visibility 0s 600ms;
+    }
+
+    .q[data-pos="below"] {
+      opacity: 0;
+      transform: translateY(40%);
+      visibility: hidden;
+      transition: transform 600ms var(--ease-out), opacity 400ms var(--ease-out), visibility 0s 600ms;
+    }
+
+    .answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .answer {
+      min-width: 88px;
+      padding: 13px 18px;
+      border: 1px solid var(--text);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .answer:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .answer:active {
+      transform: translateY(1px);
+    }
+
+    .back {
+      margin-top: 20px;
+      padding: 6px 0;
+      border: 0;
+      background: none;
+      color: var(--text-2);
+      font: inherit;
+      font-size: 14px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line);
+      cursor: pointer;
+    }
+
+    .back:disabled {
+      visibility: hidden;
+    }
+
+    .result[hidden],
+    .quiz[hidden] {
+      display: none;
+    }
+
+    .result__score {
+      font-size: clamp(56px, 7vw, 96px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    .result__summary {
+      max-width: 34ch;
+      margin-top: 16px;
+      color: var(--text);
+      font-size: 19px;
+    }
+
+    .gaps {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .gaps li {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .gaps strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .result__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      margin-top: 32px;
+    }
+
+    .js .result:not([hidden]) > * {
+      animation: rise var(--dur-reveal) var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 90ms);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+    }
+
+    /* Services, compact */
+    .mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px var(--gap);
+      margin-top: clamp(40px, 6vw, 64px);
+    }
+
+    .mini h3 {
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .mini p {
+      max-width: 40ch;
+    }
+
+    @media (max-width: 899px) {
+      .hero__text,
+      .check {
+        grid-column: 1 / -1;
+      }
+
+      .mini {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .q,
+      .q[data-pos],
+      .progress li::after {
+        transition: none;
+      }
+
+      .js .result:not([hidden]) > * {
+        animation: none;
+      }
+    }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="brand" href="./sjekken.html">
+        <svg viewBox="0 0 132 44" role="img" aria-label="Polok">
+          <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
+        </svg>
+      </a>
+      <nav class="nav" aria-label="Hovedmeny">
+        <a href="#sjekken">Sjekken</a>
+        <a href="#tjenester">Tjenester</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <nav class="lang" aria-label="Språk">
+        <a href="./sjekken.html" aria-current="page">NO</a>
+        <a href="#" lang="en">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="sjekken" aria-labelledby="tittel">
+      <div class="hero__text">
+        <h1 class="hero__title" id="tittel">Hvor trygg er bedriften din<span class="dot">?</span></h1>
+        <p class="hero__lead">Fem spørsmål, ett minutt. Du får svaret med en gang.</p>
+        <p class="hero__note">Svarene blir i nettleseren din. Ingenting lagres eller sendes, med mindre du sender e&#8209;posten selv.</p>
+      </div>
+
+      <div class="check">
+        <ol class="progress" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+
+        <div class="quiz">
+          <p class="count" aria-live="polite">Spørsmål <span data-count>1</span> av 5</p>
+          <div class="stage">
+            <h2 class="q" tabindex="-1" data-pos="current" data-label="Tofaktor" data-advice="Tofaktor stopper de fleste forsøk på å ta over en e-postkonto. Det er ofte gjort på en ettermiddag.">Har alle i bedriften tofaktor på e-posten?</h2>
+            <h2 class="q" tabindex="-1" data-pos="below" data-label="Backup" data-advice="En backup du aldri har testet, er bare et håp. Test en gjenoppretting jevnlig.">Har dere testet at dere faktisk får filene tilbake fra backup?</h2>
+            <h2 class="q" tabindex="-1" data-pos="below" data-label="Oppdateringer" data-advice="De fleste angrep bruker kjente hull som allerede er tettet. Automatiske oppdateringer lukker dem.">Oppdaterer PC-er og telefoner seg automatisk?</h2>
+            <h2 class="q" tabindex="-1" data-pos="below" data-label="Tilganger" data-advice="Gamle kontoer er åpne dører. En fast sjekkliste for når noen slutter, lukker dem.">Mister folk tilgangen samme dag som de slutter?</h2>
+            <h2 class="q" tabindex="-1" data-pos="below" data-label="Beredskap" data-advice="Når noe skjer, er det for sent å begynne å lete. Ha et navn og et nummer klart.">Vet du hvem du ringer hvis noe går galt en fredag ettermiddag?</h2>
+          </div>
+          <div class="answers" role="group" aria-label="Svar">
+            <button class="answer" type="button" data-answer="Ja">Ja</button>
+            <button class="answer" type="button" data-answer="Nei">Nei</button>
+            <button class="answer" type="button" data-answer="Vet ikke">Vet ikke</button>
+          </div>
+          <button class="back" type="button" disabled>Forrige spørsmål</button>
+        </div>
+
+        <div class="result" hidden>
+          <h2 class="result__score" tabindex="-1" style="--i: 0"><span data-score>0</span> av 5<span class="dot">.</span></h2>
+          <p class="result__summary" style="--i: 1" data-summary></p>
+          <ul class="gaps" style="--i: 2" data-gaps></ul>
+          <div class="result__actions" style="--i: 3">
+            <a class="btn" href="mailto:jurek@polok.no" data-mail>
+              Send meg svarene
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+            <button class="back" type="button" data-restart>Ta sjekken på nytt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tjenester" aria-labelledby="tjenester-tittel">
+      <div class="wrap">
+        <h2 class="section__title" id="tjenester-tittel">Fire ting jeg gjør godt<span class="dot">.</span></h2>
+        <div class="mini">
+          <div><h3>Cybersikkerhet</h3><p>Tofaktor, backup og de kjedelige tingene som redder deg den dagen noe ryker.</p></div>
+          <div><h3>IT-støtte</h3><p>Når noe slutter å virke, tar jeg telefonen. Som regel før lunsj.</p></div>
+          <div><h3>Microsoft 365 og Google Workspace</h3><p>Satt opp slik det burde vært gjort første gang.</p></div>
+          <div><h3>Strategi og rådgivning</h3><p>En halvtime med meg sparer ofte tre møter med leverandører.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="kontakt" aria-labelledby="kontakt-tittel">
+      <div class="wrap">
+        <h2 class="section__title" id="kontakt-tittel">En kaffe, eller en kort e-post<span class="dot">.</span></h2>
+        <p class="contact__lead">Første samtale koster ingenting. Hvis vi ikke passer sammen, sier jeg det.</p>
+        <div class="contact__row"><a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© 2026 Polok IT Consulting</p>
+      <p>Konsept C: sjekken</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const questions = [...document.querySelectorAll(".q")];
+      const segments = [...document.querySelectorAll(".progress li")];
+      const quiz = document.querySelector(".quiz");
+      const result = document.querySelector(".result");
+      const back = document.querySelector(".quiz .back");
+      const count = document.querySelector("[data-count]");
+      const answers = new Array(questions.length).fill(null);
+      let step = 0;
+
+      const show = (next, focus) => {
+        questions.forEach((q, i) => {
+          q.dataset.pos = i < next ? "above" : i > next ? "below" : "current";
+        });
+        segments.forEach((s, i) => s.classList.toggle("is-done", answers[i] !== null));
+        count.textContent = next + 1;
+        back.disabled = next === 0;
+        step = next;
+        if (focus) questions[next].focus();
+      };
+
+      const finish = () => {
+        const score = answers.filter((a) => a === "Ja").length;
+        const gaps = questions.filter((_, i) => answers[i] !== "Ja");
+        document.querySelector("[data-score]").textContent = score;
+        document.querySelector("[data-summary]").textContent =
+          score === questions.length ? "Det er sjelden. Vil du ha et ekstra blikk likevel, er det bare å si ifra."
+          : score >= 3 ? "Godt utgangspunkt. Dette ville jeg sett på:"
+          : "Her er det lurt å ta en prat. Dette ville jeg sett på først:";
+        document.querySelector("[data-gaps]").innerHTML = "";
+        gaps.forEach((q) => {
+          const li = document.createElement("li");
+          const title = document.createElement("strong");
+          title.textContent = q.dataset.label;
+          li.append(title, q.dataset.advice);
+          document.querySelector("[data-gaps]").append(li);
+        });
+        const lines = questions.map((q, i) => `${q.dataset.label}: ${answers[i]}`).join("\n");
+        const body = `Hei Jurek,\n\nJeg tok IT-sjekken på polok.no og fikk ${score} av 5.\n\n${lines}\n\nKan vi ta en prat?\n`;
+        document.querySelector("[data-mail]").href =
+          `mailto:jurek@polok.no?subject=${encodeURIComponent(`IT-sjekken: ${score} av 5`)}&body=${encodeURIComponent(body)}`;
+        segments.forEach((s) => s.classList.add("is-done"));
+        quiz.hidden = true;
+        result.hidden = false;
+        result.querySelector(".result__score").focus();
+      };
+
+      document.querySelectorAll(".answer").forEach((button) => {
+        button.addEventListener("click", () => {
+          answers[step] = button.dataset.answer;
+          segments[step].classList.add("is-done");
+          if (step === questions.length - 1) finish();
+          else show(step + 1, true);
+        });
+      });
+
+      back.addEventListener("click", () => show(Math.max(0, step - 1), true));
+
+      document.querySelector("[data-restart]").addEventListener("click", () => {
+        answers.fill(null);
+        segments.forEach((s) => s.classList.remove("is-done"));
+        result.hidden = true;
+        quiz.hidden = false;
+        show(0, true);
+      });
+    })();
+  </script>
+</body>
+</html>
