@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (section 8)
+Status: direction A chosen; revised after Jurek's review (sections 8 and 9)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -147,3 +147,26 @@ Contact form, blog, CMS, analytics, cookie banner, the check-up tool (unless C i
 Scrolling up takes it apart the other way. It uses only transforms and opacity, triggered by an IntersectionObserver on the last snap point.
 
 **Fallbacks.** Without JavaScript, with reduced motion, or on screens under 600 px tall, the finale is simply the finished card. On screens under 521 px tall, such as a phone on its side, there is no snapping and no sticky head. Services on the very smallest phones (320 x 568) are slightly taller than the screen and scroll a little inside.
+
+## 9. Revision 3: the service slider and the business card
+
+**Screen one** opens with the sentence and then "Jeg hjelper små bedrifter med IT-oppgavene de ikke har tid eller folk til selv." right under it, before the services. There is no email button here any more; the way in is the card at the end.
+
+**Tjenester is a vertical slider.** The first screen, header included, stays pinned for five scroll steps: the intro, then one step per service.
+
+- The four names stand in a column with a hairline track and a brass knob.
+- Each step moves the knob, the brass fill and the ending of the sentence. The service text beside the slider slides up into place.
+- You can hold the knob (or anywhere on the track) and drag it. The knob follows the pointer and the page steps to the nearest service. Clicking a name does the same.
+- The text is larger: names up to 38 px, the service text up to 28 px, the details up to 19 px. The sizes follow the screen height as well as the width, so short laptops and phones still fit one step on one screen.
+
+The knob is a pointer shortcut. The names are ordinary links, and keyboard, screen reader and touch users get the same result without dragging (WCAG 2.5.7).
+
+**The business card.** On desktop the finale is a centred card with the proportions of a business card (1.6 : 1):
+
+- On the left: wordmark, sentence, then name and role.
+- On the right: the services and the three principles.
+- Across the bottom, under a hairline: "En kort e-post er nok.", the honest line and the email.
+
+The contact block drops and shrinks into that band from where it stood as a headline. site.js measures the move, because the card is narrower than the page. The other pieces fall in on top, lowest first. Phones keep a full-screen version of the same card.
+
+**Fallbacks.** Without JavaScript the services are simply listed under the slider names, and those names jump to them. Under 521 px tall the page scrolls normally. The finale is the finished card without JavaScript, with reduced motion, or under 600 px tall.

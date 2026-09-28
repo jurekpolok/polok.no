@@ -30,7 +30,7 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 ## Edit
 
 - Copy lives in `public/index.html` and `public/en/index.html`. Keep both in step.
-- The rolling sentence: each `.phrase__item` in the `<h1>` pairs with the block that has the same `data-phrase` number. Each service is one screen; the links in the Tjenester row point at their ids.
+- The sentence and the service slider: the first screen stays pinned for five scroll steps (`.story__mark`, numbered by `--k`). Step 0 is the intro, steps 1 to 4 are the services in order. Each step pairs with one `.phrase__item` in the `<h1>` and one `.panel__item`, and the slider names link to the `.panel__item` ids.
 - The finale card (`.finale`) repeats the essentials in short form. If you change a service, principle or the about text, update its row in the card too.
 - Photo, phone and org number are prepared as HTML comments. Search for `uncomment`.
 

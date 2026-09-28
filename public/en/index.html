@@ -53,32 +53,36 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-
-  <header class="header">
-    <div class="wrap header__inner" data-hero>
-      <a class="brand" href="./">
-        <svg viewBox="0 0 132 44" role="img" aria-label="Polok">
-          <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
-        </svg>
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#how">How I work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <nav class="lang" aria-label="Language">
-        <a href="../" hreflang="nb" lang="nb">NO</a>
-        <a href="./" aria-current="page">EN</a>
-      </nav>
-    </div>
-  </header>
+  <a class="skip" href="#title">Skip to content</a>
 
   <main id="content">
-    <!-- One screen per service. The sentence and the service row stay at the top; the ending follows the service on screen. -->
+    <!-- The service slider. This screen stays put: each scroll step moves the slider to the next service, the knob can be held and dragged, and each name is a link. -->
     <section class="story" aria-labelledby="title">
-      <div class="story__head">
-        <div class="wrap">
+      <span class="story__mark" aria-hidden="true" style="--k: 0"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 1"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 2"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 3"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 4"></span>
+      <div class="story__stage">
+        <header class="header">
+          <div class="wrap header__inner" data-hero>
+            <a class="brand" href="./">
+              <svg viewBox="0 0 132 44" role="img" aria-label="Polok">
+                <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
+              </svg>
+            </a>
+            <nav class="nav" aria-label="Main">
+              <a href="#how">How I work</a>
+              <a href="#about">About</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <nav class="lang" aria-label="Language">
+              <a href="../" hreflang="nb" lang="nb">NO</a>
+              <a href="./" aria-current="page">EN</a>
+            </nav>
+          </div>
+        </header>
+        <div class="wrap story__wrap">
           <h1 class="story__title" id="title">
             <span class="sr-only">An extra hand with your IT.</span>
             <span aria-hidden="true">
@@ -92,76 +96,65 @@
               </span></span></span>
             </span>
           </h1>
+          <p class="story__lead" data-hero style="--i: 2">I help small businesses with the IT work they don’t have the time or people for.</p>
 
-          <nav class="tabs" aria-labelledby="services-label" data-hero style="--i: 2">
-            <p class="tabs__label" id="services-label">Services</p>
-            <div class="tabs__row">
-              <a class="tabs__tab" href="#security">Security</a>
-              <a class="tabs__tab" href="#it-support">IT support</a>
-              <a class="tabs__tab" href="#microsoft-365">Microsoft 365</a>
-              <a class="tabs__tab" href="#advice">Advice</a>
-              <span class="tabs__bar" aria-hidden="true"></span>
+          <section class="services" id="services" aria-labelledby="services-title" data-hero style="--i: 3">
+            <div class="slider">
+              <h2 class="slider__label" id="services-title">Services</h2>
+              <ul class="slider__stops">
+                <li><a class="slider__stop" href="#security">Security</a></li>
+                <li><a class="slider__stop" href="#it-support">IT support</a></li>
+                <li><a class="slider__stop" href="#microsoft-365">Microsoft 365</a></li>
+                <li><a class="slider__stop" href="#advice">Advice</a></li>
+              </ul>
+              <span class="slider__rail" aria-hidden="true"><span class="slider__fill"></span><span class="slider__knob"></span></span>
             </div>
-          </nav>
+
+            <div class="panel">
+              <article class="panel__item" id="security" data-pos="below" aria-labelledby="security-title">
+                <h3 class="panel__title" id="security-title">Cybersecurity</h3>
+                <p class="panel__lead">Two-factor, backups and the simple steps that make it harder for intruders.</p>
+                <ul class="panel__list">
+                  <li>A review of what you have today</li>
+                  <li>Two-factor and access</li>
+                  <li>Backups</li>
+                  <li>Training to spot scams</li>
+                </ul>
+              </article>
+
+              <article class="panel__item" id="it-support" data-pos="below" aria-labelledby="it-support-title">
+                <h3 class="panel__title" id="it-support-title">IT support</h3>
+                <p class="panel__lead">Someone to ask when something isn’t working, without having to hire anyone.</p>
+                <ul class="panel__list">
+                  <li>User support</li>
+                  <li>Laptops, printers and networks</li>
+                  <li>Setup for new hires</li>
+                </ul>
+              </article>
+
+              <article class="panel__item" id="microsoft-365" data-pos="below" aria-labelledby="microsoft-365-title">
+                <h3 class="panel__title" id="microsoft-365-title">Microsoft 365 and Google Workspace</h3>
+                <p class="panel__lead">Help with setting up, moving to and tidying up Microsoft 365 and Google Workspace.</p>
+                <ul class="panel__list">
+                  <li>Email and domains</li>
+                  <li>Licences</li>
+                  <li>SharePoint and Teams</li>
+                  <li>Moving off old systems</li>
+                </ul>
+              </article>
+
+              <article class="panel__item" id="advice" data-pos="below" aria-labelledby="advice-title">
+                <h3 class="panel__title" id="advice-title">Advice</h3>
+                <p class="panel__lead">An independent view when you’re choosing systems, vendors or what to do first.</p>
+                <ul class="panel__list">
+                  <li>IT budget</li>
+                  <li>Choosing vendors</li>
+                  <li>An honest assessment of what you have today</li>
+                </ul>
+              </article>
+            </div>
+          </section>
         </div>
-      </div>
-
-      <div class="wrap">
-        <div class="intro" data-phrase="0">
-          <p class="intro__lead" data-hero style="--i: 3">I help small businesses with the IT work they don’t have the time or people for.</p>
-          <p data-hero style="--i: 4">
-            <a class="btn" href="mailto:jurek@polok.no">
-              Send me an email
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-            </a>
-          </p>
-        </div>
-
-        <section class="services" id="services" aria-labelledby="services-title">
-          <h2 class="sr-only" id="services-title">Services</h2>
-
-          <article class="service" id="security" data-phrase="1" aria-labelledby="security-title">
-            <h3 class="service__title" id="security-title" data-reveal>Cybersecurity</h3>
-            <p class="service__lead" data-reveal style="--i: 1">Two-factor, backups and the simple steps that make it harder for intruders.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>A review of what you have today</li>
-              <li>Two-factor and access</li>
-              <li>Backups</li>
-              <li>Training to spot scams</li>
-            </ul>
-          </article>
-
-          <article class="service" id="it-support" data-phrase="2" aria-labelledby="it-support-title">
-            <h3 class="service__title" id="it-support-title" data-reveal>IT support</h3>
-            <p class="service__lead" data-reveal style="--i: 1">Someone to ask when something isn’t working, without having to hire anyone.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>User support</li>
-              <li>Laptops, printers and networks</li>
-              <li>Setup for new hires</li>
-            </ul>
-          </article>
-
-          <article class="service" id="microsoft-365" data-phrase="3" aria-labelledby="microsoft-365-title">
-            <h3 class="service__title" id="microsoft-365-title" data-reveal>Microsoft 365 and Google Workspace</h3>
-            <p class="service__lead" data-reveal style="--i: 1">Help with setting up, moving to and tidying up Microsoft 365 and Google Workspace.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>Email and domains</li>
-              <li>Licences</li>
-              <li>SharePoint and Teams</li>
-              <li>Moving off old systems</li>
-            </ul>
-          </article>
-
-          <article class="service" id="advice" data-phrase="4" aria-labelledby="advice-title">
-            <h3 class="service__title" id="advice-title" data-reveal>Advice</h3>
-            <p class="service__lead" data-reveal style="--i: 1">An independent view when you’re choosing systems, vendors or what to do first.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>IT budget</li>
-              <li>Choosing vendors</li>
-              <li>An honest assessment of what you have today</li>
-            </ul>
-          </article>
-        </section>
       </div>
     </section>
 
@@ -206,45 +199,45 @@
     <span class="finale__mark" aria-hidden="true" data-card-mark></span>
     <div class="finale__stage">
       <div class="wrap finale__wrap">
-        <div class="finale__card">
-          <div class="finale__sum" aria-hidden="true">
-            <div class="finale__row finale__brand" style="--i: 5">
-              <svg viewBox="0 0 132 44">
-                <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
-              </svg>
+        <span class="finale__anchor" aria-hidden="true"></span>
+        <div class="finale__place">
+          <div class="finale__card">
+            <div class="finale__who" aria-hidden="true">
+              <div class="finale__row finale__brand" style="--i: 5">
+                <svg viewBox="0 0 132 44">
+                  <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
+                </svg>
+              </div>
+              <p class="finale__row finale__sentence" style="--i: 4">An extra hand with your IT<span class="dot">.</span></p>
+              <p class="finale__row finale__name" style="--i: 1">Jurek Polok<span>Independent IT consultant</span></p>
             </div>
-            <p class="finale__row finale__sentence" style="--i: 4">An extra hand with your IT<span class="dot">.</span></p>
-            <dl class="finale__facts">
-              <div class="finale__row finale__fact" style="--i: 3">
-                <dt>Services</dt>
-                <dd>Security, IT support, Microsoft 365, Google Workspace and advice.</dd>
+            <div class="finale__what" aria-hidden="true">
+              <div class="finale__row finale__group" style="--i: 3">
+                <p class="finale__label">Services</p>
+                <ul class="finale__list"><li>Security</li><li>IT support</li><li>Microsoft 365 and Google Workspace</li><li>Advice</li></ul>
               </div>
-              <div class="finale__row finale__fact" style="--i: 2">
-                <dt>How I work</dt>
-                <dd>Where you need a hand. Honest about what I can’t do. AI, but never blindly.</dd>
+              <div class="finale__row finale__group" style="--i: 2">
+                <p class="finale__label">How I work</p>
+                <ul class="finale__list"><li>Where you need a hand</li><li>Honest about what I can’t do</li><li>AI, but never blindly</li></ul>
               </div>
-              <div class="finale__row finale__fact" style="--i: 1">
-                <dt>About</dt>
-                <dd>Jurek Polok, independent IT consultant.</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="finale__contact">
-            <h2 class="section__title" id="contact-title" data-mask><span class="line"><span class="line__inner">A short email is enough<span class="dot">.</span></span></span></h2>
-            <p class="contact__lead">Tell me what you need help with. If it’s something I can’t do, I’ll say so.</p>
-            <div class="contact__row">
-              <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
-              <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Copied" data-fail="Couldn’t copy" data-announce="Email address copied.">
-                <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span data-label>Copy</span><span class="sr-only"> email address</span>
-              </button>
-              <!-- Phone: add your number and uncomment.
-              <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
-              -->
             </div>
-            <p class="sr-only" role="status" data-copy-status></p>
+            <span class="finale__rule" aria-hidden="true"></span>
+            <div class="finale__contact">
+              <h2 class="finale__title" id="contact-title" data-mask><span class="line"><span class="line__inner">A short email is enough<span class="dot">.</span></span></span></h2>
+              <p class="contact__lead">Tell me what you need help with. If it’s something I can’t do, I’ll say so.</p>
+              <div class="contact__row">
+                <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
+                <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Copied" data-fail="Couldn’t copy" data-announce="Email address copied.">
+                  <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-label>Copy</span><span class="sr-only"> email address</span>
+                </button>
+                <!-- Phone: add your number and uncomment.
+                <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
+                -->
+              </div>
+              <p class="sr-only" role="status" data-copy-status></p>
+            </div>
           </div>
         </div>
 

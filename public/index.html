@@ -53,32 +53,36 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#innhold">Hopp til innhold</a>
-
-  <header class="header">
-    <div class="wrap header__inner" data-hero>
-      <a class="brand" href="./">
-        <svg viewBox="0 0 132 44" role="img" aria-label="Polok">
-          <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
-        </svg>
-      </a>
-      <nav class="nav" aria-label="Hovedmeny">
-        <a href="#slik-jobber-jeg">Slik jobber jeg</a>
-        <a href="#om-meg">Om meg</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
-      <nav class="lang" aria-label="Språk">
-        <a href="./" aria-current="page">NO</a>
-        <a href="en/" hreflang="en" lang="en">EN</a>
-      </nav>
-    </div>
-  </header>
+  <a class="skip" href="#tittel">Hopp til innhold</a>
 
   <main id="innhold">
-    <!-- One screen per service. The sentence and the service row stay at the top; the ending follows the service on screen. -->
+    <!-- The service slider. This screen stays put: each scroll step moves the slider to the next service, the knob can be held and dragged, and each name is a link. -->
     <section class="story" aria-labelledby="tittel">
-      <div class="story__head">
-        <div class="wrap">
+      <span class="story__mark" aria-hidden="true" style="--k: 0"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 1"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 2"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 3"></span>
+      <span class="story__mark" aria-hidden="true" style="--k: 4"></span>
+      <div class="story__stage">
+        <header class="header">
+          <div class="wrap header__inner" data-hero>
+            <a class="brand" href="./">
+              <svg viewBox="0 0 132 44" role="img" aria-label="Polok">
+                <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
+              </svg>
+            </a>
+            <nav class="nav" aria-label="Hovedmeny">
+              <a href="#slik-jobber-jeg">Slik jobber jeg</a>
+              <a href="#om-meg">Om meg</a>
+              <a href="#kontakt">Kontakt</a>
+            </nav>
+            <nav class="lang" aria-label="Språk">
+              <a href="./" aria-current="page">NO</a>
+              <a href="en/" hreflang="en" lang="en">EN</a>
+            </nav>
+          </div>
+        </header>
+        <div class="wrap story__wrap">
           <h1 class="story__title" id="tittel">
             <span class="sr-only">En ekstra hånd med IT-en.</span>
             <span aria-hidden="true">
@@ -92,76 +96,65 @@
               </span></span></span>
             </span>
           </h1>
+          <p class="story__lead" data-hero style="--i: 2">Jeg hjelper små bedrifter med IT&#8209;oppgavene de ikke har tid eller folk til selv.</p>
 
-          <nav class="tabs" aria-labelledby="tjenester-merke" data-hero style="--i: 2">
-            <p class="tabs__label" id="tjenester-merke">Tjenester</p>
-            <div class="tabs__row">
-              <a class="tabs__tab" href="#sikkerhet">Sikkerhet</a>
-              <a class="tabs__tab" href="#it-stotte">IT-støtte</a>
-              <a class="tabs__tab" href="#microsoft-365">Microsoft 365</a>
-              <a class="tabs__tab" href="#radgivning">Rådgivning</a>
-              <span class="tabs__bar" aria-hidden="true"></span>
+          <section class="services" id="tjenester" aria-labelledby="tjenester-tittel" data-hero style="--i: 3">
+            <div class="slider">
+              <h2 class="slider__label" id="tjenester-tittel">Tjenester</h2>
+              <ul class="slider__stops">
+                <li><a class="slider__stop" href="#sikkerhet">Sikkerhet</a></li>
+                <li><a class="slider__stop" href="#it-stotte">IT-støtte</a></li>
+                <li><a class="slider__stop" href="#microsoft-365">Microsoft 365</a></li>
+                <li><a class="slider__stop" href="#radgivning">Rådgivning</a></li>
+              </ul>
+              <span class="slider__rail" aria-hidden="true"><span class="slider__fill"></span><span class="slider__knob"></span></span>
             </div>
-          </nav>
+
+            <div class="panel">
+              <article class="panel__item" id="sikkerhet" data-pos="below" aria-labelledby="sikkerhet-tittel">
+                <h3 class="panel__title" id="sikkerhet-tittel">Cybersikkerhet</h3>
+                <p class="panel__lead">Tofaktor, backup og de enkle grepene som gjør det vanskeligere for uvedkommende.</p>
+                <ul class="panel__list">
+                  <li>Gjennomgang av det dere har i dag</li>
+                  <li>Tofaktor og tilganger</li>
+                  <li>Backup</li>
+                  <li>Opplæring i å kjenne igjen svindel</li>
+                </ul>
+              </article>
+
+              <article class="panel__item" id="it-stotte" data-pos="below" aria-labelledby="it-stotte-tittel">
+                <h3 class="panel__title" id="it-stotte-tittel">IT-støtte</h3>
+                <p class="panel__lead">En å spørre når noe ikke virker, uten at dere må ansette noen.</p>
+                <ul class="panel__list">
+                  <li>Brukerstøtte</li>
+                  <li>PC-er, skrivere og nettverk</li>
+                  <li>Klargjøring når dere får nye ansatte</li>
+                </ul>
+              </article>
+
+              <article class="panel__item" id="microsoft-365" data-pos="below" aria-labelledby="microsoft-365-tittel">
+                <h3 class="panel__title" id="microsoft-365-tittel">Microsoft 365 og Google Workspace</h3>
+                <p class="panel__lead">Hjelp med oppsett, flytting og rydding i Microsoft 365 og Google Workspace.</p>
+                <ul class="panel__list">
+                  <li>E-post og domene</li>
+                  <li>Lisenser</li>
+                  <li>SharePoint og Teams</li>
+                  <li>Flytting fra gamle løsninger</li>
+                </ul>
+              </article>
+
+              <article class="panel__item" id="radgivning" data-pos="below" aria-labelledby="radgivning-tittel">
+                <h3 class="panel__title" id="radgivning-tittel">Rådgivning</h3>
+                <p class="panel__lead">Et uavhengig blikk når dere skal velge løsninger, leverandører eller hva som bør gjøres først.</p>
+                <ul class="panel__list">
+                  <li>IT-budsjett</li>
+                  <li>Valg av leverandører</li>
+                  <li>En ærlig vurdering av det dere har i dag</li>
+                </ul>
+              </article>
+            </div>
+          </section>
         </div>
-      </div>
-
-      <div class="wrap">
-        <div class="intro" data-phrase="0">
-          <p class="intro__lead" data-hero style="--i: 3">Jeg hjelper små bedrifter med IT&#8209;oppgavene de ikke har tid eller folk til selv.</p>
-          <p data-hero style="--i: 4">
-            <a class="btn" href="mailto:jurek@polok.no">
-              Send meg en e-post
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-            </a>
-          </p>
-        </div>
-
-        <section class="services" id="tjenester" aria-labelledby="tjenester-tittel">
-          <h2 class="sr-only" id="tjenester-tittel">Tjenester</h2>
-
-          <article class="service" id="sikkerhet" data-phrase="1" aria-labelledby="sikkerhet-tittel">
-            <h3 class="service__title" id="sikkerhet-tittel" data-reveal>Cybersikkerhet</h3>
-            <p class="service__lead" data-reveal style="--i: 1">Tofaktor, backup og de enkle grepene som gjør det vanskeligere for uvedkommende.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>Gjennomgang av det dere har i dag</li>
-              <li>Tofaktor og tilganger</li>
-              <li>Backup</li>
-              <li>Opplæring i å kjenne igjen svindel</li>
-            </ul>
-          </article>
-
-          <article class="service" id="it-stotte" data-phrase="2" aria-labelledby="it-stotte-tittel">
-            <h3 class="service__title" id="it-stotte-tittel" data-reveal>IT-støtte</h3>
-            <p class="service__lead" data-reveal style="--i: 1">En å spørre når noe ikke virker, uten at dere må ansette noen.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>Brukerstøtte</li>
-              <li>PC-er, skrivere og nettverk</li>
-              <li>Klargjøring når dere får nye ansatte</li>
-            </ul>
-          </article>
-
-          <article class="service" id="microsoft-365" data-phrase="3" aria-labelledby="microsoft-365-tittel">
-            <h3 class="service__title" id="microsoft-365-tittel" data-reveal>Microsoft 365 og Google Workspace</h3>
-            <p class="service__lead" data-reveal style="--i: 1">Hjelp med oppsett, flytting og rydding i Microsoft 365 og Google Workspace.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>E-post og domene</li>
-              <li>Lisenser</li>
-              <li>SharePoint og Teams</li>
-              <li>Flytting fra gamle løsninger</li>
-            </ul>
-          </article>
-
-          <article class="service" id="radgivning" data-phrase="4" aria-labelledby="radgivning-tittel">
-            <h3 class="service__title" id="radgivning-tittel" data-reveal>Rådgivning</h3>
-            <p class="service__lead" data-reveal style="--i: 1">Et uavhengig blikk når dere skal velge løsninger, leverandører eller hva som bør gjøres først.</p>
-            <ul class="service__list" data-reveal style="--i: 2">
-              <li>IT-budsjett</li>
-              <li>Valg av leverandører</li>
-              <li>En ærlig vurdering av det dere har i dag</li>
-            </ul>
-          </article>
-        </section>
       </div>
     </section>
 
@@ -206,45 +199,45 @@
     <span class="finale__mark" aria-hidden="true" data-card-mark></span>
     <div class="finale__stage">
       <div class="wrap finale__wrap">
-        <div class="finale__card">
-          <div class="finale__sum" aria-hidden="true">
-            <div class="finale__row finale__brand" style="--i: 5">
-              <svg viewBox="0 0 132 44">
-                <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
-              </svg>
+        <span class="finale__anchor" aria-hidden="true"></span>
+        <div class="finale__place">
+          <div class="finale__card">
+            <div class="finale__who" aria-hidden="true">
+              <div class="finale__row finale__brand" style="--i: 5">
+                <svg viewBox="0 0 132 44">
+                  <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
+                </svg>
+              </div>
+              <p class="finale__row finale__sentence" style="--i: 4">En ekstra hånd med IT&#8209;en<span class="dot">.</span></p>
+              <p class="finale__row finale__name" style="--i: 1">Jurek Polok<span>Uavhengig IT-konsulent</span></p>
             </div>
-            <p class="finale__row finale__sentence" style="--i: 4">En ekstra hånd med IT&#8209;en<span class="dot">.</span></p>
-            <dl class="finale__facts">
-              <div class="finale__row finale__fact" style="--i: 3">
-                <dt>Tjenester</dt>
-                <dd>Sikkerhet, IT-støtte, Microsoft 365, Google Workspace og rådgivning.</dd>
+            <div class="finale__what" aria-hidden="true">
+              <div class="finale__row finale__group" style="--i: 3">
+                <p class="finale__label">Tjenester</p>
+                <ul class="finale__list"><li>Sikkerhet</li><li>IT-støtte</li><li>Microsoft 365 og Google Workspace</li><li>Rådgivning</li></ul>
               </div>
-              <div class="finale__row finale__fact" style="--i: 2">
-                <dt>Slik jobber jeg</dt>
-                <dd>Der dere ikke rekker selv. Ærlig om det jeg ikke kan. AI, men aldri blindt.</dd>
+              <div class="finale__row finale__group" style="--i: 2">
+                <p class="finale__label">Slik jobber jeg</p>
+                <ul class="finale__list"><li>Der dere ikke rekker selv</li><li>Ærlig om det jeg ikke kan</li><li>AI, men aldri blindt</li></ul>
               </div>
-              <div class="finale__row finale__fact" style="--i: 1">
-                <dt>Om meg</dt>
-                <dd>Jurek Polok, uavhengig IT-konsulent.</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="finale__contact">
-            <h2 class="section__title" id="kontakt-tittel" data-mask><span class="line"><span class="line__inner">En kort e-post er nok<span class="dot">.</span></span></span></h2>
-            <p class="contact__lead">Fortell hva dere trenger hjelp med. Er det noe jeg ikke kan, sier jeg det.</p>
-            <div class="contact__row">
-              <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
-              <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Kopiert" data-fail="Kunne ikke kopiere" data-announce="E-postadressen er kopiert.">
-                <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span data-label>Kopier</span><span class="sr-only"> e-postadressen</span>
-              </button>
-              <!-- Phone: add your number and uncomment.
-              <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
-              -->
             </div>
-            <p class="sr-only" role="status" data-copy-status></p>
+            <span class="finale__rule" aria-hidden="true"></span>
+            <div class="finale__contact">
+              <h2 class="finale__title" id="kontakt-tittel" data-mask><span class="line"><span class="line__inner">En kort e-post er nok<span class="dot">.</span></span></span></h2>
+              <p class="contact__lead">Fortell hva dere trenger hjelp med. Er det noe jeg ikke kan, sier jeg det.</p>
+              <div class="contact__row">
+                <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
+                <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Kopiert" data-fail="Kunne ikke kopiere" data-announce="E-postadressen er kopiert.">
+                  <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-label>Kopier</span><span class="sr-only"> e-postadressen</span>
+                </button>
+                <!-- Phone: add your number and uncomment.
+                <a class="phone" href="tel:+4700000000">+47 000 00 000</a>
+                -->
+              </div>
+              <p class="sr-only" role="status" data-copy-status></p>
+            </div>
           </div>
         </div>
 

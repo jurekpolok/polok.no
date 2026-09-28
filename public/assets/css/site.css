@@ -364,7 +364,6 @@ svg {
 }
 
 .header,
-.service,
 .page {
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -375,38 +374,33 @@ svg {
   min-height: 100svh;
 }
 
-/* ---------- Story: the sentence, the service row and one service per screen ---------- */
+/* ---------- Story: the sentence and the service slider ---------- */
 
 .story {
-  /* The headline follows the page width, and the screen height so a short laptop keeps room for the service. */
-  --title-size: clamp(30px, min((min(100vw, var(--max-w)) - 2 * var(--gutter)) * 0.113, 10svh), 88px);
-  /* Height of the sticky head. site.js measures it; this estimate covers the first paint and no JavaScript. */
-  --head-h: calc(var(--page-top) + 2.1 * var(--title-size) + 128px);
-  --slot-gap: clamp(20px, 5svh, 56px);
+  /* The headline follows the page width, and the screen height so a short laptop keeps room for the slider. */
+  --title-size: clamp(30px, min((min(100vw, var(--max-w)) - 2 * var(--gutter)) * 0.113, 9svh), 84px);
+  position: relative;
 }
 
-/* The head stays at the top while the services scroll up under it. */
-.story__head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding-block: var(--page-top) clamp(14px, 2.5svh, 24px);
-  background: var(--bg);
+/* One invisible step per screen of scrolling: the intro, then each service. */
+.story__mark {
+  display: none;
 }
 
-.story__head::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: 32px;
-  background: linear-gradient(var(--bg), transparent);
-  pointer-events: none;
+.story__stage {
+  padding-bottom: clamp(24px, 4svh, 48px);
+}
+
+.story__wrap {
+  display: grid;
+  padding-top: clamp(8px, 3svh, 40px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
 }
 
 /* "En ekstra hånd med" is 8.6em wide and must stay on one line. */
 .story__title {
+  grid-column: 1 / -1;
   font-size: var(--title-size);
   line-height: 1.05;
   letter-spacing: -0.025em;
@@ -450,109 +444,229 @@ svg {
   transition: none;
 }
 
-/* The service row: labelled, and a brass bar under the service on screen. */
-.tabs {
-  margin-top: clamp(16px, 3.5svh, 40px);
+.story__lead {
+  grid-column: 1 / span 8;
+  max-width: 36ch;
+  margin-top: clamp(14px, 2.6svh, 28px);
+  color: var(--text-2);
+  font-size: clamp(18px, min(1.9vw, 3.4svh), 26px);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.tabs__label {
+/* Services: a vertical slider, and the chosen service beside it. */
+.services {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+  margin-top: clamp(28px, 6svh, 72px);
+}
+
+.slider {
+  --rail-w: 40px;
+  position: relative;
+  grid-column: 1 / span 4;
+}
+
+.slider__label {
   color: var(--text-2);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.01em;
 }
 
-.tabs__row {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-  margin-top: 4px;
-  border-bottom: 1px solid var(--line);
+.slider__stops {
+  margin-top: clamp(6px, 1.4svh, 14px);
 }
 
-.tabs__tab {
-  padding-block: 8px 12px;
+.slider__stop {
+  display: inline-block;
+  padding-block: clamp(3px, 0.8svh, 8px);
   color: var(--text-2);
-  font-size: clamp(17px, 1.6vw, 22px);
+  font-size: clamp(24px, min(2.6vw, 4.6svh), 38px);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   text-decoration: none;
   transition: color var(--dur) var(--ease);
 }
 
-.tabs__tab:hover,
-.tabs__tab[aria-current] {
+.slider__stop:hover,
+.slider__stop[aria-current] {
   color: var(--text);
 }
 
-.tabs__bar {
+/* The rail: a hairline track, a brass fill and a knob that can be held and dragged.
+   It only appears while the screen is pinned; site.js places the knob. */
+.slider__rail {
   position: absolute;
+  top: 0;
+  bottom: 0;
   left: 0;
-  bottom: -1px;
-  width: 100px;
-  height: 2px;
+  display: none;
+  width: var(--rail-w);
+  cursor: grab;
+  touch-action: none;
+}
+
+.slider__rail::before,
+.slider__fill {
+  content: "";
+  position: absolute;
+  top: var(--top, 0px);
+  left: 7px;
+  width: 1px;
+  height: var(--len, 0px);
+}
+
+.slider__rail::before {
+  background: var(--line);
+}
+
+.slider__fill {
   background: var(--accent);
-  transform-origin: left;
-  transform: translateX(var(--x, 0)) scaleX(var(--s, 0));
+  transform-origin: top;
+  transform: scaleY(var(--f, 0));
   transition: transform 480ms var(--ease-out);
 }
 
-/* Screen one: what I do, and the way to reach me. */
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(24px, 4svh, 36px);
-  min-height: calc(100vh - var(--header-h) - var(--head-h));
-  min-height: calc(100svh - var(--header-h) - var(--head-h));
-  padding-block: var(--slot-gap) 48px;
+.slider__knob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+  transform: translateY(calc(var(--y, 0px) - 50%));
+  transition: transform 480ms var(--ease-out);
 }
 
-.intro__lead {
-  max-width: 34ch;
+.slider.is-dragging .slider__knob,
+.slider.is-dragging .slider__fill {
+  transition: none;
+}
+
+.slider.is-dragging .slider__rail {
+  cursor: grabbing;
+}
+
+/* The chosen service. Without JavaScript all four are simply listed. */
+.panel {
+  grid-column: 6 / -1;
+  display: grid;
+  gap: 40px;
+}
+
+.panel__item {
+  transition: opacity 360ms var(--ease-out), transform 560ms var(--ease-out);
+}
+
+.panel__title {
+  margin-bottom: 10px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.panel__lead {
+  max-width: 30ch;
   color: var(--text);
-  font-size: clamp(19px, 1.7vw, 24px);
-  line-height: 1.45;
+  font-size: clamp(20px, min(2vw, 3.6svh), 28px);
+  line-height: 1.4;
   text-wrap: pretty;
 }
 
-/* One service per screen, set below the head. */
-.service {
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-block: calc(var(--head-h) + var(--slot-gap)) 48px;
-}
-
-.service__title {
-  font-size: clamp(26px, min(3vw, 5.5svh), 40px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.service__lead {
-  max-width: 40ch;
-  margin-top: 14px;
-  color: var(--text);
-  font-size: clamp(18px, 1.6vw, 22px);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.service__list {
+.panel__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gap);
-  max-width: 760px;
-  margin-top: clamp(20px, 4svh, 40px);
-  font-size: 16px;
+  margin-top: clamp(16px, 3svh, 32px);
+  font-size: clamp(16px, min(1.3vw, 2.6svh), 19px);
 }
 
-.service__list li {
+.panel__list li {
   padding-block: clamp(8px, 1.4svh, 12px);
   border-top: 1px solid var(--line);
+}
+
+/* With JavaScript and room, the first screen, header included, is pinned: five steps of scrolling move the slider through the services. */
+@media (min-height: 521px) {
+  .js .story {
+    height: 500vh;
+    height: 500svh;
+  }
+
+  .js .story__mark {
+    position: absolute;
+    top: calc(var(--k) * 100vh);
+    top: calc(var(--k) * 100svh);
+    left: 0;
+    display: block;
+    width: 1px;
+    height: 100vh;
+    height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .js .story__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .js .slider {
+    padding-left: var(--rail-w);
+  }
+
+  .js .slider__rail {
+    display: block;
+  }
+
+  .js .panel {
+    gap: 0;
+    /* Level with the first service in the slider. */
+    margin-top: calc(15px * 1.4 + clamp(6px, 1.4svh, 14px));
+  }
+
+  .js .panel__item {
+    grid-area: 1 / 1;
+  }
+
+  .js .panel__item[data-pos="above"],
+  .js .panel__item[data-pos="below"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .js .panel__item[data-pos="above"] {
+    transform: translateY(-32px);
+  }
+
+  .js .panel__item[data-pos="below"] {
+    transform: translateY(32px);
+  }
+
+  .js .panel__item.is-instant {
+    transition: none;
+  }
+
+  /* The slider already names the service. */
+  .js .panel__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ---------- Sections ---------- */
@@ -780,6 +894,7 @@ svg {
   text-decoration-color: var(--accent);
 }
 
+
 /* ---------- Finale: the last screen, and the card everything falls into ---------- */
 
 .finale {
@@ -805,10 +920,24 @@ svg {
 }
 
 .finale__wrap {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
   padding-top: var(--card-top);
+}
+
+/* Where the contact heading stands before the card forms: the same place as every other headline. */
+.finale__anchor {
+  position: absolute;
+  top: var(--page-top);
+  left: var(--gutter);
+}
+
+.finale__place {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .finale__card {
@@ -817,11 +946,11 @@ svg {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: clamp(16px, 4svh, 56px);
+  gap: clamp(16px, 3svh, 40px);
   padding-block: var(--card-pad);
 }
 
-/* The card's edge sits in the page gutter, so nothing inside it has to move sideways. */
+/* On phones the card's edge sits in the page gutter, so the text inside keeps its place. */
 .finale__card::before {
   content: "";
   position: absolute;
@@ -843,54 +972,71 @@ svg {
 }
 
 .finale__sentence {
-  margin-top: clamp(10px, 2.5svh, 28px);
+  margin-top: clamp(10px, 2.4svh, 32px);
   color: var(--text);
-  font-size: clamp(24px, min(4.6vw, 6.5svh), 68px);
+  font-size: clamp(24px, min(3.4vw, 6svh), 52px);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-.finale__facts {
-  margin-top: clamp(12px, 3svh, 40px);
-}
-
-.finale__fact {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  align-items: baseline;
-  padding-block: clamp(6px, 1.6svh, 20px);
-  border-top: 1px solid var(--line);
-}
-
-.finale__fact dt {
-  grid-column: 1 / span 3;
-  color: var(--text-2);
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.finale__fact dd {
-  grid-column: 4 / span 9;
-  margin: 0;
+.finale__name {
+  margin-top: clamp(10px, 2.4svh, 32px);
   color: var(--text);
-  font-size: clamp(15px, 1.6vw, 22px);
-  line-height: 1.45;
-  text-wrap: pretty;
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.finale__name span {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.82em;
+  font-weight: 400;
+}
+
+.finale__group + .finale__group {
+  margin-top: clamp(12px, 3svh, 32px);
+}
+
+.finale__label {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.finale__list {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: clamp(15px, min(1.3vw, 2.8svh), 19px);
+  line-height: 1.5;
+}
+
+.finale__rule {
+  display: none;
 }
 
 .finale__contact {
   margin-top: auto;
 }
 
+/* A section heading until the card forms; in the card it is smaller, and site.js scales it up to match. */
+.finale__title {
+  font-size: clamp(30px, min(4.6vw, 7svh), 60px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
 .finale__contact .contact__lead {
-  margin-top: 12px;
+  margin-top: 10px;
+  font-size: 16px;
 }
 
 .finale__contact .contact__row {
-  margin-top: clamp(12px, 3svh, 40px);
+  margin-top: clamp(10px, 2.4svh, 24px);
 }
 
 .finale .email {
@@ -905,6 +1051,82 @@ svg {
   gap: 0 24px;
   min-height: var(--base-h);
   font-size: 14px;
+}
+
+/* Desktop: a business card, centred, with everything in one place. */
+@media (min-width: 900px) {
+  .finale__place {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .finale__card {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: clamp(32px, 5vw, 80px);
+    width: min(1040px, 100%, (100vh - var(--base-h) - 2 * var(--card-top)) * 1.6);
+    width: min(1040px, 100%, (100svh - var(--base-h) - 2 * var(--card-top)) * 1.6);
+    aspect-ratio: 1.6;
+    padding: clamp(24px, 5svh, 56px) clamp(28px, 4.4vw, 64px);
+  }
+
+  .finale__card::before {
+    inset: 0;
+    border-radius: 8px;
+  }
+
+  .finale__who {
+    grid-area: 1 / 1;
+  }
+
+  .finale__what {
+    grid-area: 1 / 2;
+  }
+
+  .finale__rule {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: end;
+    display: block;
+    height: 1px;
+    margin-bottom: clamp(4px, 1svh, 12px);
+    background: var(--line);
+  }
+
+  .finale__contact {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-top: 0;
+  }
+
+  .finale__title {
+    font-size: clamp(24px, min(2.8vw, 5svh), 40px);
+  }
+
+  .finale__contact .contact__lead {
+    font-size: clamp(15px, min(1.3vw, 2.4svh), 18px);
+  }
+
+  .finale .email {
+    font-size: clamp(24px, min(2.8vw, 5svh), 40px);
+  }
+
+  .finale__brand svg {
+    height: clamp(22px, 3.4svh, 30px);
+  }
+
+  .finale__name {
+    font-size: clamp(17px, min(1.6vw, 2.8svh), 22px);
+  }
+
+  .finale__label {
+    font-size: 15px;
+  }
+
+  .finale__list {
+    font-size: clamp(16px, min(1.5vw, 3svh), 21px);
+  }
 }
 
 /* ---------- Small screens ---------- */
@@ -923,61 +1145,58 @@ svg {
     margin-left: auto;
   }
 
-  .story {
-    --head-h: calc(var(--page-top) + 2.1 * var(--title-size) + 100px);
+  /* Phones: the slider sits above the chosen service. */
+  .story__lead {
+    grid-column: 1 / -1;
+    font-size: clamp(17px, 2.8svh, 19px);
   }
 
-  .tabs__row {
-    gap: 0 18px;
+  .services {
+    margin-top: clamp(14px, 3.5svh, 40px);
   }
 
-  /* The row may wrap here, so each word carries its own underline instead of the sliding bar. */
-  .tabs__tab {
-    margin-bottom: -1px;
-    padding-block: 6px 8px;
-    border-bottom: 2px solid transparent;
-    font-size: 15px;
-    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  .slider,
+  .panel {
+    grid-column: 1 / -1;
   }
 
-  .tabs__tab[aria-current] {
-    border-bottom-color: var(--accent);
+  .slider {
+    --rail-w: 34px;
   }
 
-  .tabs__bar {
-    display: none;
+  .slider__stop {
+    padding-block: clamp(2px, 0.6svh, 6px);
+    font-size: clamp(21px, 3.6svh, 26px);
   }
 
-  /* Small phones: one service must still fit one screen. */
-  .story {
-    --slot-gap: clamp(16px, 4svh, 40px);
+  .js .panel {
+    margin-top: clamp(14px, 2.6svh, 28px);
   }
 
-  .tabs {
-    margin-top: clamp(12px, 3svh, 32px);
+  .panel__lead {
+    max-width: none;
+    font-size: 18px;
   }
 
-  .service {
-    padding-bottom: 24px;
-  }
-
-  .service__title {
-    font-size: 24px;
-  }
-
-  .service__lead {
+  /* The details run on in one paragraph, so a service still fits one screen. */
+  .panel__list {
+    display: block;
     margin-top: 10px;
-    font-size: 17px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.5;
   }
 
-  .service__list {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: clamp(14px, 3svh, 28px);
-    font-size: 15px;
+  .panel__list li {
+    display: inline;
+    padding: 0;
+    border: 0;
   }
 
-  .service__list li {
-    padding-block: clamp(6px, 1.2svh, 10px);
+  .panel__list li:not(:last-child)::after {
+    content: "·";
+    margin-inline: 0.4em;
+    color: var(--text-3);
   }
 
   .principle {
@@ -1019,23 +1238,18 @@ svg {
     height: 22px;
   }
 
-  /* A run-in label saves a line per row. */
-  .finale__fact {
-    display: block;
-  }
-
-  .finale__fact dt,
-  .finale__fact dd {
-    display: inline;
-  }
-
-  .finale__fact dt {
-    margin-right: 6px;
+  .finale__label {
     font-size: 13px;
   }
 
-  .finale__contact .contact__lead {
-    font-size: 16px;
+  .finale__list li {
+    display: inline;
+  }
+
+  .finale__list li:not(:last-child)::after {
+    content: "·";
+    margin-inline: 0.4em;
+    color: var(--text-3);
   }
 }
 
@@ -1045,24 +1259,10 @@ svg {
     scroll-snap-type: none;
   }
 
-  .story__head {
-    position: relative;
-  }
-
-  .story__head::after {
-    display: none;
-  }
-
   .page,
-  .intro,
-  .service,
   .finale,
   .finale__stage {
     min-height: 0;
-  }
-
-  .service {
-    padding-top: 56px;
   }
 }
 
@@ -1073,7 +1273,7 @@ svg {
     scroll-behavior: smooth;
   }
 
-  /* Entrance: header, headline lines, then the service row, the lead and the button. Waits for the brand font. */
+  /* Entrance: header, headline lines, then the lead and the services. Waits for the brand font. */
   .js [data-hero] {
     opacity: 0;
     transform: translateY(12px);
@@ -1179,9 +1379,11 @@ svg {
     height: var(--base-h);
   }
 
-  /* Before the last step: the contact part stands where every headline stands, and the rest waits above the screen. */
+  /* Before the last step the contact part stands, full size, where every headline stands (site.js measures it),
+     and the rest waits above the screen. */
   .js .finale__contact {
-    transform: translateY(calc(var(--page-top) - 100svh + var(--base-h) + var(--card-pad) + 100%));
+    transform-origin: 0 0;
+    transform: translate(var(--lift-x, 0px), var(--lift-y, 0px)) scale(var(--lift-s, 1));
     transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1) 240ms;
   }
 
@@ -1192,10 +1394,14 @@ svg {
     transition-delay: calc((5 - var(--i, 0)) * 40ms);
   }
 
-  .js .finale__card::before {
+  .js .finale__card::before,
+  .js .finale__rule {
     opacity: 0;
-    transform: scale(1.03);
     transition: opacity 360ms var(--ease) 300ms, transform 520ms var(--ease) 300ms;
+  }
+
+  .js .finale__card::before {
+    transform: scale(1.03);
   }
 
   /* The small print waits for the card, so the step before it does not look like the end of the page. */
@@ -1208,7 +1414,7 @@ svg {
     opacity: 1;
   }
 
-  /* The last step: the contact part drops to the foot of the card and the rest falls in on top of it, lowest first. */
+  /* The last step: the contact part drops into the foot of the card and the rest falls in on top of it, lowest first. */
   .js .finale.is-card .finale__contact {
     transform: none;
     transition: transform 760ms cubic-bezier(0.7, 0, 0.25, 1);
@@ -1220,7 +1426,8 @@ svg {
     transition-delay: calc(var(--i, 0) * 60ms + 100ms);
   }
 
-  .js .finale.is-card .finale__card::before {
+  .js .finale.is-card .finale__card::before,
+  .js .finale.is-card .finale__rule {
     opacity: 1;
     transform: none;
     transition: opacity 480ms var(--ease-out), transform 640ms var(--ease-out);
@@ -1235,7 +1442,9 @@ svg {
 /* Asked for less motion: state changes stay, movement goes. */
 @media (prefers-reduced-motion: reduce) {
   .phrase__item,
-  .tabs__bar {
+  .panel__item,
+  .slider__knob,
+  .slider__fill {
     transition: none;
   }
 }
