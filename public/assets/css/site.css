@@ -1,0 +1,925 @@
+/* polok.no
+   Tokens come from the Polok IT Consulting design system (tokens.json).
+   Additions that exist only on the site are marked "site:". */
+
+/* ---------- Fonts: IBM Plex Sans, variable weight (OFL, see ../fonts/OFL.txt) ---------- */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Design system: colour */
+  --paper: #f7f6f1;
+  --paper-2: #efede5;
+  --paper-edge: #d8d4c5;
+  --ink: #1a2e2a;
+  --ink-2: #2d4a44;
+  --ink-3: #4d6661;
+  --ink-4: #7a8a86;
+  --ink-5: #9faaa6;
+  --brass: #c9a96e;
+  --brass-deep: #a88845;
+  --brass-soft: #e8d8b4;
+  --ink-paper: #f4f1e8;
+  --ink-paper-2: #c8c4b6;
+
+  /* Design system: type and motion */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 360ms;
+  --dur-reveal: 700ms; /* site: entrance reveals */
+
+  /* Roles, light */
+  --bg: var(--paper);
+  --surface: var(--paper-2);
+  --text: var(--ink);
+  --text-2: var(--ink-3);
+  --text-3: var(--ink-4);
+  --line: var(--paper-edge);
+  --accent: var(--brass);
+  --focus: var(--brass-deep);
+  --btn-bg: var(--ink);
+  --btn-bg-hover: var(--ink-2);
+  --btn-text: var(--ink-paper);
+
+  /* Layout */
+  --max-w: 1200px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --gap: 32px;
+  --header-h: 72px;
+
+  color-scheme: light;
+}
+
+/* site: dark mode, from the design system's inverted pair (ink ground, ink-paper type) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--ink);
+    --surface: rgba(244, 241, 232, 0.05);
+    --text: var(--ink-paper);
+    --text-2: var(--ink-paper-2);
+    --text-3: var(--ink-5);
+    --line: rgba(244, 241, 232, 0.14);
+    --focus: var(--brass);
+    --btn-bg: var(--ink-paper);
+    --btn-bg-hover: var(--ink-paper-2);
+    --btn-text: var(--ink);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--ink);
+  --surface: rgba(244, 241, 232, 0.05);
+  --text: var(--ink-paper);
+  --text-2: var(--ink-paper-2);
+  --text-3: var(--ink-5);
+  --line: rgba(244, 241, 232, 0.14);
+  --focus: var(--brass);
+  --btn-bg: var(--ink-paper);
+  --btn-bg-hover: var(--ink-paper-2);
+  --btn-text: var(--ink);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--brass-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  top: 12px;
+  left: var(--gutter);
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: 2px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* The brass full stop from the wordmark ends every headline. */
+.dot {
+  color: var(--accent);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Header ---------- */
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin-left: -4px;
+  padding-inline: 4px;
+  color: var(--text);
+}
+
+.brand svg {
+  width: auto;
+  height: 26px;
+}
+
+.brand .wordmark__dot {
+  fill: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.nav a {
+  position: relative;
+  padding-block: 6px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a::after,
+.email::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+
+.nav a::after {
+  bottom: 2px;
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.lang {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.lang a,
+.lang span {
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.lang a:hover {
+  color: var(--text);
+}
+
+.lang [aria-current] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn .icon {
+  transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover .icon {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Story: the sentence and the services ---------- */
+
+.story__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.story__grid {
+  padding-top: var(--story-top);
+}
+
+.story {
+  --story-top: clamp(32px, 6vw, 88px);
+}
+
+.story__head {
+  grid-column: 1 / span 7;
+  container-type: inline-size;
+}
+
+/* Sized against its own column: "Jeg holder små bedrifter" is 10.7em wide and must stay on one line. */
+.story__title {
+  position: sticky;
+  top: var(--story-top);
+  font-size: clamp(34px, 4.8vw, 59px);
+  font-size: clamp(28px, 9.2cqi, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.story__body {
+  grid-column: 9 / span 4;
+}
+
+/* One line of the headline, masked so its text can rise into place. */
+.line {
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.line__inner {
+  display: block;
+}
+
+/* The ending of the sentence: every variant sits in one grid cell and rolls in or out. */
+.phrase {
+  display: grid;
+}
+
+.phrase__item {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: transform 700ms var(--ease-out), opacity 500ms var(--ease-out);
+}
+
+.phrase__item[data-pos="above"] {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.phrase__item[data-pos="below"] {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.phrase__item.is-instant {
+  transition: none;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-block: 12px clamp(96px, 16vh, 160px);
+}
+
+.intro__lead {
+  color: var(--text-2);
+  font-size: 20px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.service {
+  position: relative;
+  min-height: 64vh;
+  padding-block: 40px 64px;
+  border-top: 1px solid var(--line);
+}
+
+.service:last-child {
+  min-height: 56vh;
+}
+
+/* The current service gets a brass rule, drawn from the left. */
+.service::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms var(--ease-out);
+}
+
+.service.is-current::before {
+  transform: scaleX(1);
+}
+
+.service__title {
+  margin-bottom: 12px;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.service__lead {
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+
+.service__list {
+  display: grid;
+  gap: 6px;
+  margin-top: 24px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: clamp(96px, 13vw, 160px);
+  border-top: 1px solid var(--line);
+}
+
+.section__title {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* How I work: three steps on one drawn line */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: clamp(48px, 7vw, 80px);
+}
+
+.step {
+  position: relative;
+  padding-top: 44px;
+}
+
+/* track */
+.step::before,
+.step__line {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: calc(-1 * var(--gap));
+  height: 1px;
+}
+
+.step::before {
+  background: var(--line);
+}
+
+.step:last-child::before,
+.step:last-child .step__line {
+  right: 0;
+}
+
+.step__line {
+  --line-hidden: scaleX(0);
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.step__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.step__marker::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.step__title {
+  margin-bottom: 8px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.step p {
+  max-width: 32ch;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+/* About */
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.about__title,
+.about__body {
+  grid-column: 5 / span 7;
+}
+
+.about__title {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.about__body {
+  display: grid;
+  gap: 20px;
+  max-width: 34em;
+  margin-top: 40px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+/* Portrait slot, used once a real photo is added (see the comment in the HTML). */
+.about__photo {
+  grid-column: 1 / span 3;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.about__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: saturate(0.85);
+}
+
+/* Contact */
+
+.contact {
+  padding-bottom: clamp(64px, 8vw, 104px);
+}
+
+.contact__lead {
+  max-width: 44ch;
+  margin-top: 16px;
+  font-size: 19px;
+}
+
+.contact__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.email {
+  position: relative;
+  color: var(--text);
+  font-size: clamp(34px, 8vw, 104px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.email::after {
+  bottom: 0.02em;
+  height: 2px;
+  transition-duration: var(--dur-slow);
+}
+
+.email:hover::after {
+  transform: scaleX(1);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+/* Optional phone link (commented out in the HTML until there is a number). */
+.phone {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 500;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+
+.phone:hover {
+  text-decoration-color: var(--accent);
+}
+
+.copy:hover {
+  border-color: var(--text-3);
+}
+
+.copy:active {
+  transform: translateY(1px);
+}
+
+.copy .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.copy .icon--check,
+.copy.is-done .icon--copy {
+  display: none;
+}
+
+.copy.is-done .icon--check {
+  display: block;
+}
+
+/* Footer */
+
+.footer {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-block: 28px 36px;
+}
+
+.footer a {
+  text-underline-offset: 3px;
+}
+
+.footer a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 899px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .lang {
+    margin-left: auto;
+  }
+
+  .story__grid {
+    display: block;
+    padding-top: 0;
+  }
+
+  /* The sentence sticks to the top; services scroll up under it. */
+  .story__head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-block: 16px 20px;
+    background: var(--bg);
+  }
+
+  .story__head::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(var(--bg), transparent);
+    pointer-events: none;
+  }
+
+  .story__title {
+    position: static;
+  }
+
+  .intro {
+    padding-block: 20px 88px;
+  }
+
+  .service {
+    min-height: 52vh;
+  }
+
+  .service:last-child {
+    min-height: 44vh;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  /* The line runs down instead of across. */
+  .step {
+    padding-top: 0;
+    padding-left: 36px;
+  }
+
+  .step::before,
+  .step__line {
+    top: 4px;
+    bottom: -44px;
+    left: 4px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .step:last-child::before,
+  .step:last-child .step__line {
+    bottom: 0;
+  }
+
+  .step__line {
+    --line-hidden: scaleY(0);
+    transform-origin: top;
+  }
+
+  .about__title,
+  .about__body,
+  .about__photo {
+    grid-column: 1 / -1;
+  }
+
+  .about__photo {
+    grid-row: auto;
+    max-width: 280px;
+    margin-bottom: 40px;
+  }
+}
+
+/* ---------- Motion (only when the visitor has not asked for less) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Entrance: header, headline lines, then intro. Waits for the brand font. */
+  .js [data-hero] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .js .line__inner {
+    transform: translateY(105%);
+  }
+
+  .js .line .dot {
+    display: inline-block;
+    transform: scale(0);
+    transform-origin: 50% 85%;
+  }
+
+  .js.is-ready [data-hero] {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 110ms + 200ms);
+  }
+
+  .js.is-ready .line__inner {
+    transform: none;
+    transition: transform 1000ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 120ms + 60ms);
+  }
+
+  .js.is-ready .line .dot {
+    transform: none;
+    transition: transform 500ms var(--ease-out) 900ms;
+  }
+
+  /* Scroll reveals */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The process line draws step by step; each marker fills as the line reaches it. */
+  .js .steps:not(.is-in) .step__line {
+    transform: var(--line-hidden);
+  }
+
+  .js .steps:not(.is-in) .step__marker::after {
+    transform: scale(0);
+  }
+
+  .js .step__line {
+    transition: transform 600ms linear;
+    transition-delay: calc(var(--i, 0) * 600ms + 150ms);
+  }
+
+  .js .step__marker::after {
+    transition: transform 400ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 600ms + 150ms);
+  }
+}
+
+/* Asked for less motion: state changes stay, movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .phrase__item,
+  .service::before {
+    transition: none;
+  }
+}
