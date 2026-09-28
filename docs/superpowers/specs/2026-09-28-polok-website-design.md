@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: draft for Jurek's review
+Status: direction A chosen; revised after Jurek's review (section 8)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -122,9 +122,28 @@ The site does what you do: a five-question IT check ("Har alle tofaktor på e-po
 2. Confirm `jurek@polok.no`. Add a phone number if you want one.
 3. Org number, and the address if you need to show it (Norwegian law may require business details on the site; please check).
 4. A real portrait for the About section.
-5. Confirm the promises in the copy: free first conversation, "som regel før lunsj", stop billing when the job is done, Oslo.
+5. Revision 2 removed the specific promises (free first conversation, "som regel før lunsj", stop billing when done). Add back only what you want to commit to.
 6. Where to host: any static host works with `public/` as the publish folder.
 
 ## 7. Out of scope (YAGNI)
 
 Contact form, blog, CMS, analytics, cookie banner, the check-up tool (unless C is chosen), service subpages.
+
+## 8. Revision 2: after Jurek's review
+
+**Positioning.** The site promises less. It offers help where a small business lacks the time or people, not to fix everything. It says plainly that Jurek tells you when he can't do something, and when he is finding out. AI is a tool he uses, never a stand-in: he checks everything before it is sent. The coffee is gone; email is the way in.
+
+- Sentence: "En ekstra hånd med IT-en." The ending follows the service on screen: *sikkerheten.*, *IT-støtten.*, *Microsoft 365.*, *veivalgene.* English: "An extra hand with your IT." / *security.*, *IT support.*, *Microsoft 365.*, *the next steps.*
+- "Slik jobber jeg" is three principles instead of three steps: Der dere ikke rekker selv, Ærlig om det jeg ikke kan, AI, men aldri blindt.
+
+**One screen at a time.** Every page fills the screen, and scrolling always comes to rest on a whole page (CSS `scroll-snap-type: y mandatory` with `scroll-snap-stop: always`). So you can't stop halfway between two services. The sentence and a labelled "Tjenester" row stay at the top, left-aligned. This answers "it is not clear that those are the services". A brass bar under the row marks the service on screen, and each service name links to its page. This is native browser snapping, not scroll-jacking: there are no wheel or scroll listeners, and keyboard, touch and screen readers work as usual.
+
+**The finale.** The last screen holds still for one more step. First it shows the contact screen ("En kort e-post er nok."). One more step down and everything falls into one card:
+
+- The contact block drops to the foot of the card.
+- The summary rows fall in on top of it, lowest first: about, how I work, services, then the sentence and the wordmark.
+- The card's edge forms around them.
+
+Scrolling up takes it apart the other way. It uses only transforms and opacity, triggered by an IntersectionObserver on the last snap point.
+
+**Fallbacks.** Without JavaScript, with reduced motion, or on screens under 600 px tall, the finale is simply the finished card. On screens under 521 px tall, such as a phone on its side, there is no snapping and no sticky head. Services on the very smallest phones (320 x 568) are slightly taller than the screen and scroll a little inside.

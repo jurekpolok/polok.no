@@ -11,7 +11,7 @@ public/                 web root, deploy this folder
   index.html            Norwegian (default)
   en/index.html         English
   assets/css/site.css   tokens, layout, motion
-  assets/js/site.js     entrance, scroll reveals, the rolling sentence, copy email
+  assets/js/site.js     entrance, scroll reveals, the rolling sentence, the finale card, copy email
   assets/fonts/         IBM Plex Sans, variable woff2 (OFL)
   assets/img/           Open Graph images
   favicon.svg, favicon.ico, apple-touch-icon.png, robots.txt, sitemap.xml
@@ -30,7 +30,8 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 ## Edit
 
 - Copy lives in `public/index.html` and `public/en/index.html`. Keep both in step.
-- The rolling sentence: each `.phrase__item` in the `<h1>` pairs with the block that has the same `data-phrase` number.
+- The rolling sentence: each `.phrase__item` in the `<h1>` pairs with the block that has the same `data-phrase` number. Each service is one screen; the links in the Tjenester row point at their ids.
+- The finale card (`.finale`) repeats the essentials in short form. If you change a service, principle or the about text, update its row in the card too.
 - Photo, phone and org number are prepared as HTML comments. Search for `uncomment`.
 
 ## Deploy
