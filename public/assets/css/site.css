@@ -1944,7 +1944,7 @@ a.chip:hover {
 }
 
 /* Short screens: the three points in About keep their titles; the lines under them are kept for screen readers. */
-@media (min-width: 900px) and (min-height: 521px) and (max-height: 640px), (max-width: 899px) and (min-height: 641px) and (max-height: 700px) {
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 640px), (max-width: 899px) and (min-height: 641px) and (max-height: 760px) {
   .js .about__points p {
     position: absolute;
     width: 1px;
@@ -1957,6 +1957,23 @@ a.chip:hover {
 
   .js .about__points li {
     align-items: center;
+  }
+}
+
+/* A short desktop window: the lead in About is a little smaller, and the rows under the hairline sit closer. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 640px) {
+  .js .about__lead {
+    font-size: 15.5px;
+  }
+
+  .js .about__meta {
+    margin-top: 12px;
+    padding-top: 10px;
+    gap: 6px;
+  }
+
+  .js .chip {
+    padding-block: 5px;
   }
 }
 
