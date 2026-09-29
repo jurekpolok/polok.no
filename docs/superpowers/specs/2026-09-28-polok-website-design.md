@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek’s review (sections 8 to 19)
+Status: direction A chosen; revised after Jurek’s review (sections 8 to 20)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -283,3 +283,15 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 **Smaller things.** Buttons are pills now, like every other control on the site (the header switches, the chips, the sidebar), instead of the design system's 2px corners. In the mock-up the people are bigger and their shields sit on the shoulder with a thin ring of the page's colour, so the person underneath stays visible. The three points in About have more air between them.
 
 **The sentence shrinks.** It is big on the landing only. Scrolling on to Tjenester it shrinks to the size of the other pages' headings, so every page after the landing opens with a heading of the same size. IT-støtte's line no longer mentions printers: "En å spørre når noe ikke virker, fra passord til nettverk."
+
+**The card is the link.** Clicking anywhere on the card opens the email (the address spreads over the card); only the copy button stands above it. Keyboard focus on the address outlines the whole card.
+
+## 20. Revision 14: the phone pages
+
+**Three screens from Jurek's phone.** About had the lead squeezed beside a small portrait, How I work was three boxes over an empty foot, and Kontakt was a tall card with air inside it and no tab bar. Only the phone layouts changed; a desktop window is as it was.
+
+**About** opens with the greeting and a small round portrait beside it (60 to 84px, cut from the same picture), the lead full width under them, the three points spread evenly over the room that is left, and the rows of chips at the foot, over the bar.
+
+**How I work** on a tall phone (761px and more) lets the brass cell grow to fill the screen, its icon at the top and its words at the foot, like the tile on a desktop; the two other cells keep their icon beside the words. Shorter phones stack the three as before.
+
+**Kontakt** keeps the tab bar. The heading and the card sit together in the middle of the room, and the card is as wide as the screen and as tall as what it holds (the upright 0.7 card is gone): the wordmark, the four services two by two, the name and the role, the email and its button. The foot line stands over the bar.

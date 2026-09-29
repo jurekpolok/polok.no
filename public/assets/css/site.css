@@ -1439,12 +1439,53 @@ a.chip:hover {
   border-top: 1px solid var(--line);
 }
 
+/* The whole card is the email link: the address's underline pseudo-element spreads over the card (the link is static, so
+   the card is what holds it), and only the copy button stands above it. Under a pointer the address underlines. */
+.bcard {
+  cursor: pointer;
+}
+
 .bcard .email {
+  position: static;
   font-size: clamp(16px, 3cqw, 20px);
   letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+/* Every row is positioned (it stands over the card's face); this one must not be, or it would hold the link's spread. */
+.bcard__reach {
+  position: static;
+}
+
+.bcard .email::after {
+  inset: 0;
+  z-index: 1;
+  height: auto;
+  border-radius: var(--radius);
+  background: none;
+  transform: none;
+}
+
+.bcard:hover .email {
+  text-decoration-color: var(--accent);
+}
+
+.bcard .email:focus-visible {
+  outline: none;
+}
+
+.bcard:has(.email:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
 }
 
 .bcard .copy {
+  position: relative;
+  z-index: 2;
   padding: 8px 14px;
   font-size: 13px;
 }
@@ -2074,13 +2115,13 @@ a.chip:hover {
     line-height: 1.45;
   }
 
-  /* About: the tags run on, and the portrait comes under the words. */
-  /* About on a phone: the portrait small beside the greeting and the lead, the rest full width under them. */
+  /* About on a phone: a round portrait beside the greeting, the lead full width under them, the three points spread
+     over the room that is left, and the rows of chips at the foot. */
   .scene--about {
-    grid-template-areas: "title photo" "lead photo" "points points" "meta meta";
-    grid-template-columns: minmax(0, 1fr) 31%;
-    grid-template-rows: auto auto auto auto;
-    column-gap: 12px;
+    grid-template-areas: "title photo" "lead lead" "points points" "meta meta";
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(auto, 1fr) auto;
+    column-gap: 16px;
     align-items: start;
   }
 
@@ -2090,6 +2131,7 @@ a.chip:hover {
 
   .scene--about .scene__title {
     grid-area: title;
+    align-self: center;
   }
 
   .about__lead {
@@ -2101,6 +2143,8 @@ a.chip:hover {
 
   .about__points {
     grid-area: points;
+    align-self: stretch;
+    align-content: space-evenly;
     gap: clamp(10px, 1.8svh, 18px);
     margin-top: clamp(12px, 2.2svh, 20px);
   }
@@ -2139,16 +2183,27 @@ a.chip:hover {
   }
 
   .about__photo {
+    --avatar: clamp(60px, 9svh, 84px);
     grid-area: photo;
+    align-self: center;
     justify-self: end;
+    width: var(--avatar);
+    height: var(--avatar);
+    overflow: hidden;
+    border-radius: 50%;
   }
 
   .about__photo img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  /* The card stands upright on a phone: the wordmark, the four services two by two, then the name and the email. */
+  /* The card on a phone: as wide as the screen and as tall as what it holds; the wordmark, the four services two by
+     two, then the name and the email. */
   .bcard {
     --card-w: min(100cqw, 400px);
     grid-template-areas:
@@ -2157,8 +2212,7 @@ a.chip:hover {
       "who"
       "reach";
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    aspect-ratio: 0.7;
+    grid-template-rows: auto auto auto auto;
     padding: calc(var(--card-w) * 0.075);
   }
 
@@ -2169,7 +2223,7 @@ a.chip:hover {
   .bcard__services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(8px, 3cqw, 14px) clamp(8px, 3cqw, 14px);
-    align-self: center;
+    margin-top: clamp(14px, 5cqw, 22px);
   }
 
   .bcard__services li {
@@ -2290,16 +2344,8 @@ a.chip:hover {
     background: var(--bg);
   }
 
-  .js .sidebar[data-pos="below"],
-  .js .story[data-step="4"] .sidebar {
+  .js .sidebar[data-pos="below"] {
     transform: translateY(16px);
-  }
-
-  /* On the card the bar steps aside to give the card the room. */
-  .js .story[data-step="4"] .sidebar {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
   }
 
   /* A tab bar: every stop its icon with its name under it, sharing the width. */
@@ -2331,7 +2377,8 @@ a.chip:hover {
   }
 
   /* Room at the foot for the bar; site.js measures it. */
-  .js .scene {
+  .js .scene,
+  .js .finale {
     padding-bottom: calc(var(--bar-h, 96px) + 12px);
   }
 
@@ -2339,20 +2386,63 @@ a.chip:hover {
     align-content: start;
   }
 
-  .js .about__photo img {
-    height: auto;
-  }
-
+  /* Kontakt: the heading and the card sit together in the middle of the room, and the foot line stands over the bar. */
   .js .finale {
-    --place-h: calc(400px / 0.7 + 2 * var(--place-m));
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) auto;
   }
 
   .js .finale__place {
-    justify-content: center;
+    height: auto;
+    padding-top: 0;
+    container-type: inline-size;
   }
 
   .js .bcard {
-    --card-w: min(100cqw, 100cqh * 0.7, 400px);
+    --card-w: min(100cqw, 400px);
+  }
+}
+
+/* A tall phone: in How I work the brass cell grows to fill the screen, its icon at the top and its words at the foot,
+   like the tile on a desktop. */
+@media (max-width: 899px) and (min-height: 761px) {
+  .js .scene--how {
+    grid-template-rows: 0 auto minmax(0, 1fr) 0;
+  }
+
+  .js .how {
+    grid-template-rows: minmax(auto, 1fr) auto auto;
+    min-height: 0;
+  }
+
+  .js .how__cell--main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .js .how__cell--main .how__icon {
+    display: grid;
+  }
+
+  .js .how__cell--main .how__icon .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .js .how__cell--main .how__body {
+    margin-top: auto;
+  }
+
+  .js .how__cell--main .how__title {
+    font-size: clamp(22px, 3.2svh, 28px);
+    line-height: 1.15;
+  }
+
+  .js .how__cell--main .how__body p {
+    max-width: 30ch;
+    margin-top: 8px;
+    font-size: clamp(16px, 2.3svh, 18px);
   }
 }
 
