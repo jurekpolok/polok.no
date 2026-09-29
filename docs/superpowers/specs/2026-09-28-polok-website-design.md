@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (sections 8 to 15)
+Status: direction A chosen; revised after Jurek’s review (sections 8 to 16)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -247,3 +247,13 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 **An icon rail instead of the list.** The sidebar with its label, seven names, rail and knob is gone. In its place stands one icon for every part (shield, headset, route, person, envelope) in pills like the ones in the header; the part on show has its name unfolded beside its icon, and the pointer or keyboard focus unfolds the others. On phones the same icons share the bar along the foot of the screen.
 
 **The portrait leans.** Like the cells in How I work and the card, the portrait in About leans towards a mouse pointer (6 degrees at most), with no shine, since it has no edge for one.
+
+## 16. Revision 10: the services on one page, a sidebar that folds properly, and a floor for type and icons
+
+**One services page.** Jurek asked whether the services could share one page, so the two-beat services of revision 9 are gone and the site has five steps: the landing, the services, how I work, about, and the card. The services page holds the two services side by side, each with its icon, its name and its five points (the leads went; the points carry the content), and under them one picture of the work, running off the right edge of the screen: the twelve people with their licence tags and sign-in badges, and beside them a queue of four requests. The page arrives with the picture in a mess, and a moment later (700 ms) it sorts itself out, one thing after another, shields and ticks last. Coming back from further on, it is already sorted; scrolling back up to the landing sets the mess up again for the next visit. With reduced motion the picture is simply tidy. Since the sentence no longer has anything to roll to, it stays "En ekstra hånd med IT-en." on both of its steps.
+
+**Nothing tiny.** Jurek set a floor: no type under 12px, no icon under 16px. The picture's type is 12 to 14px, its icons 16px and up, and it gives things up rather than shrinking them: a short picture shows two rows of people and three or no requests, a narrow one the people only, and short desktop windows and short phones show the points without a picture. The card's icons are 16px at least.
+
+**The sidebar folds.** The folded names had left a sliver of their first letter showing beside the icons. The name now folds to zero width and unfolds to its full width.
+
+**About.** "Hei, jeg er Jurek." felt odd to meet after scrolling a while. The heading is now "Det er meg dere møter." ("You'll be working with me."), which says what a one-person consultancy means: the person on the site is the person who does the work.

@@ -12,10 +12,10 @@
   ready.then(() => requestAnimationFrame(() => root.classList.add("is-ready")));
 
   /* 2. The steps. The site is one pinned screen, and each screen of scrolling is one step:
-        0 the landing, 1-4 the two services (two steps each), 5 how I work, 6 about, 7 Kontakt, the card.
-        Every part says which steps it is on show for (data-from, data-to), and a part with more than one step is told
-        which of them it is on (data-beat): a service shows its picture in a mess on its first step and sorts it out on
-        its second. The step also sets the ending of the sentence and the stop in the sidebar. */
+        0 the landing, 1 the services, 2 how I work, 3 about, 4 Kontakt, the card.
+        Every part says which steps it is on show for (data-from, data-to). The step also sets the ending of the
+        sentence and the stop in the sidebar, and the services' picture: it arrives in a mess and is sorted a moment
+        later (data-sorted). */
   const story = document.querySelector(".story");
   const main = document.querySelector(".story__main");
   const marks = [...document.querySelectorAll(".story__mark")];
@@ -25,10 +25,13 @@
   const title = document.querySelector(".story__title");
   const intro = document.querySelector(".panel__item--intro");
   const services = [...document.querySelectorAll(".panel__item:not(.panel__item--intro)")];
+  const picture = document.querySelector(".panel__item[data-sorted]");
   const phone = matchMedia("(max-width: 899px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const leaning = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const tilted = new Set(); // cards leaning right now
   let current = 0;
+  let sorting = 0; // the timer that sorts the picture
 
   // The screen is pinned only when the steps are laid out (JavaScript on, and the screen tall enough).
   const pinned = () => marks.length > 1 && marks[1].offsetParent !== null;
@@ -57,29 +60,39 @@
     }
   };
 
+  // The picture under the services. Scrolling down to them, it lies in a mess and sorts itself out a moment later;
+  // coming back from further on, it is already sorted. Scrolling back up past it sets the mess up again.
+  const arrange = (next, prev) => {
+    clearTimeout(sorting);
+    const pos = posOf(picture, next);
+    if (pos === "below") {
+      picture.dataset.sorted = "false";
+      return;
+    }
+    if (pos !== "current") return;
+    if (prev < next && !calm.matches) {
+      picture.dataset.sorted = "false";
+      sorting = setTimeout(() => {
+        picture.dataset.sorted = "true";
+      }, 700);
+    } else if (picture.dataset.sorted !== "true") {
+      // Set tidy without a show: the class stops the transitions for a frame.
+      picture.classList.add("is-jump");
+      picture.dataset.sorted = "true";
+      requestAnimationFrame(() => requestAnimationFrame(() => picture.classList.remove("is-jump")));
+    }
+  };
+
   const show = (next) => {
     if (next === current) return;
     const prev = current;
     settle();
-    const jumped = [];
     parts.forEach((el) => {
       const pos = posOf(el, next);
-      const was = posOf(el, prev);
-      el.classList.toggle("is-instant", pos !== "current" && was !== "current");
+      el.classList.toggle("is-instant", pos !== "current" && posOf(el, prev) !== "current");
       el.dataset.pos = pos;
-      if (to(el) > from(el)) {
-        const beat = String(Math.min(Math.max(next - from(el), 0), to(el) - from(el)));
-        // Coming back to a part from further on, it is set to its step without a show.
-        if (pos === "current" && was !== "current" && el.dataset.beat !== beat) {
-          el.classList.add("is-jump");
-          jumped.push(el);
-        }
-        el.dataset.beat = beat;
-      }
     });
-    if (jumped.length) {
-      requestAnimationFrame(() => requestAnimationFrame(() => jumped.forEach((el) => el.classList.remove("is-jump"))));
-    }
+    if (picture) arrange(next, prev);
     stops.forEach(({ el, part }) => {
       if (part && posOf(part, next) === "current") el.setAttribute("aria-current", "true");
       else el.removeAttribute("aria-current");
@@ -189,7 +202,6 @@
   const toggle = document.querySelector(".theme-toggle");
   if (toggle) {
     const darkSystem = matchMedia("(prefers-color-scheme: dark)");
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const paper = { light: "#f7f6f1", dark: "#1a2e2a" };
     const theme = () => root.dataset.theme || (darkSystem.matches ? "dark" : "light");
     const mark = () => toggle.setAttribute("aria-checked", String(theme() === "dark"));
