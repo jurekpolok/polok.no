@@ -28,6 +28,8 @@
   const intro = document.querySelector(".panel__item--intro");
   const services = [...document.querySelectorAll(".panel__item:not(.panel__item--intro)")];
   const phone = matchMedia("(max-width: 899px)");
+  const leaning = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const tilted = new Set(); // cards leaning right now
   let current = 0;
   let stopY = []; // where the knob rests beside each name in the sidebar
 
@@ -80,6 +82,7 @@
   const show = (next) => {
     if (next === current) return;
     const prev = current;
+    settle();
     roll(clampTo(endings, next), clampTo(endings, prev));
     parts.forEach((el) => {
       const pos = posOf(el, next);
@@ -90,7 +93,10 @@
       if (i === next - 1) stop.setAttribute("aria-current", "true");
       else stop.removeAttribute("aria-current");
     });
-    if (story) story.dataset.step = next;
+    if (story) {
+      story.dataset.step = next;
+      story.dataset.prev = prev; // leaving the card, the next part waits until the card has emptied
+    }
     current = next;
     placeKnob();
   };
@@ -151,7 +157,44 @@
     [main, sidebar, intro, ...services].forEach((el) => el && resized.observe(el));
   }
 
-  /* 3. Copy the email address. */
+  /* 3. Cards that lean towards the pointer, with a soft shine where it is: the cells in How I work and the card.
+        Only with a mouse or trackpad, and only when the visitor has not asked for less motion. */
+  function settle() {
+    tilted.forEach((card) => {
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    });
+  }
+
+  document.querySelectorAll("[data-tilt]").forEach((card) => {
+    const max = card.classList.contains("bcard") ? 5 : 8; // degrees at the edge; the big card leans less
+    let frame = 0;
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || !leaning.matches) return;
+      const box = card.getBoundingClientRect();
+      const x = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1);
+      const y = Math.min(Math.max((event.clientY - box.top) / box.height, 0), 1);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        tilted.add(card);
+        card.classList.add("is-tilting");
+        card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        // The side under the pointer dips away, as if pressed.
+        card.style.setProperty("--rx", ((0.5 - y) * 2 * max).toFixed(2));
+        card.style.setProperty("--ry", ((x - 0.5) * 2 * max).toFixed(2));
+      });
+    });
+    card.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(frame);
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    });
+  });
+
+  /* 4. Copy the email address. */
   const status = document.querySelector("[data-copy-status]");
   document.querySelectorAll("[data-copy]").forEach((button) => {
     if (!navigator.clipboard) return;

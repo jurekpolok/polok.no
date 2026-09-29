@@ -32,7 +32,8 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 - Copy lives in `public/index.html` and `public/en/index.html`. Keep both in step.
 - The whole site is one pinned screen with eight scroll steps (`.story__mark`, numbered by `--k`): 0 the landing, 1 to 4 the services, 5 how I work, 6 about, 7 Kontakt, which is the business card. Every part says which steps it is on show for with `data-from` and `data-to`. The sentence endings in the `<h1>` follow steps 0 to 4.
 - The sidebar (`.sidebar`) appears from step 1. Its names are plain links, like the button on the landing and the menu; each jumps to its step, and `#kontakt` goes straight to the card. On phones the sidebar is a bar along the foot of the screen.
-- The card (`.bcard`) holds the name, role and email. Its type is sized in container units, so it reads the same at every size.
+- The card (`.bcard`) sums up the site: the line under the wordmark, the four services with their icons, the name, role and email. Each `.bcard__row` falls into it from above, lowest first (`--i`), and flies back up when you scroll away; the email line only drops a short way, so tabbing to it never scrolls the page. The services on the card are taken from the service panels when the pages are built, so change them there. Its type is sized in container units, so it reads the same at every size.
+- Cards with `data-tilt` (the cells in How I work, and the card) lean towards a mouse pointer with a soft shine under it. Touch screens and reduced motion get no lean.
 - Icons are Lucide (ISC licence), inlined as SVG. To swap one, copy another icon's paths from lucide.dev into the same `<svg class="icon" viewBox="0 0 24 24">`.
 - Portrait: `assets/img/jurek.webp` (820 x 1015) and `jurek-410.webp` are cut from `jurek-bg.webp`, the original with a transparent background. They are used in About and on the card.
 - Phone and org number are prepared as HTML comments. Search for `uncomment`.

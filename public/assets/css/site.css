@@ -65,6 +65,8 @@
   --tile-ink: var(--ink-2);
   --card-bg: var(--ink); /* site: the business card is printed on ink in both themes */
   --card-shadow: 0 1px 2px rgba(26, 46, 42, 0.12), 0 18px 36px -14px rgba(26, 46, 42, 0.34), 0 48px 96px -32px rgba(26, 46, 42, 0.36);
+  --glare: rgba(255, 255, 255, 0.55); /* site: the shine on a card under the pointer */
+  --lift-shadow: 0 22px 44px -26px rgba(26, 46, 42, 0.4);
 
   /* Layout */
   --max-w: 1200px;
@@ -96,6 +98,8 @@
     --tile-ink: var(--brass);
     --card-bg: var(--ink-2);
     --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 44px -16px rgba(0, 0, 0, 0.5), 0 56px 112px -40px rgba(0, 0, 0, 0.55);
+    --glare: rgba(244, 241, 232, 0.07);
+    --lift-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
@@ -115,6 +119,8 @@
   --tile-ink: var(--brass);
   --card-bg: var(--ink-2);
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 44px -16px rgba(0, 0, 0, 0.5), 0 56px 112px -40px rgba(0, 0, 0, 0.55);
+  --glare: rgba(244, 241, 232, 0.07);
+  --lift-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
@@ -667,6 +673,7 @@ svg {
 }
 
 .how__cell {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: clamp(12px, 2svh, 24px);
@@ -809,6 +816,20 @@ svg {
   transform-origin: 50% 100%;
 }
 
+/* The shine under the pointer, on the cells and on the card. site.js moves it and fades it in. */
+.how__cell::after,
+.bcard::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--glare), transparent 55%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease-out);
+}
+
 /* ---------- Kontakt: a business card ---------- */
 
 .finale {
@@ -834,7 +855,8 @@ svg {
 }
 
 /* The card: ID-1 proportions (85.6 x 54 mm), printed on ink, the portrait bleeding off its right edge.
-   Its type is measured in the card's own width, so it reads the same at every size. */
+   It sums up the site: who, what, how, and where to write. Its type is measured in the card's own width,
+   so it reads the same at every size. */
 .bcard {
   --card-w: min(100cqw, 880px);
   --text: var(--ink-paper);
@@ -843,39 +865,72 @@ svg {
   --line: rgba(244, 241, 232, 0.2);
   --accent: var(--brass);
   --focus: var(--brass);
+  --glare: rgba(244, 241, 232, 0.14);
   position: relative;
   isolation: isolate;
   display: grid;
   flex: none;
-  grid-template-areas: "mark ." "tag ." ". ." "who ." "reach .";
-  grid-template-columns: minmax(0, 1fr) 47%;
-  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "mark ."
+    "tag ."
+    ". ."
+    "services ."
+    ". ."
+    "who ."
+    "reach .";
+  grid-template-columns: minmax(0, 1fr) 38%;
+  grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+  column-gap: calc(var(--card-w) * 0.04);
   width: var(--card-w);
   aspect-ratio: 1.586;
   padding: calc(var(--card-w) * 0.058);
-  overflow: hidden;
   border-radius: var(--radius);
-  background: var(--card-bg);
-  box-shadow: var(--card-shadow);
   color: var(--text-2);
   container-type: inline-size;
 }
 
-/* A hairline on the card's edge, for the dark theme where the card and the page are both ink. */
-.bcard::after {
+/* The card itself, with a hairline on its edge for the dark theme, where card and page are both ink. It is a layer
+   of its own, so it can form first and let everything else fall into it. */
+.bcard::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: -1;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(244, 241, 232, 0.07);
+  background: var(--card-bg);
+  box-shadow: inset 0 0 0 1px rgba(244, 241, 232, 0.07), var(--card-shadow);
+}
+
+/* The portrait, clipped to the card; the words sit above it. */
+.bcard__art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
   pointer-events: none;
+}
+
+.bcard__art img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: auto;
+  height: 84%;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 22%);
+  mask-image: linear-gradient(to top, transparent, #000 22%);
+  clip-path: inset(0 0 0 0);
+}
+
+.bcard__row {
+  position: relative;
+  z-index: 1;
 }
 
 .bcard__mark {
   grid-area: mark;
   width: auto;
-  height: clamp(20px, 4.6cqw, 40px);
+  height: clamp(20px, 4.2cqw, 36px);
   margin-left: -0.3cqw;
   color: var(--text);
 }
@@ -886,10 +941,44 @@ svg {
 
 .bcard__tag {
   grid-area: tag;
-  margin-top: clamp(4px, 1.1cqw, 12px);
-  color: var(--text-2);
-  font-size: clamp(13px, 2cqw, 18px);
+  margin-top: clamp(4px, 1cqw, 10px);
+  font-size: clamp(12.5px, 1.9cqw, 17px);
   line-height: 1.35;
+}
+
+/* The four services, as headings with their icons on brass tiles. */
+.bcard__services {
+  grid-area: services;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: clamp(10px, 2.2cqw, 20px) clamp(16px, 4cqw, 40px);
+}
+
+.bcard__services li {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4cqw, 14px);
+  color: var(--text);
+  font-size: clamp(14px, 2.2cqw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.bcard__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(30px, 4.8cqw, 44px);
+  height: clamp(30px, 4.8cqw, 44px);
+  border-radius: 10px;
+  background: rgba(201, 169, 110, 0.16);
+  color: var(--brass);
+}
+
+.bcard__icon .icon {
+  width: 52%;
+  height: 52%;
 }
 
 .bcard__who {
@@ -898,15 +987,15 @@ svg {
 
 .bcard__name {
   color: var(--text);
-  font-size: clamp(20px, 4.6cqw, 42px);
+  font-size: clamp(19px, 4cqw, 36px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
 
 .bcard__role {
-  margin-top: clamp(4px, 0.9cqw, 10px);
-  font-size: clamp(14px, 2.1cqw, 19px);
+  margin-top: clamp(3px, 0.8cqw, 8px);
+  font-size: clamp(13px, 1.9cqw, 17px);
   line-height: 1.35;
 }
 
@@ -916,42 +1005,46 @@ svg {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  margin-top: clamp(12px, 3cqw, 28px);
-  padding-top: clamp(12px, 3cqw, 28px);
+  margin-top: clamp(10px, 2.4cqw, 22px);
+  padding-top: clamp(10px, 2.4cqw, 22px);
   border-top: 1px solid var(--line);
 }
 
 .bcard .email {
-  font-size: clamp(16px, 2.8cqw, 26px);
+  font-size: clamp(15px, 2.5cqw, 22px);
   letter-spacing: -0.02em;
 }
 
 .bcard .copy {
-  padding: 9px 12px;
+  padding: 8px 12px;
   font-size: 13px;
 }
 
 .bcard .phone {
-  font-size: clamp(15px, 2.2cqw, 20px);
+  font-size: clamp(14px, 2cqw, 18px);
 }
 
-/* The portrait stands in the right half, its foot fading into the card. */
-.bcard__photo {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-  height: 92%;
-  margin: 0;
-}
+/* A small card has no room for the line under the wordmark (the sentence is the page's headline anyway), and the
+   portrait takes a smaller share so the four services fit beside it. */
+@container (max-width: 560px) {
+  .bcard__tag {
+    display: none;
+  }
 
-.bcard__photo img {
-  display: block;
-  width: auto;
-  height: 100%;
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 22%);
-  mask-image: linear-gradient(to top, transparent, #000 22%);
-  clip-path: inset(0 0 0 0);
+  .bcard__services {
+    gap: 8px 12px;
+  }
+
+  .bcard__services li {
+    gap: 7px;
+    font-size: 13px;
+  }
+
+  .bcard__icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
 }
 
 .finale__base {
@@ -1208,11 +1301,10 @@ svg {
     transition: none;
   }
 
-  /* What each part does while it waits: the cells and tags wait below, the portraits wait under their own foot,
-     and the card waits a little lower and turned, like a card about to be put down. */
+  /* What each part does while it waits: the cells and tags wait below, and the portraits wait under their own foot. */
   .js .scene--how:not([data-pos="current"]) .how__cell {
     opacity: 0;
-    transform: translateY(24px);
+    translate: 0 24px;
   }
 
   .js .scene--about:not([data-pos="current"]) .about__jobs li {
@@ -1221,15 +1313,34 @@ svg {
   }
 
   .js .scene--about:not([data-pos="current"]) .about__photo img,
-  .js .finale:not([data-pos="current"]) .bcard__photo img {
+  .js .finale:not([data-pos="current"]) .bcard__art img {
     opacity: 0;
     clip-path: inset(100% 0 0 0);
-    transform: translateY(40px) scale(1.04);
+    translate: 0 40px;
+    scale: 1.04;
   }
 
-  .js .finale:not([data-pos="current"]) .bcard {
+  /* The card: before its step it is not there yet, and everything it holds waits above the screen. */
+  .js .finale:not([data-pos="current"]) .bcard::before {
     opacity: 0;
-    transform: translateY(56px) rotate(-2deg) scale(0.97);
+    scale: 0.97;
+  }
+
+  .js .finale:not([data-pos="current"]) .bcard__row {
+    translate: 0 -100vh;
+    translate: 0 -100svh;
+  }
+
+  /* The email and its button are the card's only controls. They drop a short way only, so tabbing to them never
+     has to scroll the page up to find them. */
+  .js .finale:not([data-pos="current"]) .bcard__reach {
+    opacity: 0;
+    translate: 0 -40px;
+  }
+
+  .js .finale:not([data-pos="current"]) .finale__head {
+    opacity: 0;
+    translate: 0 12px;
   }
 
   /* The card is as big as the screen allows, up to 880px wide; spare height is shared above and below it. */
@@ -1300,14 +1411,19 @@ svg {
     max-height: 560px;
   }
 
-  /* About: the greeting stands level with the face. */
-  .js .about__text {
+  /* About: the words and the portrait share one line through the middle of the screen, the face level with the
+     greeting. */
+  .js .about__text,
+  .js .about__photo {
     align-self: center;
-    padding-bottom: 8svh;
+  }
+
+  .js .about__photo {
+    margin-top: 6svh;
   }
 
   .js .about__photo img {
-    height: min(76svh, var(--main-wv) * 0.6);
+    height: min(62svh, var(--main-wv) * 0.56, 620px);
   }
 
   .js .bcard {
@@ -1315,11 +1431,34 @@ svg {
   }
 }
 
-/* A short desktop window: in the two small cells the icon moves beside the words. */
+/* A short desktop window gives a small card: the portrait takes a smaller share of it. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 600px), (min-width: 900px) and (max-width: 1100px) and (min-height: 521px) and (max-height: 640px) {
+  .js .bcard {
+    grid-template-columns: minmax(0, 1fr) 31%;
+  }
+
+  .js .bcard__art img {
+    height: 76%;
+  }
+}
+
+/* A short desktop window: in the two small cells the icon moves beside the words, and they get more of the width. */
 @media (min-width: 900px) and (min-height: 521px) and (max-height: 700px) {
+  .js .how {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
   .js .how__cell:not(.how__cell--main) {
     flex-direction: row;
     align-items: flex-start;
+  }
+
+  .js .how__cell:not(.how__cell--main) .how__title {
+    font-size: 16.5px;
+  }
+
+  .js .how__cell:not(.how__cell--main) .how__body p {
+    font-size: 14px;
   }
 
   .js .how__cell:not(.how__cell--main) .how__body {
@@ -1449,46 +1588,78 @@ svg {
     height: min(360px, max(44svh, 240px));
   }
 
-  /* The card stands upright on a phone, the portrait above the name. */
+  /* The card stands upright on a phone: the wordmark and the portrait at the top, the summary in two columns
+     under them, then the name and the email. */
   .bcard {
-    --card-w: min(100cqw, 380px);
-    grid-template-areas: "mark" "tag" "." "who" "reach";
-    grid-template-columns: minmax(0, 1fr);
-    aspect-ratio: 0.63;
+    --card-w: min(100cqw, 400px);
+    grid-template-areas:
+      "mark ."
+      "tag ."
+      ". ."
+      "services services"
+      "who who"
+      "reach reach";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+    column-gap: calc(var(--card-w) * 0.05);
+    aspect-ratio: 0.7;
     padding: calc(var(--card-w) * 0.075);
   }
 
+  .bcard__art img {
+    top: 2%;
+    right: -7%;
+    bottom: auto;
+    height: 53%;
+  }
+
   .bcard__mark {
-    height: clamp(18px, 8cqw, 30px);
+    height: clamp(18px, 7.6cqw, 30px);
   }
 
   .bcard__tag {
+    display: block;
+    max-width: 11em;
     margin-top: clamp(4px, 1.8cqw, 10px);
     font-size: clamp(12px, 3.8cqw, 15px);
   }
 
-  .bcard__name {
-    font-size: clamp(20px, 8.4cqw, 32px);
+  .bcard__services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 3cqw, 14px) clamp(8px, 3cqw, 14px);
   }
 
-  .bcard__role {
-    margin-top: clamp(3px, 1.4cqw, 8px);
+  .bcard__services li {
+    gap: clamp(6px, 2.2cqw, 10px);
     font-size: clamp(13px, 4cqw, 16px);
   }
 
+  .bcard__icon {
+    width: clamp(26px, 8.4cqw, 34px);
+    height: clamp(26px, 8.4cqw, 34px);
+    border-radius: 8px;
+  }
+
+  .bcard__who {
+    margin-top: clamp(16px, 6cqw, 28px);
+  }
+
+  .bcard__name {
+    font-size: clamp(20px, 7.6cqw, 30px);
+  }
+
+  .bcard__role {
+    margin-top: clamp(3px, 1.2cqw, 6px);
+    font-size: clamp(13px, 3.9cqw, 16px);
+  }
+
   .bcard__reach {
-    margin-top: clamp(10px, 4cqw, 18px);
-    padding-top: clamp(10px, 4cqw, 18px);
+    margin-top: clamp(10px, 3.6cqw, 16px);
+    padding-top: clamp(10px, 3.6cqw, 16px);
   }
 
   .bcard .email {
-    font-size: clamp(16px, 5.4cqw, 21px);
-  }
-
-  .bcard__photo {
-    right: -6%;
-    bottom: 33%;
-    height: 57%;
+    font-size: clamp(15px, 5cqw, 20px);
   }
 
   .finale {
@@ -1500,6 +1671,16 @@ svg {
 @media (max-width: 359px) {
   .how__icon {
     display: none;
+  }
+
+  .how__cell,
+  .how__cell--main {
+    padding: 11px 14px;
+  }
+
+  .how__body p,
+  .how__cell--main .how__body p {
+    font-size: 14px;
   }
 }
 
@@ -1582,11 +1763,22 @@ svg {
 
   .js .finale__place {
     justify-content: center;
-    height: calc(380px / 0.63 + 2 * var(--place-m));
+    height: calc(400px / 0.7 + 2 * var(--place-m));
   }
 
   .js .bcard {
-    --card-w: min(100cqw, 100cqh * 0.63, 380px);
+    --card-w: min(100cqw, 100cqh * 0.7, 400px);
+  }
+
+  /* The card carries it all on a phone; the line under the heading is kept for screen readers only. */
+  .js .finale__lead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -1594,6 +1786,32 @@ svg {
 @media (max-height: 520px) {
   .snap {
     scroll-snap-type: none;
+  }
+}
+
+/* ---------- Cards that lean towards the pointer: a mouse or trackpad, and motion allowed ---------- */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .js [data-tilt] {
+    transform: perspective(1000px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+    transition: transform 700ms var(--ease-out), box-shadow 400ms var(--ease-out);
+  }
+
+  .js .bcard[data-tilt] {
+    transform: perspective(1600px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  }
+
+  /* While the pointer moves the card follows it closely; on leaving it settles back slowly. */
+  .js [data-tilt].is-tilting {
+    transition: transform 160ms var(--ease-out), box-shadow 400ms var(--ease-out);
+  }
+
+  .js .how__cell.is-tilting {
+    box-shadow: var(--lift-shadow);
+  }
+
+  .js [data-tilt].is-tilting::after {
+    opacity: 1;
   }
 }
 
@@ -1641,18 +1859,27 @@ svg {
 
 /* Motion between the steps: the part on show leaves quickly, the next one arrives a moment later. */
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 521px), (prefers-reduced-motion: no-preference) and (max-width: 899px) and (min-height: 641px) {
+  /* Coming back from the card, every part waits this much longer, so the card has emptied first. */
+  .js .story[data-prev="7"] {
+    --enter: 420ms;
+  }
+
   .js .scene,
   .js .finale {
-    transition: opacity 460ms var(--ease-out) 220ms, transform 700ms var(--ease-out) 220ms;
+    transition: opacity 460ms var(--ease-out) calc(220ms + var(--enter, 0ms)), transform 700ms var(--ease-out) calc(220ms + var(--enter, 0ms));
   }
 
   .js .story__wrap {
-    transition: translate 900ms var(--ease-out), opacity 460ms var(--ease-out) 220ms, transform 700ms var(--ease-out) 220ms;
+    transition: translate 900ms var(--ease-out), opacity 460ms var(--ease-out) calc(220ms + var(--enter, 0ms)), transform 700ms var(--ease-out) calc(220ms + var(--enter, 0ms));
   }
 
-  .js .scene:not([data-pos="current"]),
-  .js .finale:not([data-pos="current"]) {
+  .js .scene:not([data-pos="current"]) {
     transition: opacity 260ms var(--ease), transform 420ms var(--ease);
+  }
+
+  /* Leaving the card, its rows fly back up first; only then does the rest of the step fade. */
+  .js .finale:not([data-pos="current"]) {
+    transition: opacity 280ms var(--ease) 480ms, transform 420ms var(--ease) 480ms;
   }
 
   .js .story__wrap:not([data-pos="current"]) {
@@ -1661,7 +1888,7 @@ svg {
 
   /* One service hands over to the next: the old one is nearly gone before the new one rises. */
   .js .panel__item {
-    transition: opacity 420ms var(--ease-out) 170ms, transform 640ms var(--ease-out) 170ms;
+    transition: opacity 420ms var(--ease-out) calc(170ms + var(--enter, 0ms)), transform 640ms var(--ease-out) calc(170ms + var(--enter, 0ms));
   }
 
   .js .panel__item:not([data-pos="current"]) {
@@ -1670,7 +1897,7 @@ svg {
 
   /* The sidebar slides in once the landing gives way, and the menu in the header hands over to it. */
   .js .sidebar {
-    transition: opacity 460ms var(--ease-out) 160ms, transform 640ms var(--ease-out) 160ms, visibility 0s;
+    transition: opacity 460ms var(--ease-out) calc(160ms + var(--enter, 0ms)), transform 640ms var(--ease-out) calc(160ms + var(--enter, 0ms)), visibility 0s;
   }
 
   .js .sidebar[data-pos="below"],
@@ -1687,41 +1914,74 @@ svg {
   }
 
   .js .how__cell {
-    transition: opacity 520ms var(--ease-out), transform 760ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 90ms + 300ms);
+    transition:
+      opacity 520ms var(--ease-out) calc(var(--i, 0) * 90ms + 300ms + var(--enter, 0ms)),
+      translate 760ms var(--ease-out) calc(var(--i, 0) * 90ms + 300ms + var(--enter, 0ms)),
+      transform 700ms var(--ease-out),
+      box-shadow 400ms var(--ease-out);
   }
 
   .js .about__jobs li {
     transition: opacity 420ms var(--ease-out), transform 600ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 80ms + 460ms);
+    transition-delay: calc(var(--i, 0) * 80ms + 460ms + var(--enter, 0ms));
   }
 
-  .js .scene--how:not([data-pos="current"]) .how__cell,
   .js .scene--about:not([data-pos="current"]) .about__jobs li {
     transition: opacity 200ms var(--ease), transform 300ms var(--ease);
   }
 
+  .js .scene--how:not([data-pos="current"]) .how__cell {
+    transition: opacity 200ms var(--ease), translate 300ms var(--ease), transform 700ms var(--ease-out), box-shadow 400ms var(--ease-out);
+  }
+
   /* The portraits rise from their faded foot, and sink away again when their part leaves. */
   .js .about__photo img,
-  .js .bcard__photo img {
-    transition: opacity 240ms var(--ease), clip-path 360ms var(--ease), transform 360ms var(--ease);
+  .js .bcard__art img {
+    transition: opacity 240ms var(--ease), clip-path 360ms var(--ease), translate 360ms var(--ease), scale 360ms var(--ease);
   }
 
   .js .scene--about[data-pos="current"] .about__photo img {
-    transition: opacity 500ms var(--ease-out) 260ms, clip-path 1100ms var(--ease-out) 260ms, transform 1100ms var(--ease-out) 260ms;
+    --after: calc(260ms + var(--enter, 0ms));
+    transition: opacity 500ms var(--ease-out) var(--after), clip-path 1100ms var(--ease-out) var(--after), translate 1100ms var(--ease-out) var(--after), scale 1100ms var(--ease-out) var(--after);
   }
 
-  /* The card is put down, then the portrait rises on it. */
-  .js .bcard {
-    transition: opacity 240ms var(--ease), transform 360ms var(--ease);
+  /* The card forms, then everything it holds falls into it from above, lowest first, and last the portrait rises.
+     Scrolling back up sends it all up again, top first, and the card goes after it. */
+  .js .bcard::before {
+    transition: opacity 300ms var(--ease) 280ms, scale 400ms var(--ease) 280ms;
   }
 
-  .js .finale[data-pos="current"] .bcard {
-    transition: opacity 520ms var(--ease-out) 260ms, transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 260ms;
+  .js .finale[data-pos="current"] .bcard::before {
+    transition: opacity 420ms var(--ease-out) 120ms, scale 600ms var(--ease-out) 120ms;
   }
 
-  .js .finale[data-pos="current"] .bcard__photo img {
-    transition: opacity 500ms var(--ease-out) 720ms, clip-path 1100ms var(--ease-out) 720ms, transform 1100ms var(--ease-out) 720ms;
+  .js .bcard__row {
+    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((8 - var(--i, 0)) * 30ms);
+  }
+
+  /* The heading over the card steps aside while everything falls past it, and comes back once it has landed. */
+  .js .finale__head {
+    transition: opacity 200ms var(--ease), translate 300ms var(--ease);
+  }
+
+  .js .finale[data-pos="current"] .finale__head {
+    transition: opacity 600ms var(--ease-out) 1050ms, translate 800ms var(--ease-out) 1050ms;
+  }
+
+  .js .finale[data-pos="current"] .bcard__row {
+    transition: translate 860ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 75ms + 200ms);
+  }
+
+  .js .bcard__reach.bcard__row {
+    transition: translate 300ms var(--ease), opacity 200ms var(--ease);
+  }
+
+  .js .finale[data-pos="current"] .bcard__reach.bcard__row {
+    transition: translate 700ms cubic-bezier(0.2, 0.75, 0.25, 1) 280ms, opacity 420ms var(--ease-out) 280ms;
+  }
+
+  .js .finale[data-pos="current"] .bcard__art img {
+    transition: opacity 500ms var(--ease-out) 900ms, clip-path 1100ms var(--ease-out) 900ms, translate 1100ms var(--ease-out) 900ms, scale 1100ms var(--ease-out) 900ms;
   }
 }
 
@@ -1740,7 +2000,9 @@ svg {
   .about__jobs li,
   .about__photo img,
   .bcard,
-  .bcard__photo img {
+  .bcard::before,
+  .bcard__row,
+  .bcard__art img {
     transition: none;
   }
 }

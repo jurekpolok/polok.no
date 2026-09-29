@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (sections 8 to 12)
+Status: direction A chosen; revised after Jurek's review (sections 8 to 13)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -214,4 +214,14 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 **The card** is a business card: ID-1 proportions (85.6 x 54 mm), printed on ink in both themes. The wordmark and the line "En ekstra hånd med IT-en." at the top left; name, role, a hairline and the email with its copy button at the bottom left; the portrait on the right half, bleeding off the edge and fading into the card. "En kort e-post er nok." and the honest line stand above it. The card is put down (it comes up from a little lower, slightly turned) and then the portrait rises on it. On phones it stands upright.
 
 **The portrait** is the new green monochrome photo, `jurek-bg.webp`, cut to `jurek.webp`. A longer fade at its foot keeps the charcoal edge clean on paper as well as on ink.
+
+## 13. Revision 7: copy, a level portrait, cards that lean, and a card that sums it all up
+
+**Copy.** Google Workspace is gone from the site: the service is now just Microsoft 365, and the descriptions and structured data say "Sikkerhet, IT-støtte, Microsoft 365 og rådgivning". Advice no longer lists the IT budget. The scam-training line under security reads "Oppdatert phishing- og sikkerhetsopplæring". In How I work, the second principle is "Ærlig om hva jeg kan og ikke kan": happy to learn, and when something is outside what Jurek knows, he says so at once or says he will learn it properly first. The third says he uses AI actively as a tool and checks everything himself.
+
+**About.** The portrait and the words share one line through the middle of the screen, the face level with the greeting, instead of the portrait standing at the foot of the screen.
+
+**Cards that lean.** The three cells in How I work and the business card lean towards a mouse pointer, the side under it dipping away, with a soft shine where the pointer is (8 degrees at most for the cells, 5 for the card). Leaving settles them slowly. Touch screens and reduced motion get none of it.
+
+**The card sums it all up.** The card now holds the line under the wordmark, the four services as headings with their icons on brass tiles, and the name, role and email; how I work stays on its own page. It forms first, then every piece falls into it from above, lowest first, and the portrait rises last; the heading over it returns once everything has landed. Scrolling back up sends it all up again, top first, and the next part waits until the card is empty. The email line drops only a short way, so tabbing to it never has to scroll the page. On a small card the line under the wordmark gives way, and on phones the card stands upright with the portrait at the top right.
 
