@@ -67,6 +67,8 @@
   --card-shadow: 0 1px 2px rgba(26, 46, 42, 0.12), 0 18px 36px -14px rgba(26, 46, 42, 0.34), 0 48px 96px -32px rgba(26, 46, 42, 0.36);
   --glare: rgba(255, 255, 255, 0.55); /* site: the shine on a card under the pointer */
   --lift-shadow: 0 22px 44px -26px rgba(26, 46, 42, 0.4);
+  --toggle-on: rgba(26, 46, 42, 0.09); /* site: the chosen theme and language in the header */
+  --flag-edge: rgba(26, 46, 42, 0.14);
 
   /* Layout */
   --max-w: 1200px;
@@ -100,6 +102,8 @@
     --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 44px -16px rgba(0, 0, 0, 0.5), 0 56px 112px -40px rgba(0, 0, 0, 0.55);
     --glare: rgba(244, 241, 232, 0.07);
     --lift-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.6);
+    --toggle-on: rgba(244, 241, 232, 0.14);
+    --flag-edge: rgba(244, 241, 232, 0.2);
     color-scheme: dark;
   }
 }
@@ -121,6 +125,8 @@
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 44px -16px rgba(0, 0, 0, 0.5), 0 56px 112px -40px rgba(0, 0, 0, 0.55);
   --glare: rgba(244, 241, 232, 0.07);
   --lift-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.6);
+  --toggle-on: rgba(244, 241, 232, 0.14);
+  --flag-edge: rgba(244, 241, 232, 0.2);
   color-scheme: dark;
 }
 
@@ -344,6 +350,123 @@ svg {
 .header__inner--wide {
   width: 100%;
   padding-inline: var(--edge);
+}
+
+/* site: the theme switch and the language flags sit together, in matching pills. */
+.header__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The theme toggle: "Classic" from toggles.dev by Alfie Jones (MIT licence), in a pill that matches the flags.
+   Switched on (dark), the sun's rays fold away and a bite slides in to make it a moon. */
+.theme-toggle {
+  --theme-toggle__classic--duration: 500ms;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  background: var(--toggle-on);
+}
+
+.theme-toggle__classic {
+  width: 1em;
+  height: 1em;
+}
+
+.theme-toggle__classic path {
+  transition-timing-function: cubic-bezier(0, 0, 0.15, 1.25);
+  transform-origin: center;
+  transition-duration: calc(var(--theme-toggle__classic--duration) * 0.8);
+}
+
+.theme-toggle__rays path {
+  transition-property: opacity, transform;
+  transition-delay: calc(var(--theme-toggle__classic--duration) * 0.2);
+}
+
+.theme-toggle__cutout {
+  transition-property: transform, d;
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle__rays path {
+  transform: scale(0.5) rotate(45deg);
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle__cutout {
+  d: path("M-12 5h30a1 1 0 0 0 9 13v24h-39Z");
+  transition-delay: calc(var(--theme-toggle__classic--duration) * 0.2);
+}
+
+@supports not (d: path("")) {
+  .theme-toggle[aria-checked="true"] .theme-toggle__cutout {
+    transform: translate3d(-12px, 10px, 0);
+  }
+}
+
+.lang--flags a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.lang--flags [aria-current] {
+  background: var(--toggle-on);
+}
+
+/* The text version of the language switch pads its spans; the flag version must not. */
+.lang--flags span {
+  padding: 0;
+}
+
+.lang--flags .flag {
+  display: block;
+  width: 20px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--flag-edge);
+  transition: filter var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+
+.flag svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* The other language's flag is quieter until the pointer is on it. */
+.lang--flags a:not([aria-current]) .flag {
+  filter: saturate(0.35);
+  opacity: 0.75;
+}
+
+.lang--flags a:not([aria-current]):hover .flag {
+  filter: none;
+  opacity: 1;
 }
 
 /* ---------- Buttons ---------- */
@@ -805,7 +928,30 @@ svg {
   margin: 0;
 }
 
-/* The photo's own foot fades to charcoal; a longer fade keeps it clean on paper as well as on ink. */
+/* The bright portrait on paper, the dark one on ink; the theme decides, and the hidden one is never loaded. */
+.about__photo .about__img--dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .about__photo .about__img--light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .about__photo .about__img--dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .about__photo .about__img--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .about__photo .about__img--dark {
+  display: block;
+}
+
+/* Both portraits fade out at the foot, so they meet the page softly. */
 .about__photo img {
   display: block;
   width: auto;
@@ -838,15 +984,6 @@ svg {
   flex-direction: column;
 }
 
-.finale__lead {
-  max-width: 64ch;
-  margin-top: clamp(8px, 1.6svh, 16px);
-  color: var(--text-2);
-  font-size: clamp(16px, min(1.35vw, 2.4svh), 19px);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
 .finale__place {
   display: flex;
   align-items: center;
@@ -858,7 +995,7 @@ svg {
    It sums up the site: who, what, how, and where to write. Its type is measured in the card's own width,
    so it reads the same at every size. */
 .bcard {
-  --card-w: min(100cqw, 880px);
+  --card-w: min(100cqw, 960px);
   --text: var(--ink-paper);
   --text-2: var(--ink-paper-2);
   --text-3: var(--ink-5);
@@ -872,14 +1009,15 @@ svg {
   flex: none;
   grid-template-areas:
     "mark ."
-    "tag ."
+    "title ."
+    "lead ."
     ". ."
     "services ."
     ". ."
     "who ."
     "reach .";
   grid-template-columns: minmax(0, 1fr) 38%;
-  grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
   column-gap: calc(var(--card-w) * 0.04);
   width: var(--card-w);
   aspect-ratio: 1.586;
@@ -939,11 +1077,24 @@ svg {
   fill: var(--accent);
 }
 
-.bcard__tag {
-  grid-area: tag;
-  margin-top: clamp(4px, 1cqw, 10px);
-  font-size: clamp(12.5px, 1.9cqw, 17px);
-  line-height: 1.35;
+/* The card's heading: what to do, then the honest line. */
+.bcard__title {
+  grid-area: title;
+  margin-top: clamp(12px, 3.2cqw, 30px);
+  color: var(--text);
+  font-size: clamp(19px, 3.5cqw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.bcard__lead {
+  grid-area: lead;
+  max-width: 34ch;
+  margin-top: clamp(6px, 1.1cqw, 12px);
+  font-size: clamp(12.5px, 1.75cqw, 16.5px);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 /* The four services, as headings with their icons on brass tiles. */
@@ -1024,11 +1175,17 @@ svg {
   font-size: clamp(14px, 2cqw, 18px);
 }
 
-/* A small card has no room for the line under the wordmark (the sentence is the page's headline anyway), and the
-   portrait takes a smaller share so the four services fit beside it. */
+/* A small card keeps the heading but not the line under it (it is still there for screen readers), and its
+   services sit closer. */
 @container (max-width: 560px) {
-  .bcard__tag {
-    display: none;
+  .bcard__lead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .bcard__services {
@@ -1338,25 +1495,15 @@ svg {
     translate: 0 -40px;
   }
 
-  .js .finale:not([data-pos="current"]) .finale__head {
-    opacity: 0;
-    translate: 0 12px;
-  }
-
-  /* The card is as big as the screen allows, up to 880px wide; spare height is shared above and below it. */
+  /* The card is as big as the screen allows, up to 960px wide, in the middle of the space above the base line. */
   .js .finale__place {
-    --place-m: clamp(16px, 3svh, 36px);
+    --place-m: clamp(12px, 2.4svh, 32px);
     flex: 0 1 auto;
-    height: calc(880px / 1.586 + 2 * var(--place-m));
+    height: calc(960px / 1.586 + 2 * var(--place-m));
     min-height: 0;
-    margin: 0;
+    margin: auto 0;
     padding-block: var(--place-m);
     container-type: size;
-  }
-
-  .js .finale__head,
-  .js .finale__base {
-    margin-top: auto;
   }
 
   /* How I work: the title and the cells sit in the middle of the height, and never under the header. */
@@ -1427,7 +1574,7 @@ svg {
   }
 
   .js .bcard {
-    --card-w: min(100cqw, 100cqh * 1.586, 880px);
+    --card-w: min(100cqw, 100cqh * 1.586, 960px);
   }
 }
 
@@ -1477,7 +1624,8 @@ svg {
     display: none;
   }
 
-  .lang {
+  .lang,
+  .header__tools {
     margin-left: auto;
   }
 
@@ -1594,13 +1742,14 @@ svg {
     --card-w: min(100cqw, 400px);
     grid-template-areas:
       "mark ."
-      "tag ."
+      "title ."
+      "lead lead"
       ". ."
       "services services"
       "who who"
       "reach reach";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto;
     column-gap: calc(var(--card-w) * 0.05);
     aspect-ratio: 0.7;
     padding: calc(var(--card-w) * 0.075);
@@ -1617,11 +1766,10 @@ svg {
     height: clamp(18px, 7.6cqw, 30px);
   }
 
-  .bcard__tag {
-    display: block;
-    max-width: 11em;
-    margin-top: clamp(4px, 1.8cqw, 10px);
-    font-size: clamp(12px, 3.8cqw, 15px);
+  .bcard__title {
+    max-width: 7em;
+    margin-top: clamp(10px, 3.4cqw, 16px);
+    font-size: clamp(19px, 6.6cqw, 27px);
   }
 
   .bcard__services {
@@ -1770,8 +1918,8 @@ svg {
     --card-w: min(100cqw, 100cqh * 0.7, 400px);
   }
 
-  /* The card carries it all on a phone; the line under the heading is kept for screen readers only. */
-  .js .finale__lead {
+  /* A phone card keeps the heading; the line under it is kept for screen readers only. */
+  .js .bcard__lead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1787,6 +1935,14 @@ svg {
   .snap {
     scroll-snap-type: none;
   }
+}
+
+/* ---------- Changing theme: the new one opens out from the toggle in a circle (site.js), with no crossfade ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ---------- Cards that lean towards the pointer: a mouse or trackpad, and motion allowed ---------- */
@@ -1956,16 +2112,7 @@ svg {
   }
 
   .js .bcard__row {
-    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((8 - var(--i, 0)) * 30ms);
-  }
-
-  /* The heading over the card steps aside while everything falls past it, and comes back once it has landed. */
-  .js .finale__head {
-    transition: opacity 200ms var(--ease), translate 300ms var(--ease);
-  }
-
-  .js .finale[data-pos="current"] .finale__head {
-    transition: opacity 600ms var(--ease-out) 1050ms, translate 800ms var(--ease-out) 1050ms;
+    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((9 - var(--i, 0)) * 30ms);
   }
 
   .js .finale[data-pos="current"] .bcard__row {
@@ -1987,6 +2134,7 @@ svg {
 
 /* Asked for less motion: state changes stay, movement goes. */
 @media (prefers-reduced-motion: reduce) {
+  .theme-toggle__classic path,
   .phrase__item,
   .panel__item,
   .story__wrap,

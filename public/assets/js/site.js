@@ -194,7 +194,62 @@
     });
   });
 
-  /* 4. Copy the email address. */
+  /* 4. Light or dark. The page follows the system until the visitor picks one; the pick is remembered, and the
+        script in <head> applies it before the first paint. The new theme opens out from the toggle in a circle. */
+  const toggle = document.querySelector(".theme-toggle");
+  if (toggle) {
+    const darkSystem = matchMedia("(prefers-color-scheme: dark)");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const paper = { light: "#f7f6f1", dark: "#1a2e2a" };
+    const theme = () => root.dataset.theme || (darkSystem.matches ? "dark" : "light");
+    const mark = () => toggle.setAttribute("aria-checked", String(theme() === "dark"));
+
+    // The portrait for the other theme may not be loaded yet; wait for it a moment, so the page changes in one piece.
+    const portrait = () => {
+      const img = [...document.querySelectorAll(".about__photo img")].find((el) => getComputedStyle(el).display !== "none");
+      if (!img || img.complete) return null;
+      return Promise.race([img.decode().catch(() => {}), new Promise((done) => setTimeout(done, 400))]);
+    };
+
+    const apply = (pick) => {
+      root.dataset.theme = pick;
+      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", paper[pick]));
+      try {
+        localStorage.setItem("polok-theme", pick);
+      } catch {
+        // Storage refused (a private window, say): the pick lasts for this visit.
+      }
+      mark();
+      return portrait();
+    };
+
+    toggle.addEventListener("click", () => {
+      const pick = theme() === "dark" ? "light" : "dark";
+      if (!document.startViewTransition || calm.matches) {
+        apply(pick);
+        return;
+      }
+      const box = toggle.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const change = document.startViewTransition(() => apply(pick));
+      change.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+            { duration: 800, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        })
+        .catch(() => {});
+    });
+
+    darkSystem.addEventListener("change", mark);
+    toggle.hidden = false;
+    mark();
+  }
+
+  /* 5. Copy the email address. */
   const status = document.querySelector("[data-copy-status]");
   document.querySelectorAll("[data-copy]").forEach((button) => {
     if (!navigator.clipboard) return;

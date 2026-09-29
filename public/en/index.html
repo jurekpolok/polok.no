@@ -35,6 +35,14 @@
   <script>
     document.documentElement.classList.add("js");
     setTimeout(function () { if (!window.__polok) document.documentElement.classList.remove("js"); }, 2500);
+    // A theme picked on an earlier visit, applied before the first paint.
+    try {
+      var theme = localStorage.getItem("polok-theme");
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.setAttribute("data-theme", theme);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", theme === "dark" ? "#1a2e2a" : "#f7f6f1"); });
+      }
+    } catch (e) {}
   </script>
   <script src="../assets/js/site.js" defer></script>
 
@@ -82,10 +90,24 @@
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
             </nav>
-            <nav class="lang" aria-label="Language">
-              <a href="../" hreflang="nb" lang="nb">NO</a>
-              <a href="./" aria-current="page">EN</a>
-            </nav>
+            <div class="header__tools">
+              <!-- Light or dark: follows the system until a visitor picks one; site.js shows it. The toggle is "Classic"
+                   from toggles.dev by Alfie Jones (MIT licence): the sun's rays fold away and a bite turns it into a moon. -->
+              <button class="theme-toggle" type="button" role="switch" aria-checked="false" title="Dark theme" hidden>
+                <span class="sr-only">Dark theme</span>
+                <svg class="theme-toggle__classic" viewBox="0 0 32 32" fill="currentColor" stroke-linecap="round" aria-hidden="true">
+                  <clipPath id="theme-toggle__classic__cutout"><path class="theme-toggle__cutout" d="M0-5h30a1 1 0 0 0 9 13v24H0Z"/></clipPath>
+                  <g clip-path="url(#theme-toggle__classic__cutout)">
+                    <circle cx="16" cy="16" r="9.34"/>
+                    <g class="theme-toggle__rays" stroke="currentColor" stroke-width="1.5"><path d="M16 5.5v-4"/><path d="M16 30.5v-4"/><path d="M1.5 16h4"/><path d="M26.5 16h4"/><path d="m23.4 8.6 2.8-2.8"/><path d="m5.7 26.3 2.9-2.9"/><path d="m5.8 5.8 2.8 2.8"/><path d="m23.4 23.4 2.9 2.9"/></g>
+                  </g>
+                </svg>
+              </button>
+              <nav class="lang lang--flags" aria-label="Language">
+                <a href="../" hreflang="nb" lang="nb" title="Norsk"><span class="flag"><svg viewBox="0 0 22 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><path d="M6 0h4v16H6zM0 6h22v4H0z" fill="#fff"/><path d="M7 0h2v16H7zM0 7h22v2H0z" fill="#00205b"/></svg></span><span class="sr-only">Norsk</span></a>
+                <a href="./" aria-current="page" title="English"><span class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flag-gb-a"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="flag-gb-b"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#flag-gb-a)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#flag-gb-b)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></g></svg></span><span class="sr-only">English</span></a>
+              </nav>
+            </div>
           </div>
         </header>
 
@@ -220,29 +242,29 @@
                 <li style="--i: 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg><span>An upgrade</span></li>
               </ul>
             </div>
-            <!-- Portrait: assets/img/jurek.webp (and jurek-410.webp), cut from jurek-bg.webp. -->
+            <!-- Portrait: the bright one on paper (jurek-light.webp, cut from light-jurek-bg.png) and the dark one on ink
+                 (jurek.webp, cut from jurek-bg.webp). The theme shows one; the other is never loaded. -->
             <figure class="about__photo">
-              <img src="../assets/img/jurek.webp" srcset="../assets/img/jurek-410.webp 410w, ../assets/img/jurek.webp 820w" sizes="(min-width: 900px) 60vh, 45vw" alt="Jurek Polok" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
+              <img class="about__img about__img--light" src="../assets/img/jurek-light.webp" srcset="../assets/img/jurek-light-410.webp 410w, ../assets/img/jurek-light.webp 820w" sizes="(min-width: 900px) 60vh, 45vw" alt="Jurek Polok" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
+              <img class="about__img about__img--dark" src="../assets/img/jurek.webp" srcset="../assets/img/jurek-410.webp 410w, ../assets/img/jurek.webp 820w" sizes="(min-width: 900px) 60vh, 45vw" alt="Jurek Polok" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
             </figure>
           </section>
 
           <!-- Kontakt: the business card. -->
           <section class="finale" id="contact" data-from="7" data-to="7" data-pos="below" aria-labelledby="contact-title">
-            <div class="finale__head">
-              <h2 class="scene__title finale__title" id="contact-title">A short email is enough<span class="dot">.</span></h2>
-              <p class="finale__lead">Tell me what you need help with. If it’s something I can’t do, I’ll say so.</p>
-            </div>
-            <!-- The card sums up the site. Each row falls into it from above, lowest first, and flies back up when you
-                 scroll away. The summary repeats the page, so screen readers skip it. -->
+            <!-- The card is the whole contact step: the heading, the four services, the name and the email. Each row falls
+                 into it from above, lowest first, and flies back up when you scroll away. The services repeat the page, so
+                 screen readers skip them. -->
             <div class="finale__place">
               <div class="bcard" data-tilt>
                 <div class="bcard__art" aria-hidden="true">
                   <img src="../assets/img/jurek.webp" srcset="../assets/img/jurek-410.webp 410w, ../assets/img/jurek.webp 820w" sizes="(min-width: 900px) 42vh, 40vw" alt="" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
                 </div>
-                <svg class="bcard__mark bcard__row" style="--i: 8" viewBox="0 0 132 44" aria-hidden="true">
+                <svg class="bcard__mark bcard__row" style="--i: 9" viewBox="0 0 132 44" aria-hidden="true">
                   <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
                 </svg>
-                <p class="bcard__tag bcard__row" style="--i: 7" aria-hidden="true">An extra hand with your IT<span class="dot">.</span></p>
+                <h2 class="bcard__title bcard__row" id="contact-title" style="--i: 8">A short email is enough<span class="dot">.</span></h2>
+                <p class="bcard__lead bcard__row" style="--i: 7">Tell me what you need help with. If it’s something I can’t do, I’ll say so.</p>
                 <ul class="bcard__services" aria-hidden="true">
                   <li class="bcard__row" style="--i: 6"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Cybersecurity</li>
                   <li class="bcard__row" style="--i: 5"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>IT support</li>
