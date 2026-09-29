@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek’s review (sections 8 to 18)
+Status: direction A chosen; revised after Jurek’s review (sections 8 to 19)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -275,3 +275,9 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 **The sentence rolls from the landing.** The ending of "En ekstra hånd med ..." starts rolling once the landing's entrance is over, every 2.1 seconds instead of 2.6, and keeps rolling on the services page. The mock-up beside the services starts sorting itself as soon as it shows, and takes its time about it. Like the cells and the card, it leans towards the pointer with a soft shine (5 degrees at most).
 
 **About** opens with "Kort om meg." ("A bit about me."), Jurek's pick over "Det er meg dere møter.", and comes before Slik jobber jeg now: landing, Tjenester, Om meg, Slik jobber jeg, Kontakt.
+
+## 19. Revision 13: a card that is a card
+
+**The card.** Kontakt and Om meg had come to look alike: words on the left, Jurek on the right. The portrait now belongs to About alone. Kontakt is the site's one centred page, and its last: the heading "Ta kontakt! En kort e-post er nok." and its line stand in the middle, and under them lies the card, the size of a card in the hand (640px at most, ID-1 proportions), on ink: the wordmark and the four services at the top, the name, the role and the email at the foot. It still forms first, still has its rows fall in from above, still leans towards the pointer. On phones it stands upright.
+
+**Smaller things.** Buttons are pills now, like every other control on the site (the header switches, the chips, the sidebar), instead of the design system's 2px corners. In the mock-up the people are bigger and their shields sit on the shoulder with a thin ring of the page's colour, so the person underneath stays visible. The three points in About have more air between them.

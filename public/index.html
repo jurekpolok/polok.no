@@ -298,32 +298,31 @@
             </ul>
           </section>
 
-          <!-- Kontakt: the business card. -->
+          <!-- Kontakt: the heading and its line, then the business card. -->
           <section class="finale" id="kontakt" data-from="4" data-to="4" data-pos="below" aria-labelledby="kontakt-tittel">
-            <!-- The card is the whole contact step: the heading, the two services, the name and the email. Each row falls
-                 into it from above, lowest first, and flies back up when you scroll away. The services repeat the page, so
-                 screen readers skip them. -->
+            <div class="finale__head">
+              <h2 class="scene__title" id="kontakt-tittel">Ta kontakt! En kort e&#8209;post er nok<span class="dot">.</span></h2>
+              <p class="finale__lead">Fortell hva dere trenger hjelp med. Er det noe jeg ikke kan, sier jeg det.</p>
+            </div>
+            <!-- The card: ID-1 proportions, printed on ink, no portrait (About has that): the wordmark, the four services,
+                 the name, role and email. Each row falls into it from above, lowest first, and flies back up when you
+                 scroll away. The services repeat the page, so screen readers skip them. -->
             <div class="finale__place">
               <div class="bcard" data-tilt="5">
-                <div class="bcard__art" aria-hidden="true">
-                  <img src="assets/img/jurek.webp" srcset="assets/img/jurek-410.webp 410w, assets/img/jurek.webp 820w" sizes="(min-width: 900px) 42vh, 40vw" alt="" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
-                </div>
-                <svg class="bcard__mark bcard__row" style="--i: 9" viewBox="0 0 132 44" aria-hidden="true">
+                <svg class="bcard__mark bcard__row" style="--i: 6" viewBox="0 0 132 44" aria-hidden="true">
                   <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
                 </svg>
-                <h2 class="bcard__title bcard__row" id="kontakt-tittel" style="--i: 8">Ta kontakt! En kort e&#8209;post er nok<span class="dot">.</span></h2>
-                <p class="bcard__lead bcard__row" style="--i: 7">Fortell hva dere trenger hjelp med. Er det noe jeg ikke kan, sier jeg det.</p>
                 <ul class="bcard__services" aria-hidden="true">
-                  <li class="bcard__row" style="--i: 6"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span>Microsoft 365</li>
-                  <li class="bcard__row" style="--i: 5"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Sikkerhet</li>
-                  <li class="bcard__row" style="--i: 4"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>IT-støtte</li>
-                  <li class="bcard__row" style="--i: 3"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Rådgivning</li>
+                  <li class="bcard__row" style="--i: 5"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span>Microsoft 365</li>
+                  <li class="bcard__row" style="--i: 4"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Sikkerhet</li>
+                  <li class="bcard__row" style="--i: 3"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>IT-støtte</li>
+                  <li class="bcard__row" style="--i: 2"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Rådgivning</li>
                 </ul>
-                <div class="bcard__who bcard__row" style="--i: 2">
+                <div class="bcard__who bcard__row" style="--i: 1">
                   <p class="bcard__name">Jurek Polok</p>
                   <p class="bcard__role">Uavhengig IT-konsulent</p>
                 </div>
-                <div class="bcard__reach bcard__row" style="--i: 1">
+                <div class="bcard__reach bcard__row" style="--i: 0">
                   <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
                   <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Kopiert" data-fail="Kunne ikke kopiere" data-announce="E-postadressen er kopiert.">
                     <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>

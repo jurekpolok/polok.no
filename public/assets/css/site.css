@@ -217,8 +217,8 @@ svg {
   top: 12px;
   left: var(--gutter);
   z-index: 10;
-  padding: 10px 14px;
-  border-radius: 2px;
+  padding: 10px 16px;
+  border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-text);
   font-size: 15px;
@@ -475,9 +475,9 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 15px 20px;
+  padding: 15px 24px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-text);
   font: inherit;
@@ -871,15 +871,15 @@ svg {
 /* People in the Microsoft 365 tile, each with a shield once everything is in place. */
 .mock__people {
   display: flex;
-  gap: 0.7em;
+  gap: 1em;
 }
 
 .mock__avatar {
   position: relative;
   display: grid;
   place-items: center;
-  width: 2.4em;
-  height: 2.4em;
+  width: 3.1em;
+  height: 3.1em;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface);
@@ -899,8 +899,11 @@ svg {
 }
 
 .mock__avatar .mock__mark {
-  top: -0.6em;
+  top: -0.55em;
   right: -0.7em;
+  width: 1.75em;
+  height: 1.75em;
+  box-shadow: 0 0 0 2px var(--bg);
 }
 
 .mock__tile > .mock__mark {
@@ -927,6 +930,15 @@ svg {
 
   .mock__body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mock__people {
+    gap: 0.7em;
+  }
+
+  .mock__avatar {
+    width: 2.6em;
+    height: 2.6em;
   }
 }
 
@@ -1113,7 +1125,7 @@ svg {
 /* Three things I care about, each with its icon on a brass tile. */
 .about__points {
   display: grid;
-  gap: clamp(10px, 2.1svh, 22px);
+  gap: clamp(14px, 3svh, 32px);
   margin-top: clamp(18px, 3.6svh, 38px);
 }
 
@@ -1270,7 +1282,7 @@ a.chip:hover {
   transition: opacity 500ms var(--ease-out);
 }
 
-/* ---------- Kontakt: a business card ---------- */
+/* ---------- Kontakt: a heading, then a business card ---------- */
 
 .finale {
   --base-h: 56px;
@@ -1278,18 +1290,34 @@ a.chip:hover {
   flex-direction: column;
 }
 
+/* The heading and its line stand over the card, in the middle: the site's one centred page, the last one. */
+.finale__head {
+  max-width: 40ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.finale__lead {
+  margin-top: clamp(10px, 2svh, 18px);
+  color: var(--text-2);
+  font-size: clamp(16px, min(1.5vw, 2.6svh), 20px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
 .finale__place {
   display: flex;
   align-items: center;
-  margin-block: clamp(28px, 5svh, 56px);
+  justify-content: center;
+  margin-block: clamp(24px, 4svh, 48px);
   container-type: inline-size;
 }
 
-/* The card: ID-1 proportions (85.6 x 54 mm), printed on ink, the portrait bleeding off its right edge.
-   It sums up the site: who, what, how, and where to write. Its type is measured in the card's own width,
-   so it reads the same at every size. */
+/* The card: ID-1 proportions (85.6 x 54 mm), printed on ink, the size of a card in the hand rather than a page. The
+   wordmark and the four services at the top, the name and the email at the foot. Its type is measured in the card's
+   own width, so it reads the same at every size. */
 .bcard {
-  --card-w: min(100cqw, 960px);
+  --card-w: min(100cqw, 640px);
   --text: var(--ink-paper);
   --text-2: var(--ink-paper-2);
   --text-3: var(--ink-5);
@@ -1302,20 +1330,15 @@ a.chip:hover {
   display: grid;
   flex: none;
   grid-template-areas:
-    "mark ."
-    "title ."
-    "lead ."
-    ". ."
-    "services ."
-    ". ."
-    "who ."
-    "reach .";
-  grid-template-columns: minmax(0, 1fr) 38%;
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
-  column-gap: calc(var(--card-w) * 0.04);
+    "mark services"
+    "who services"
+    "reach reach";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: calc(var(--card-w) * 0.06);
   width: var(--card-w);
   aspect-ratio: 1.586;
-  padding: calc(var(--card-w) * 0.058);
+  padding: calc(var(--card-w) * 0.07);
   border-radius: var(--radius);
   color: var(--text-2);
   container-type: inline-size;
@@ -1333,27 +1356,6 @@ a.chip:hover {
   box-shadow: inset 0 0 0 1px rgba(244, 241, 232, 0.07), var(--card-shadow);
 }
 
-/* The portrait, clipped to the card; the words sit above it. */
-.bcard__art {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.bcard__art img {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: block;
-  width: auto;
-  height: 84%;
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 22%);
-  mask-image: linear-gradient(to top, transparent, #000 22%);
-  clip-path: inset(0 0 0 0);
-}
-
 .bcard__row {
   position: relative;
   z-index: 1;
@@ -1362,7 +1364,7 @@ a.chip:hover {
 .bcard__mark {
   grid-area: mark;
   width: auto;
-  height: clamp(20px, 4.2cqw, 36px);
+  height: clamp(22px, 5.2cqw, 34px);
   margin-left: -0.3cqw;
   color: var(--text);
 }
@@ -1371,40 +1373,21 @@ a.chip:hover {
   fill: var(--accent);
 }
 
-/* The card's heading: what to do, then the honest line. */
-.bcard__title {
-  grid-area: title;
-  margin-top: clamp(12px, 3.2cqw, 30px);
-  color: var(--text);
-  font-size: clamp(19px, 3.5cqw, 34px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.bcard__lead {
-  grid-area: lead;
-  max-width: 34ch;
-  margin-top: clamp(6px, 1.1cqw, 12px);
-  font-size: clamp(12.5px, 1.75cqw, 16.5px);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
 /* The four services, as headings with their icons on brass tiles, two by two. */
 .bcard__services {
   grid-area: services;
   display: grid;
   grid-template-columns: repeat(2, max-content);
-  gap: clamp(10px, 2.2cqw, 20px) clamp(16px, 4cqw, 40px);
+  gap: clamp(10px, 2.6cqw, 18px) clamp(14px, 3.6cqw, 24px);
+  align-self: start;
 }
 
 .bcard__services li {
   display: flex;
   align-items: center;
-  gap: clamp(8px, 1.4cqw, 14px);
+  gap: clamp(8px, 1.5cqw, 10px);
   color: var(--text);
-  font-size: clamp(14px, 2.2cqw, 20px);
+  font-size: clamp(13px, 2.3cqw, 15px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -1414,8 +1397,8 @@ a.chip:hover {
   display: grid;
   flex: none;
   place-items: center;
-  width: clamp(30px, 4.8cqw, 44px);
-  height: clamp(30px, 4.8cqw, 44px);
+  width: clamp(28px, 5cqw, 34px);
+  height: clamp(28px, 5cqw, 34px);
   border-radius: 10px;
   background: rgba(201, 169, 110, 0.16);
   color: var(--brass);
@@ -1428,19 +1411,20 @@ a.chip:hover {
 
 .bcard__who {
   grid-area: who;
+  align-self: end;
 }
 
 .bcard__name {
   color: var(--text);
-  font-size: clamp(19px, 4cqw, 36px);
+  font-size: clamp(22px, 5cqw, 32px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
 
 .bcard__role {
-  margin-top: clamp(3px, 0.8cqw, 8px);
-  font-size: clamp(13px, 1.9cqw, 17px);
+  margin-top: clamp(4px, 1cqw, 6px);
+  font-size: clamp(13px, 2.3cqw, 15px);
   line-height: 1.35;
 }
 
@@ -1450,38 +1434,27 @@ a.chip:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  margin-top: clamp(10px, 2.4cqw, 22px);
-  padding-top: clamp(10px, 2.4cqw, 22px);
+  margin-top: clamp(14px, 3.4cqw, 24px);
+  padding-top: clamp(14px, 3.4cqw, 24px);
   border-top: 1px solid var(--line);
 }
 
 .bcard .email {
-  font-size: clamp(15px, 2.5cqw, 22px);
+  font-size: clamp(16px, 3cqw, 20px);
   letter-spacing: -0.02em;
 }
 
 .bcard .copy {
-  padding: 8px 12px;
+  padding: 8px 14px;
   font-size: 13px;
 }
 
 .bcard .phone {
-  font-size: clamp(14px, 2cqw, 18px);
+  font-size: clamp(14px, 2.2cqw, 18px);
 }
 
-/* A small card keeps the heading but not the line under it (it is still there for screen readers), and its
-   services sit closer. */
-@container (max-width: 560px) {
-  .bcard__lead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
+/* A small card: the services sit closer. */
+@container (max-width: 480px) {
   .bcard__services {
     gap: 8px 12px;
   }
@@ -1565,9 +1538,9 @@ a.chip:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 14px;
+  padding: 11px 16px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 999px;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -1781,8 +1754,7 @@ a.chip:hover {
     transform: translateY(12px);
   }
 
-  .js .scene--about:not([data-pos="current"]) .about__photo img,
-  .js .finale:not([data-pos="current"]) .bcard__art img {
+  .js .scene--about:not([data-pos="current"]) .about__photo img {
     opacity: 0;
     clip-path: inset(100% 0 0 0);
     translate: 0 40px;
@@ -1825,13 +1797,18 @@ a.chip:hover {
   /* The card's room is as big as the screen allows, up to a 960px card; when the screen is shorter, the card shrinks. */
   .js .finale {
     --place-m: clamp(12px, 2.4svh, 32px);
-    --place-h: calc(960px / 1.586 + 2 * var(--place-m));
+    --place-h: calc(640px / 1.586 + 2 * var(--place-m));
     display: grid;
-    grid-template-rows: minmax(0, 0.24fr) minmax(0, var(--place-h)) minmax(0, 0.76fr) auto;
+    grid-template-rows: minmax(0, 0.24fr) auto minmax(0, var(--place-h)) minmax(0, 0.76fr) auto;
+  }
+
+  .js .finale__head {
+    grid-row: 2;
+    margin-bottom: clamp(12px, 2.4svh, 32px);
   }
 
   .js .finale__place {
-    grid-row: 2;
+    grid-row: 3;
     height: 100%;
     min-height: 0;
     margin: 0;
@@ -1840,7 +1817,7 @@ a.chip:hover {
   }
 
   .js .finale__base {
-    grid-row: 4;
+    grid-row: 5;
   }
 }
 
@@ -1904,18 +1881,7 @@ a.chip:hover {
   }
 
   .js .bcard {
-    --card-w: min(100cqw, 100cqh * 1.586, 960px);
-  }
-}
-
-/* A short desktop window gives a small card: the portrait takes a smaller share of it. */
-@media (min-width: 900px) and (min-height: 521px) and (max-height: 600px), (min-width: 900px) and (max-width: 1100px) and (min-height: 521px) and (max-height: 640px) {
-  .js .bcard {
-    grid-template-columns: minmax(0, 1fr) 31%;
-  }
-
-  .js .bcard__art img {
-    height: 76%;
+    --card-w: min(100cqw, 100cqh * 1.586, 640px);
   }
 }
 
@@ -1944,8 +1910,14 @@ a.chip:hover {
     height: clamp(200px, 40svh, 260px);
   }
 
-  .js .scene--about .scene__title {
+  .js .scene--about .scene__title,
+  .js .finale__head .scene__title {
     font-size: calc(var(--scene-size) * 0.84);
+  }
+
+  .js .finale__lead {
+    margin-top: 6px;
+    font-size: 15px;
   }
 }
 
@@ -2123,7 +2095,7 @@ a.chip:hover {
 
   .about__points {
     grid-area: points;
-    gap: clamp(8px, 1.5svh, 14px);
+    gap: clamp(10px, 1.8svh, 18px);
     margin-top: clamp(12px, 2.2svh, 20px);
   }
 
@@ -2170,45 +2142,28 @@ a.chip:hover {
     height: auto;
   }
 
-  /* The card stands upright on a phone: the wordmark and the portrait at the top, the summary in two columns
-     under them, then the name and the email. */
+  /* The card stands upright on a phone: the wordmark, the four services two by two, then the name and the email. */
   .bcard {
     --card-w: min(100cqw, 400px);
     grid-template-areas:
-      "mark ."
-      "title ."
-      "lead lead"
-      ". ."
-      "services services"
-      "who who"
-      "reach reach";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto;
-    column-gap: calc(var(--card-w) * 0.05);
+      "mark"
+      "services"
+      "who"
+      "reach";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
     aspect-ratio: 0.7;
     padding: calc(var(--card-w) * 0.075);
-  }
-
-  .bcard__art img {
-    top: 2%;
-    right: -7%;
-    bottom: auto;
-    height: 53%;
   }
 
   .bcard__mark {
     height: clamp(18px, 7.6cqw, 30px);
   }
 
-  .bcard__title {
-    max-width: 7em;
-    margin-top: clamp(10px, 3.4cqw, 16px);
-    font-size: clamp(19px, 6.6cqw, 27px);
-  }
-
   .bcard__services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(8px, 3cqw, 14px) clamp(8px, 3cqw, 14px);
+    align-self: center;
   }
 
   .bcard__services li {
@@ -2393,17 +2348,6 @@ a.chip:hover {
   .js .bcard {
     --card-w: min(100cqw, 100cqh * 0.7, 400px);
   }
-
-  /* A phone card keeps the heading; the line under it is kept for screen readers only. */
-  .js .bcard__lead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 
 /* Too short for one screen per step (a phone on its side): an ordinary scrolling page. */
@@ -2587,9 +2531,8 @@ a.chip:hover {
     transition: opacity 200ms var(--ease), translate 300ms var(--ease), transform 700ms var(--ease-out), box-shadow 400ms var(--ease-out);
   }
 
-  /* The portraits rise from their faded foot, and sink away again when their part leaves. */
-  .js .about__photo img,
-  .js .bcard__art img {
+  /* The portrait rises from its faded foot, and sinks away again when its part leaves. */
+  .js .about__photo img {
     transition: opacity 240ms var(--ease), clip-path 360ms var(--ease), translate 360ms var(--ease), scale 360ms var(--ease);
   }
 
@@ -2598,8 +2541,8 @@ a.chip:hover {
     transition: opacity 500ms var(--ease-out) var(--after), clip-path 1100ms var(--ease-out) var(--after), translate 1100ms var(--ease-out) var(--after), scale 1100ms var(--ease-out) var(--after);
   }
 
-  /* The card forms, then everything it holds falls into it from above, lowest first, and last the portrait rises.
-     Scrolling back up sends it all up again, top first, and the card goes after it. */
+  /* The card forms, then everything it holds falls into it from above, lowest first. Scrolling back up sends it all
+     up again, top first, and the card goes after it. */
   .js .bcard::before {
     transition: opacity 300ms var(--ease) 280ms, scale 400ms var(--ease) 280ms;
   }
@@ -2609,7 +2552,7 @@ a.chip:hover {
   }
 
   .js .bcard__row {
-    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((9 - var(--i, 0)) * 30ms);
+    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((6 - var(--i, 0)) * 30ms);
   }
 
   .js .finale[data-pos="current"] .bcard__row {
@@ -2622,10 +2565,6 @@ a.chip:hover {
 
   .js .finale[data-pos="current"] .bcard__reach.bcard__row {
     transition: translate 700ms cubic-bezier(0.2, 0.75, 0.25, 1) 280ms, opacity 420ms var(--ease-out) 280ms;
-  }
-
-  .js .finale[data-pos="current"] .bcard__art img {
-    transition: opacity 500ms var(--ease-out) 900ms, clip-path 1100ms var(--ease-out) 900ms, translate 1100ms var(--ease-out) 900ms, scale 1100ms var(--ease-out) 900ms;
   }
 }
 
@@ -2647,8 +2586,7 @@ a.chip:hover {
   .about__photo img,
   .bcard,
   .bcard::before,
-  .bcard__row,
-  .bcard__art img {
+  .bcard__row {
     transition: none;
   }
 }
