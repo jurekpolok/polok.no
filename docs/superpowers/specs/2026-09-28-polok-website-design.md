@@ -272,4 +272,6 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 
 **Every step by name.** Jurek missed seeing what the other steps were, so the sidebar shows an icon and a name for every part, the one on show marked with the pill's ground; nothing unfolds any more. On phones the bar along the foot of the screen is a tab bar, each name under its icon (12px, the floor). The menu in the header on the landing now begins with Tjenester, so all four parts are named there too.
 
-**The sentence rolls from the landing.** The ending of "En ekstra hånd med ..." starts rolling once the landing's entrance is over, every 2.1 seconds instead of 2.6, and keeps rolling on the services page. The mock-up beside the services starts sorting itself as soon as it shows, and takes its time about it.
+**The sentence rolls from the landing.** The ending of "En ekstra hånd med ..." starts rolling once the landing's entrance is over, every 2.1 seconds instead of 2.6, and keeps rolling on the services page. The mock-up beside the services starts sorting itself as soon as it shows, and takes its time about it. Like the cells and the card, it leans towards the pointer with a soft shine (5 degrees at most).
+
+**About** opens with "Kort om meg." ("A bit about me."), Jurek's pick over "Det er meg dere møter."

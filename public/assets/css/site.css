@@ -1255,8 +1255,9 @@ a.chip:hover {
   transform-origin: 50% 100%;
 }
 
-/* The shine under the pointer, on the cells and on the card. site.js moves it and fades it in. */
+/* The shine under the pointer, on the cells, the mock-up window and the card. site.js moves it and fades it in. */
 .how__cell::after,
+.mock::after,
 .bcard::after {
   content: "";
   position: absolute;
@@ -2437,7 +2438,8 @@ a.chip:hover {
     transition: transform 160ms var(--ease-out), box-shadow 400ms var(--ease-out);
   }
 
-  .js .how__cell.is-tilting {
+  .js .how__cell.is-tilting,
+  .js .mock.is-tilting {
     box-shadow: var(--lift-shadow);
   }
 
