@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (sections 8 to 13)
+Status: direction A chosen; revised after Jurek's review (sections 8 to 14)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -224,4 +224,16 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 **Cards that lean.** The three cells in How I work and the business card lean towards a mouse pointer, the side under it dipping away, with a soft shine where the pointer is (8 degrees at most for the cells, 5 for the card). Leaving settles them slowly. Touch screens and reduced motion get none of it.
 
 **The card sums it all up.** The card now holds the line under the wordmark, the four services as headings with their icons on brass tiles, and the name, role and email; how I work stays on its own page. It forms first, then every piece falls into it from above, lowest first, and the portrait rises last; the heading over it returns once everything has landed. Scrolling back up sends it all up again, top first, and the next part waits until the card is empty. The email line drops only a short way, so tabbing to it never has to scroll the page. On a small card the line under the wordmark gives way, and on phones the card stands upright with the portrait at the top right.
+
+## 14. Revision 8: a bright portrait, a theme toggle, flags, and a new About
+
+**Two portraits.** Light mode shows the bright portrait Jurek made (`light-jurek-bg.png`): its white is turned into transparency and it is laid on the page's paper colour, so it melts into the page with no edge. Dark mode shows the dark portrait. Both are cut the same way, so the switch does not move him. The business card keeps the dark one in both themes, since the card is ink.
+
+**Theme toggle.** A light/dark toggle sits in a pill beside the language switch: "Classic" from toggles.dev (Alfie Jones, MIT), where the sun's rays fold away and a bite turns it into a moon. It follows the system until a visitor picks, remembers the pick, and applies it before the first paint. The new theme opens out across the whole site in a circle from the toggle.
+
+**Flags.** The language switch shows the Norwegian and British flags instead of NO and EN; the language names stay for screen readers and as tooltips.
+
+**The card holds its heading.** "En kort e-post er nok." and the honest line are now the card's own heading, so the card is the whole contact step, and it can be larger (up to 960px). The line "En ekstra hånd med IT-en." left the card, as it repeats the landing's headline.
+
+**About, rewritten.** "Hei, jeg er Jurek." with five years' experience in IT operations, support and security (Microsoft 365, Intune, Entra ID, Azure); three points, each with an icon on a brass tile: Folk først, Løsninger som fungerer, Bygger gjerne selv; then, under a hairline, a row for certifications (a dashed "Flere kommer" chip holds the place until the certificates are added) and links to GitHub and LinkedIn. On short screens the three points keep their titles only; on phones the portrait sits small beside the greeting.
 
