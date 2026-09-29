@@ -54,13 +54,17 @@
     // Phones: the parts keep clear of the bar along the foot of the screen.
     const bar = sidebar && phone.matches ? sidebar.offsetHeight : 0;
     if (story) story.style.setProperty("--bar-h", `${bar}px`);
-    // The sentence and what stands under it sit a little above the middle of the screen: the lead and the button
-    // on the landing, then the tallest service, so the sentence holds still from one service to the next.
+    // The sentence and what stands under it sit a little above the middle of the screen: the lead and the button on
+    // the landing, then the services. The sentence is big on the landing and the size of the other headings from
+    // then on (0.64 of it, --scene-size in site.css), so each step is measured with the sentence at its own size.
     if (main && wrap && title && intro) {
       const top = title.offsetTop;
-      const dropFor = (bottom) => `${Math.max(0, Math.round((main.clientHeight - bar - (bottom - top)) * 0.44 - top))}px`;
-      wrap.style.setProperty("--drop", dropFor(intro.offsetTop + intro.offsetHeight));
-      wrap.style.setProperty("--drop-services", dropFor(Math.max(...services.map((el) => el.offsetTop + el.offsetHeight))));
+      const now = title.offsetHeight;
+      const big = current === 0 ? now : now / 0.64;
+      const under = (bottom) => bottom - top - now; // what stands under the sentence
+      const dropFor = (height) => `${Math.max(0, Math.round((main.clientHeight - bar - height) * 0.44 - top))}px`;
+      wrap.style.setProperty("--drop", dropFor(big + under(intro.offsetTop + intro.offsetHeight)));
+      wrap.style.setProperty("--drop-services", dropFor(big * 0.64 + under(Math.max(...services.map((el) => el.offsetTop + el.offsetHeight)))));
     }
   };
 

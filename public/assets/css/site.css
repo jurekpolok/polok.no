@@ -1681,6 +1681,12 @@ a.chip:hover {
     translate: 0 var(--drop, 0px);
   }
 
+  /* The sentence is big on the landing only. From the services on it is the size of the other pages' headings, and
+     it shrinks as the landing gives way (site.js keeps to the same ratio when it measures). */
+  .js .story:not([data-step="0"]) .story__title {
+    font-size: var(--scene-size);
+  }
+
   .js .panel {
     gap: 0;
   }
@@ -2450,6 +2456,10 @@ a.chip:hover {
     transition: translate 900ms var(--ease-out), opacity 460ms var(--ease-out) calc(220ms + var(--enter, 0ms)), transform 700ms var(--ease-out) calc(220ms + var(--enter, 0ms));
   }
 
+  .js .story__title {
+    transition: font-size 800ms var(--ease-out);
+  }
+
   .js .scene:not([data-pos="current"]) {
     transition: opacity 260ms var(--ease), transform 420ms var(--ease);
   }
@@ -2574,6 +2584,7 @@ a.chip:hover {
   .phrase__item,
   .panel__item,
   .story__wrap,
+  .story__title,
   .scene,
   .finale,
   .sidebar,
