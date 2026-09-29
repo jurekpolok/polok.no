@@ -14,8 +14,8 @@
   /* 2. The steps. The site is one pinned screen, and each screen of scrolling is one step:
         0 the landing, 1 the services, 2 how I work, 3 about, 4 Kontakt, the card.
         Every part says which steps it is on show for (data-from, data-to). The step also sets the stop in the sidebar
-        and the services' mock-up, which arrives in a mess and is sorted a moment later (data-sorted); on the services
-        page the ending of the sentence rolls through the services on its own. */
+        and the services' mock-up, which arrives in a mess and sorts itself out (data-sorted); while the sentence is on
+        show its ending rolls through the services on its own. */
   const story = document.querySelector(".story");
   const main = document.querySelector(".story__main");
   const marks = [...document.querySelectorAll(".story__mark")];
@@ -81,14 +81,15 @@
     }, 750);
   };
 
-  // On the services page the ending rolls on to the next service every couple of seconds (not with reduced motion).
+  // While the sentence is on show (the landing and the services page) its ending rolls on to the next service every
+  // couple of seconds (not with reduced motion).
   const cycle = (on) => {
     clearInterval(rolling);
     rolling = 0;
     if (on && endings.length > 1 && !calm.matches) {
       rolling = setInterval(() => {
         if (!document.hidden) roll((ending + 1) % endings.length);
-      }, 2600);
+      }, 2100);
     }
   };
 
@@ -126,7 +127,7 @@
       el.dataset.pos = pos;
     });
     if (picture) arrange(next, prev);
-    if (picture && posOf(picture, next) === "current") cycle(true);
+    if (wrap && posOf(wrap, next) === "current") cycle(true);
     else {
       cycle(false);
       roll(0);
@@ -186,11 +187,13 @@
     });
   }
 
-  // Arriving with a part in the address (#kontakt): go to its step.
+  // Arriving with a part in the address (#kontakt): go to its step. Otherwise the landing's sentence starts rolling
+  // once the entrance is over.
   ready.then(() => {
     measure();
     const step = stepOf(window.location.hash);
     if (step > 0 && pinned()) goTo(step);
+    else if (pinned()) cycle(true);
   });
 
   if ("ResizeObserver" in window) {

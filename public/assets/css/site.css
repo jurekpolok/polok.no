@@ -577,20 +577,19 @@ svg {
   display: grid;
 }
 
+/* The endings roll like a counter: the one giving way slides up out of the line's clip, the next slides up into it. */
 .phrase__item {
   grid-area: 1 / 1;
   white-space: nowrap;
-  transition: transform 700ms var(--ease-out), opacity 500ms var(--ease-out);
+  transition: transform 700ms var(--ease-out);
 }
 
 .phrase__item[data-pos="above"] {
-  opacity: 0;
-  transform: translateY(-100%);
+  transform: translateY(-112%);
 }
 
 .phrase__item[data-pos="below"] {
-  opacity: 0;
-  transform: translateY(100%);
+  transform: translateY(112%);
 }
 
 .phrase__item.is-instant {
@@ -931,7 +930,7 @@ svg {
   }
 }
 
-/* ---------- The sidebar: an icon for every part, the one on show with its name. Only on the pinned screen. ---------- */
+/* ---------- The sidebar: an icon and a name for every part, the one on show marked. Only on the pinned screen. ---------- */
 
 .sidebar {
   display: none;
@@ -943,7 +942,7 @@ svg {
   gap: 4px;
 }
 
-/* A stop is a pill like the ones in the header: round with only its icon, longer when its name unfolds. */
+/* A stop is a pill like the ones in the header: its icon and its name; the one on show gets the pill's ground. */
 .sidebar__stop {
   display: flex;
   align-items: center;
@@ -975,25 +974,14 @@ svg {
   background: var(--toggle-on);
 }
 
-/* The name unfolds beside the icon: for the part on show, and under the pointer or keyboard focus. */
 .sidebar__name {
   display: block;
-  max-width: 0;
-  overflow: hidden;
-  overflow: clip;
   white-space: nowrap;
-  transition: max-width 360ms var(--ease-out);
 }
 
 .sidebar__name > span {
   display: inline-block;
   padding: 0 5px 0 10px;
-}
-
-.sidebar__stop[aria-current] .sidebar__name,
-.sidebar__stop:hover .sidebar__name,
-.sidebar__stop:focus-visible .sidebar__name {
-  max-width: 12em;
 }
 
 /* ---------- The other parts: how I work, about, and the card. Each has its own layout. ---------- */
@@ -2352,7 +2340,7 @@ a.chip:hover {
     pointer-events: none;
   }
 
-  /* The icons share the width; the one on show has its name. */
+  /* A tab bar: every stop its icon with its name under it, sharing the width. */
   .js .sidebar__stops {
     flex-direction: row;
     justify-content: space-between;
@@ -2361,15 +2349,23 @@ a.chip:hover {
   }
 
   .js .sidebar__stop {
-    min-width: 40px;
-    min-height: 40px;
-    padding: 0 9px;
-    font-size: 13px;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    min-height: 0;
+    padding: 5px 7px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.15;
   }
 
   .js .sidebar__stop .icon {
     width: 20px;
     height: 20px;
+  }
+
+  .js .sidebar__name > span {
+    padding: 0;
   }
 
   /* Room at the foot for the bar; site.js measures it. */
@@ -2640,7 +2636,6 @@ a.chip:hover {
   .scene,
   .finale,
   .sidebar,
-  .sidebar__name,
   .nav,
   .mock__part,
   .mock__mark,

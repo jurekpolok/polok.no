@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek’s review (sections 8 to 17)
+Status: direction A chosen; revised after Jurek’s review (sections 8 to 18)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -264,6 +264,12 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 
 **A mock-up that tidies itself.** Beside the list stands a mock-up of an admin page, as Jurek suggested: a browser window with a side menu and a tile for each service, drawn with the site's own parts (bars for text, an icon on a brass tile, three people in the Microsoft 365 tile). The window runs a little past the right edge of the screen, like a screenshot cut off there. It arrives with its five parts lying about, slightly turned, and they start sliding into place as soon as the page shows, unhurried (1.4 seconds each, one after another); then the people get their shields and the tiles their ticks. Five moving parts instead of sixteen, and small turns instead of big ones. A short window drops the bars of text, a narrow one the side menu; short phones show the list only. Nothing is under 12px type or a 16px icon.
 
-**The sentence rolls.** On the services page the ending of "En ekstra hånd med ..." rolls through the services on its own: IT-en, sikkerheten, Microsoft 365, IT-støtten, veivalgene, one every 2.6 seconds, each giving way upwards as the next rises. On the landing it stands still at "IT-en", and it rolls back there when you scroll up. With reduced motion it does not roll.
+**The sentence rolls.** From the landing on, the ending of "En ekstra hånd med ..." rolls through the services on its own: IT-en, sikkerheten, Microsoft 365, IT-støtten, veivalgene, one every 2.1 seconds, each giving way upwards as the next rises. It starts once the entrance is over, keeps going on the services page, and rolls back to "IT-en" when the sentence leaves. With reduced motion it does not roll.
 
 **Pages that sit higher.** Jurek found too much dead space above How I work, About and the card, which were centred in the height. They now sit like the sentence does: about a third of the free room above them and two thirds below (grid rows of 0.32fr and 0.68fr), so the eye meets them sooner.
+
+## 18. Revision 12: names in the sidebar, Tjenester in the menu, the sentence rolls from the start
+
+**Every step by name.** Jurek missed seeing what the other steps were, so the sidebar shows an icon and a name for every part, the one on show marked with the pill's ground; nothing unfolds any more. On phones the bar along the foot of the screen is a tab bar, each name under its icon (12px, the floor). The menu in the header on the landing now begins with Tjenester, so all four parts are named there too.
+
+**The sentence rolls from the landing.** The ending of "En ekstra hånd med ..." starts rolling once the landing's entrance is over, every 2.1 seconds instead of 2.6, and keeps rolling on the services page. The mock-up beside the services starts sorting itself as soon as it shows, and takes its time about it.
