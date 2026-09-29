@@ -1331,11 +1331,10 @@ a.chip:hover {
   flex: none;
   grid-template-areas:
     "mark services"
-    "line services"
     "who services"
     "reach reach";
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   column-gap: calc(var(--card-w) * 0.06);
   width: var(--card-w);
   aspect-ratio: 1.586;
@@ -1372,17 +1371,6 @@ a.chip:hover {
 
 .bcard__mark .wordmark__dot {
   fill: var(--accent);
-}
-
-/* The line under the wordmark: what a card is for. */
-.bcard__line {
-  grid-area: line;
-  margin-top: clamp(8px, 2cqw, 14px);
-  color: var(--text);
-  font-size: clamp(15px, 2.8cqw, 19px);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
 }
 
 /* The four services, as headings with their icons on brass tiles, two by two. */
@@ -2159,22 +2147,17 @@ a.chip:hover {
     --card-w: min(100cqw, 400px);
     grid-template-areas:
       "mark"
-      "line"
       "services"
       "who"
       "reach";
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
     aspect-ratio: 0.7;
     padding: calc(var(--card-w) * 0.075);
   }
 
   .bcard__mark {
     height: clamp(18px, 7.6cqw, 30px);
-  }
-
-  .bcard__line {
-    font-size: clamp(15px, 4.6cqw, 18px);
   }
 
   .bcard__services {
@@ -2569,7 +2552,7 @@ a.chip:hover {
   }
 
   .js .bcard__row {
-    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((7 - var(--i, 0)) * 30ms);
+    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((6 - var(--i, 0)) * 30ms);
   }
 
   .js .finale[data-pos="current"] .bcard__row {
