@@ -92,8 +92,9 @@
     }
   };
 
-  // The mock-up beside the services. Scrolling down to them, it lies in a mess and sorts itself out a moment later;
-  // coming back from further on, it is already sorted. Scrolling back up past it sets the mess up again.
+  // The mock-up beside the services. Scrolling down to them, it lies in a mess and starts sorting itself out as soon
+  // as it shows (the parts take their time); coming back from further on, it is already sorted. Scrolling back up past
+  // it sets the mess up again.
   const arrange = (next, prev) => {
     clearTimeout(sorting);
     const pos = posOf(picture, next);
@@ -106,7 +107,7 @@
       picture.dataset.sorted = "false";
       sorting = setTimeout(() => {
         picture.dataset.sorted = "true";
-      }, 700);
+      }, 150);
     } else if (picture.dataset.sorted !== "true") {
       // Set tidy without a show: the class stops the transitions for a frame.
       picture.classList.add("is-jump");

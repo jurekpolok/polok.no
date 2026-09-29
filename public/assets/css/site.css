@@ -2530,10 +2530,10 @@ a.chip:hover {
     transition: opacity 200ms var(--ease), transform 320ms var(--ease);
   }
 
-  /* The parts of the window slide into place one after another, then the shields and ticks appear. Scattering again
-     is quicker. */
+  /* The parts of the window slide into place one after another, unhurried, then the shields and ticks appear.
+     Scattering again is quicker. */
   .js .mock__part {
-    transition: translate 800ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 70ms), rotate 800ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 70ms);
+    transition: translate 1400ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 160ms), rotate 1400ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 160ms);
   }
 
   .js .panel__item[data-sorted="false"] .mock__part {
@@ -2541,7 +2541,7 @@ a.chip:hover {
   }
 
   .js .mock__mark {
-    transition: opacity 300ms var(--ease-out) calc(var(--i, 0) * 70ms + var(--j, 0) * 90ms + 650ms), scale 420ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 70ms + var(--j, 0) * 90ms + 650ms);
+    transition: opacity 360ms var(--ease-out) calc(var(--i, 0) * 160ms + var(--j, 0) * 120ms + 1300ms), scale 500ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 160ms + var(--j, 0) * 120ms + 1300ms);
   }
 
   .js .panel__item[data-sorted="false"] .mock__mark {
