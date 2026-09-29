@@ -155,6 +155,46 @@
     window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
   };
 
+  // The wheel moves one step at a time, and only after a real push: about 400px of wheel travel (four notches of a
+  // mouse wheel, a short swipe on a trackpad). One notch or a brush of the trackpad does not flip the page, and a
+  // trackpad's momentum, which tails off, does not count as a second push. Touch and the keys scroll as before.
+  const PUSH = 400;
+  let travel = 0; // the wheel travel of this push
+  let lastWheel = 0;
+  let lastStep = 0;
+  const recent = []; // the last few deltas: a push holds or grows, momentum tails off
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      if (!pinned() || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      const now = performance.now();
+      const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaMode === 2 ? event.deltaY * window.innerHeight : event.deltaY;
+      if (now - lastWheel > 600) {
+        travel = 0;
+        recent.length = 0;
+      }
+      lastWheel = now;
+      recent.push(Math.abs(delta));
+      if (recent.length > 8) recent.shift();
+      if (now - lastStep < 700) return; // the page is on its way
+      travel += delta;
+      if (Math.abs(travel) < PUSH) return;
+      const mean = (list) => list.reduce((sum, v) => sum + v, 0) / (list.length || 1);
+      const half = Math.floor(recent.length / 2);
+      if (recent.length >= 6 && mean(recent.slice(half)) < mean(recent.slice(0, half)) * 0.7) {
+        travel = 0; // tailing off: momentum, not a push
+        return;
+      }
+      const step = Math.min(marks.length - 1, Math.max(0, current + Math.sign(travel)));
+      travel = 0;
+      if (step === current) return;
+      lastStep = now;
+      window.scrollTo({ top: marks[step].getBoundingClientRect().top + window.scrollY, behavior: calm.matches ? "instant" : "smooth" });
+    },
+    { passive: false }
+  );
+
   if (marks.length && parts.length) {
     // The reading line runs across the middle of the screen, and one step always covers it.
     const watcher = new IntersectionObserver(
@@ -280,11 +320,15 @@
       const x = box.left + box.width / 2;
       const y = box.top + box.height / 2;
       const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      // The circle is measured in percentages of the snapshot, not pixels: on a high-density screen some browsers
+      // size the snapshot in device pixels, and pixels would start the circle in the wrong place and end it too small.
+      const at = `${(x / innerWidth) * 100}% ${(y / innerHeight) * 100}%`;
+      const radius = (reach / (Math.hypot(innerWidth, innerHeight) / Math.SQRT2)) * 100;
       const change = document.startViewTransition(() => apply(pick));
       change.ready
         .then(() => {
           root.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+            { clipPath: [`circle(0% at ${at})`, `circle(${radius}% at ${at})`] },
             { duration: 800, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
           );
         })

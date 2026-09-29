@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek’s review (sections 8 to 20)
+Status: direction A chosen; revised after Jurek’s review (sections 8 to 21)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -295,3 +295,15 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 **How I work** on a tall phone (761px and more) lets the brass cell grow to fill the screen, its icon at the top and its words at the foot, like the tile on a desktop; the two other cells keep their icon beside the words. Shorter phones stack the three as before.
 
 **Kontakt** keeps the tab bar. The heading and the card sit together in the middle of the room, and the card is as wide as the screen and as tall as what it holds (the upright 0.7 card is gone): the wordmark, the four services two by two, the name and the role, the email and its button. The foot line stands over the bar.
+
+## 21. Revision 15: a push to turn the page, the ending in brass, one width for all
+
+**A push to turn the page.** Scroll snapping alone was too eager: one notch of a mouse wheel, or a brush of a trackpad, flipped the page. With a mouse or trackpad the wheel now moves one step per push of about 400px of wheel travel (four notches), one step at a time however long the burst; a trackpad's momentum, which tails off, is not a second push. Touch and the keys scroll to the snap points as before, and without the pinned screen nothing changes.
+
+**The ending in brass.** The rolling ending of "En ekstra hånd med ..." is brass like the full stop, so it stands out. On ink it is the brass itself; on paper the brass is too pale for type, so it is a darker brass (`--brass-ink`, #87692f), which reads at over 4.5:1.
+
+**One width.** The mock-up beside the services used to run past the column's right edge, and on wide screens that read as the services page being wider than the rest. It now keeps to the column like every other part.
+
+**The theme circle.** A recording showed the circle of the new theme starting at half the toggle's distance from the edge and ending too small: a browser sizing the transition's snapshot in device pixels on a high-density screen. The circle is now measured in percentages of the snapshot, which holds on any screen.
+
+**Smaller things.** The chip under Sertifiseringer names the badge, PECB Information Security Officer, and links to it on Credly. In a desktop window narrower than 1280px the portrait in About takes less of the width, so each row of chips keeps to one line, and in a short window the empty "Flere kommer" chip steps out. On the card the four services are bigger (38px tiles, 16.5px type on the full-size card; the container units resolve against the card's content box, which the old values had not allowed for).
