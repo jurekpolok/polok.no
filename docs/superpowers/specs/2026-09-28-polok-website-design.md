@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek's review (sections 8 to 14)
+Status: direction A chosen; revised after Jurek's review (sections 8 to 15)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -237,3 +237,13 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 
 **About, rewritten.** "Hei, jeg er Jurek." with five years' experience in IT operations, support and security (Microsoft 365, Intune, Entra ID, Azure); three points, each with an icon on a brass tile: Folk først, Løsninger som fungerer, Bygger gjerne selv; then, under a hairline, a row for certifications (a dashed "Flere kommer" chip holds the place until the certificates are added) and links to GitHub and LinkedIn. On short screens the three points keep their titles only; on phones the portrait sits small beside the greeting.
 
+
+## 15. Revision 9: two services that sort themselves out, an icon rail, a portrait that leans
+
+**Two services instead of four.** Jurek found four service pages too many. Security and Microsoft 365 belong together, and so do IT support and advice, so the site now has two: "Microsoft 365 og sikkerhet" (licences and users, two-factor and access, email, SharePoint and Teams, backup, phishing and security training) and "IT-støtte og rådgivning" (user support, PCs, printers and networks, setup for new hires, choosing vendors and systems, an honest assessment of what you have). The sentence ends in "Microsoft 365" and "IT-støtten". The site descriptions and the card follow.
+
+**Each service in two beats.** A service takes two steps of scrolling. On the first, the heading and the lead stand on the left, and on the right a picture of the work lies in a mess, running off the right edge of the screen like a cropped photo. On the second, the points come in one after another and the picture sorts itself out, one thing at a time, the shields and ticks appearing last. Scrolling back up scatters it again. So the sorting happens when the visitor scrolls, as Jurek asked, and the mess is there to be seen first. The pictures are drawn with the site's own parts, not photographs: for Microsoft 365 and security, twelve people with licence tags (Premium, Standard, Basic) and the way each one signs in (phone, text message, key, or nothing), who line up four to a row by licence, every one with a shield; for IT support and advice, six requests ("Glemt passord", "Skriveren virker ikke", "Ny ansatt starter mandag", "Wifi i møterommet", "Hvilken løsning bør vi velge?", "Er det vi har i dag bra nok?") that lie about and then form a queue, each one ticked off. They are decorative and hidden from screen readers; the points beside them say the same. Without JavaScript the pictures are simply tidy. Short desktop windows tighten the words; phones show the picture short under the points, with four requests; short phones show the points only.
+
+**An icon rail instead of the list.** The sidebar with its label, seven names, rail and knob is gone. In its place stands one icon for every part (shield, headset, route, person, envelope) in pills like the ones in the header; the part on show has its name unfolded beside its icon, and the pointer or keyboard focus unfolds the others. On phones the same icons share the bar along the foot of the screen.
+
+**The portrait leans.** Like the cells in How I work and the card, the portrait in About leans towards a mouse pointer (6 degrees at most), with no shine, since it has no edge for one.

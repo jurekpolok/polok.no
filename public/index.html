@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Polok · IT-konsulent for små bedrifter</title>
-  <meta name="description" content="Jurek Polok er uavhengig IT-konsulent og en ekstra hånd for små bedrifter som ikke rekker alt selv. Sikkerhet, IT-støtte, Microsoft 365 og rådgivning.">
+  <meta name="description" content="Jurek Polok er uavhengig IT-konsulent og en ekstra hånd for små bedrifter som ikke rekker alt selv. Microsoft 365 og sikkerhet, IT-støtte og rådgivning.">
   <link rel="canonical" href="https://polok.no/">
   <link rel="alternate" hreflang="nb" href="https://polok.no/">
   <link rel="alternate" hreflang="en" href="https://polok.no/en/">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Polok IT Consulting">
   <meta property="og:title" content="Polok · IT-konsulent for små bedrifter">
-  <meta property="og:description" content="En ekstra hånd med IT-en for små bedrifter. Sikkerhet, IT-støtte, Microsoft 365 og rådgivning.">
+  <meta property="og:description" content="En ekstra hånd med IT-en for små bedrifter. Microsoft 365 og sikkerhet, IT-støtte og rådgivning.">
   <meta property="og:url" content="https://polok.no/">
   <meta property="og:image" content="https://polok.no/assets/img/og-nb.png">
   <meta property="og:image:width" content="1200">
@@ -56,7 +56,7 @@
     "founder": { "@type": "Person", "name": "Jurek Polok" },
     "areaServed": { "@type": "Country", "name": "Norge" },
     "knowsLanguage": ["nb", "en"],
-    "description": "Uavhengig IT-konsulent for små bedrifter: sikkerhet, IT-støtte, Microsoft 365 og rådgivning."
+    "description": "Uavhengig IT-konsulent for små bedrifter: Microsoft 365 og sikkerhet, IT-støtte og rådgivning."
   }
   </script>
 </head>
@@ -65,9 +65,12 @@
 
   <main id="innhold">
     <!-- The whole site is one pinned screen, and each screen of scrolling is one step. Step 0 is the landing: the
-         sentence, the lead and a button. From step 1 the sidebar on the left shows where you are, and every name in it
-         is a link: the four services (the sentence gets a new ending for each), how I work, about, and Kontakt, the
-         business card. Without JavaScript, or on a short screen, it is an ordinary page. -->
+         sentence, the lead and a button. Steps 1 to 4 are the two services, two steps each: first the heading, the lead
+         and an untidy picture of the work; on the next step the points come in and the picture sorts itself out. Then
+         how I work (5), about (6) and Kontakt, the business card (7). Every part says which steps it is on show for
+         (data-from, data-to), and a part with more than one step is told which of them it is on (data-beat). From step 1
+         the sidebar on the left shows where you are: an icon for every part, the one on show with its name, and each is
+         a link to its step. Without JavaScript, or on a short screen, it is an ordinary page. -->
     <section class="story" aria-labelledby="tittel" data-step="0">
       <span class="story__mark" aria-hidden="true" style="--k: 0"></span>
       <span class="story__mark" aria-hidden="true" style="--k: 1"></span>
@@ -111,34 +114,27 @@
           </div>
         </header>
 
-        <nav class="sidebar" aria-label="Innhold" data-from="1" data-to="7" data-pos="below">
-          <p class="sidebar__label">Tjenester</p>
+        <!-- The sidebar: an icon for every part. The one on show, and the one under the pointer, unfolds its name. -->
+        <nav class="sidebar" aria-label="Innhold" data-from="1" data-to="7" data-pos="below" data-beat="0">
           <ul class="sidebar__stops">
-            <li><a class="sidebar__stop" href="#sikkerhet">Sikkerhet</a></li>
-            <li><a class="sidebar__stop" href="#it-stotte">IT-støtte</a></li>
-            <li><a class="sidebar__stop" href="#microsoft-365">Microsoft 365</a></li>
-            <li><a class="sidebar__stop" href="#radgivning">Rådgivning</a></li>
+            <li><a class="sidebar__stop" href="#microsoft-365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span class="sidebar__name"><span>Microsoft 365</span></span></a></li>
+            <li><a class="sidebar__stop" href="#it-stotte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg><span class="sidebar__name"><span>IT-støtte</span></span></a></li>
+            <li><a class="sidebar__stop" href="#slik-jobber-jeg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span class="sidebar__name"><span>Slik jobber jeg</span></span></a></li>
+            <li><a class="sidebar__stop" href="#om-meg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="sidebar__name"><span>Om meg</span></span></a></li>
+            <li><a class="sidebar__stop" href="#kontakt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span class="sidebar__name"><span>Kontakt</span></span></a></li>
           </ul>
-          <ul class="sidebar__stops sidebar__stops--more">
-            <li><a class="sidebar__stop" href="#slik-jobber-jeg">Slik jobber jeg</a></li>
-            <li><a class="sidebar__stop" href="#om-meg">Om meg</a></li>
-            <li><a class="sidebar__stop" href="#kontakt">Kontakt</a></li>
-          </ul>
-          <span class="sidebar__rail" aria-hidden="true"><span class="sidebar__fill"></span><span class="sidebar__knob"></span></span>
         </nav>
 
         <div class="story__main">
-          <div class="story__wrap" data-from="0" data-to="4" data-pos="current">
+          <div class="story__wrap" data-from="0" data-to="4" data-pos="current" data-beat="0">
             <h1 class="story__title" id="tittel">
               <span class="sr-only">En ekstra hånd med IT-en.</span>
               <span aria-hidden="true">
                 <span class="line"><span class="line__inner" style="--i: 0">En ekstra hånd med</span></span>
                 <span class="line"><span class="line__inner" style="--i: 1"><span class="phrase">
-                  <span class="phrase__item" data-pos="current">IT-en<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">sikkerheten<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">IT-støtten<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">Microsoft 365<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">veivalgene<span class="dot">.</span></span>
+                  <span class="phrase__item" data-from="0" data-to="0" data-pos="current">IT-en<span class="dot">.</span></span>
+                  <span class="phrase__item" data-from="1" data-to="2" data-pos="below" data-beat="0">Microsoft 365<span class="dot">.</span></span>
+                  <span class="phrase__item" data-from="3" data-to="7" data-pos="below" data-beat="0">IT-støtten<span class="dot">.</span></span>
                 </span></span></span>
               </span>
             </h1>
@@ -146,61 +142,122 @@
             <div class="panel">
               <div class="panel__item panel__item--intro" data-from="0" data-to="0" data-pos="current">
                 <p class="story__lead" data-hero style="--i: 2">Jeg hjelper små bedrifter med IT&#8209;oppgavene de ikke har tid eller folk til selv.</p>
-                <p class="panel__go" data-hero style="--i: 3"><a class="btn btn--go" href="#sikkerhet">Se tjenestene<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></p>
+                <p class="panel__go" data-hero style="--i: 3"><a class="btn btn--go" href="#microsoft-365">Se tjenestene<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></p>
               </div>
 
-              <article class="panel__item" id="sikkerhet" data-from="1" data-to="1" data-pos="below" aria-labelledby="sikkerhet-tittel">
+              <article class="panel__item" id="microsoft-365" data-from="1" data-to="2" data-pos="below" data-beat="0" aria-labelledby="microsoft-365-tittel">
                 <h2 class="sr-only">Tjenester</h2>
                 <div class="panel__head">
                   <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-                  <h3 class="panel__title" id="sikkerhet-tittel">Cybersikkerhet</h3>
+                  <h3 class="panel__title" id="microsoft-365-tittel">Microsoft 365 og sikkerhet</h3>
                 </div>
-                <p class="panel__lead">Tofaktor, backup og de enkle grepene som gjør det vanskeligere for uvedkommende.</p>
-                <ul class="panel__list">
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg><span>Gjennomgang av det dere har i dag</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Tofaktor og tilganger</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"/></svg><span>Backup</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M20 14v4"/><path d="M20 22v.01"/></svg><span>Oppdatert phishing- og sikkerhetsopplæring</span></li>
-                </ul>
+                <div class="split">
+                  <div class="split__text">
+                    <p class="panel__lead">Oppsett og rydding i Microsoft&nbsp;365, og de enkle grepene som gjør det vanskeligere for uvedkommende.</p>
+                    <ul class="panel__list">
+                    <li style="--i: 0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg><span>Lisenser og brukere</span></li>
+                    <li style="--i: 1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Tofaktor og tilganger</span></li>
+                    <li style="--i: 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>E-post, SharePoint og Teams</span></li>
+                    <li style="--i: 3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"/></svg><span>Backup</span></li>
+                    <li style="--i: 4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M20 14v4"/><path d="M20 22v.01"/></svg><span>Oppdatert phishing- og sikkerhetsopplæring</span></li>
+                    </ul>
+                  </div>
+              <!-- Twelve people, four to a row, one row per licence. Untidy, the badges show how each one signs in; tidy, every one has a shield. -->
+              <div class="viz viz--users" aria-hidden="true">
+                <div class="viz__board">
+                  <span class="viz__user" style="--i: 0; --dx: -3; --dy: -5; --r: -16">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Premium</span>
+                  </span>
+                  <span class="viz__user" style="--i: 1; --dx: -7; --dy: 13; --r: 11">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Premium</span>
+                  </span>
+                  <span class="viz__user" style="--i: 2; --dx: 19; --dy: -5; --r: -5">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Premium</span>
+                  </span>
+                  <span class="viz__user" style="--i: 3; --dx: 29; --dy: -1; --r: 19">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"/><path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Premium</span>
+                  </span>
+                  <span class="viz__user" style="--i: 4; --dx: 11; --dy: 8; --r: 24">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Standard</span>
+                  </span>
+                  <span class="viz__user" style="--i: 5; --dx: 18; --dy: -16; --r: -21">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Standard</span>
+                  </span>
+                  <span class="viz__user" style="--i: 6; --dx: 30; --dy: -10; --r: 7">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"/><path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Standard</span>
+                  </span>
+                  <span class="viz__user" style="--i: 7; --dx: 45; --dy: -28; --r: -12">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Standard</span>
+                  </span>
+                  <span class="viz__user" style="--i: 8; --dx: -5; --dy: 5; --r: -7">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Basic</span>
+                  </span>
+                  <span class="viz__user" style="--i: 9; --dx: 7; --dy: -9; --r: 14">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Basic</span>
+                  </span>
+                  <span class="viz__user" style="--i: 10; --dx: 14; --dy: -3; --r: -26">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Basic</span>
+                  </span>
+                  <span class="viz__user" style="--i: 11; --dx: 28; --dy: -17; --r: 9">
+                    <span class="viz__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="viz__badge viz__badge--was"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"/><path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"/></svg></span><span class="viz__badge viz__badge--now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span>
+                    <span class="viz__tag">Basic</span>
+                  </span>
+                </div>
+              </div>
+                </div>
               </article>
 
-              <article class="panel__item" id="it-stotte" data-from="2" data-to="2" data-pos="below" aria-labelledby="it-stotte-tittel">
+              <article class="panel__item" id="it-stotte" data-from="3" data-to="4" data-pos="below" data-beat="0" aria-labelledby="it-stotte-tittel">
                 <div class="panel__head">
                   <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
-                  <h3 class="panel__title" id="it-stotte-tittel">IT-støtte</h3>
+                  <h3 class="panel__title" id="it-stotte-tittel">IT-støtte og rådgivning</h3>
                 </div>
-                <p class="panel__lead">En å spørre når noe ikke virker, uten at dere må ansette noen.</p>
-                <ul class="panel__list">
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Brukerstøtte</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg><span>PC-er, skrivere og nettverk</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg><span>Klargjøring når dere får nye ansatte</span></li>
-                </ul>
-              </article>
-
-              <article class="panel__item" id="microsoft-365" data-from="3" data-to="3" data-pos="below" aria-labelledby="microsoft-365-tittel">
-                <div class="panel__head">
-                  <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
-                  <h3 class="panel__title" id="microsoft-365-tittel">Microsoft 365</h3>
+                <div class="split">
+                  <div class="split__text">
+                    <p class="panel__lead">En å spørre når noe ikke virker, og et uavhengig blikk når dere skal velge.</p>
+                    <ul class="panel__list">
+                    <li style="--i: 0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Brukerstøtte</span></li>
+                    <li style="--i: 1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg><span>PC-er, skrivere og nettverk</span></li>
+                    <li style="--i: 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg><span>Klargjøring når dere får nye ansatte</span></li>
+                    <li style="--i: 3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg><span>Valg av leverandører og løsninger</span></li>
+                    <li style="--i: 4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>En ærlig vurdering av det dere har i dag</span></li>
+                    </ul>
+                  </div>
+              <!-- Six requests, lying about; tidy, they form a queue, each one ticked off. -->
+              <div class="viz viz--requests" aria-hidden="true">
+                <div class="viz__board">
+                  <span class="viz__req" style="--i: 0; --dx: -14; --dy: 64; --r: -9">
+                    <span class="viz__reqicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span class="viz__reqtext">Glemt passord</span><span class="viz__check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  </span>
+                  <span class="viz__req" style="--i: 1; --dx: 14; --dy: 6; --r: 6">
+                    <span class="viz__reqicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span><span class="viz__reqtext">Skriveren virker ikke</span><span class="viz__check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  </span>
+                  <span class="viz__req" style="--i: 2; --dx: 44; --dy: 12; --r: -14">
+                    <span class="viz__reqicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg></span><span class="viz__reqtext">Ny ansatt starter mandag</span><span class="viz__check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  </span>
+                  <span class="viz__req" style="--i: 3; --dx: 16; --dy: 30; --r: 12">
+                    <span class="viz__reqicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg></span><span class="viz__reqtext">Wifi i møterommet</span><span class="viz__check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  </span>
+                  <span class="viz__req" style="--i: 4; --dx: 34; --dy: -66; --r: -5">
+                    <span class="viz__reqicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg></span><span class="viz__reqtext">Hvilken løsning bør vi velge?</span><span class="viz__check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  </span>
+                  <span class="viz__req" style="--i: 5; --dx: -6; --dy: -46; --r: 8">
+                    <span class="viz__reqicon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span class="viz__reqtext">Er det vi har i dag bra nok?</span><span class="viz__check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  </span>
                 </div>
-                <p class="panel__lead">Hjelp med oppsett, flytting og rydding i Microsoft 365.</p>
-                <ul class="panel__list">
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><span>E-post og domene</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Lisenser</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>SharePoint og Teams</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span>Flytting fra gamle løsninger</span></li>
-                </ul>
-              </article>
-
-              <article class="panel__item" id="radgivning" data-from="4" data-to="4" data-pos="below" aria-labelledby="radgivning-tittel">
-                <div class="panel__head">
-                  <span class="panel__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
-                  <h3 class="panel__title" id="radgivning-tittel">Rådgivning</h3>
+              </div>
                 </div>
-                <p class="panel__lead">Et uavhengig blikk når dere skal velge løsninger, leverandører eller hva som bør gjøres først.</p>
-                <ul class="panel__list">
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg><span>Valg av leverandører</span></li>
-                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>En ærlig vurdering av det dere har i dag</span></li>
-                </ul>
               </article>
             </div>
           </div>
@@ -284,8 +341,9 @@
               </dl>
             </div>
             <!-- Portrait: the bright one on paper (jurek-light.webp, cut from light-jurek-bg.png) and the dark one on ink
-                 (jurek.webp, cut from jurek-bg.webp). The theme shows one; the other is never loaded. -->
-            <figure class="about__photo">
+                 (jurek.webp, cut from jurek-bg.webp). The theme shows one; the other is never loaded. Like the cards, it
+                 leans towards a mouse pointer (data-tilt: degrees at the edge). -->
+            <figure class="about__photo" data-tilt="6">
               <img class="about__img about__img--light" src="assets/img/jurek-light.webp" srcset="assets/img/jurek-light-410.webp 410w, assets/img/jurek-light.webp 820w" sizes="(min-width: 900px) 60vh, 45vw" alt="Jurek Polok" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
               <img class="about__img about__img--dark" src="assets/img/jurek.webp" srcset="assets/img/jurek-410.webp 410w, assets/img/jurek.webp 820w" sizes="(min-width: 900px) 60vh, 45vw" alt="Jurek Polok" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
             </figure>
@@ -293,11 +351,11 @@
 
           <!-- Kontakt: the business card. -->
           <section class="finale" id="kontakt" data-from="7" data-to="7" data-pos="below" aria-labelledby="kontakt-tittel">
-            <!-- The card is the whole contact step: the heading, the four services, the name and the email. Each row falls
+            <!-- The card is the whole contact step: the heading, the two services, the name and the email. Each row falls
                  into it from above, lowest first, and flies back up when you scroll away. The services repeat the page, so
                  screen readers skip them. -->
             <div class="finale__place">
-              <div class="bcard" data-tilt>
+              <div class="bcard" data-tilt="5">
                 <div class="bcard__art" aria-hidden="true">
                   <img src="assets/img/jurek.webp" srcset="assets/img/jurek-410.webp 410w, assets/img/jurek.webp 820w" sizes="(min-width: 900px) 42vh, 40vw" alt="" width="820" height="1015" loading="lazy" decoding="async" fetchpriority="low">
                 </div>
@@ -307,10 +365,8 @@
                 <h2 class="bcard__title bcard__row" id="kontakt-tittel" style="--i: 8">En kort e&#8209;post er nok<span class="dot">.</span></h2>
                 <p class="bcard__lead bcard__row" style="--i: 7">Fortell hva dere trenger hjelp med. Er det noe jeg ikke kan, sier jeg det.</p>
                 <ul class="bcard__services" aria-hidden="true">
-                  <li class="bcard__row" style="--i: 6"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Cybersikkerhet</li>
-                  <li class="bcard__row" style="--i: 5"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>IT-støtte</li>
-                  <li class="bcard__row" style="--i: 4"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>Microsoft 365</li>
-                  <li class="bcard__row" style="--i: 3"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Rådgivning</li>
+                  <li class="bcard__row" style="--i: 5"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Microsoft 365 og sikkerhet</li>
+                  <li class="bcard__row" style="--i: 4"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>IT-støtte og rådgivning</li>
                 </ul>
                 <div class="bcard__who bcard__row" style="--i: 2">
                   <p class="bcard__name">Jurek Polok</p>
@@ -340,6 +396,6 @@
       </div>
     </section>
   </main>
-  <!-- Icons: Lucide (ISC licence), inlined. -->
+  <!-- Icons: Lucide (ISC licence), inlined; GitHub and LinkedIn from Tabler Icons (MIT licence). -->
 </body>
 </html>

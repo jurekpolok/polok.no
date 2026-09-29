@@ -12,17 +12,15 @@
   ready.then(() => requestAnimationFrame(() => root.classList.add("is-ready")));
 
   /* 2. The steps. The site is one pinned screen, and each screen of scrolling is one step:
-        0 the landing, 1-4 the services, 5 how I work, 6 about, 7 Kontakt, the card.
-        Every part says which steps it is on show for (data-from, data-to); the step sets the ending of the sentence,
-        the part on show and the knob in the sidebar. */
+        0 the landing, 1-4 the two services (two steps each), 5 how I work, 6 about, 7 Kontakt, the card.
+        Every part says which steps it is on show for (data-from, data-to), and a part with more than one step is told
+        which of them it is on (data-beat): a service shows its picture in a mess on its first step and sorts it out on
+        its second. The step also sets the ending of the sentence and the stop in the sidebar. */
   const story = document.querySelector(".story");
   const main = document.querySelector(".story__main");
   const marks = [...document.querySelectorAll(".story__mark")];
-  const endings = [...document.querySelectorAll(".phrase__item")];
   const parts = [...document.querySelectorAll("[data-from]")];
-  const stops = [...document.querySelectorAll(".sidebar__stop")];
   const sidebar = document.querySelector(".sidebar");
-  const rail = document.querySelector(".sidebar__rail");
   const wrap = document.querySelector(".story__wrap");
   const title = document.querySelector(".story__title");
   const intro = document.querySelector(".panel__item--intro");
@@ -31,41 +29,21 @@
   const leaning = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const tilted = new Set(); // cards leaning right now
   let current = 0;
-  let stopY = []; // where the knob rests beside each name in the sidebar
 
   // The screen is pinned only when the steps are laid out (JavaScript on, and the screen tall enough).
   const pinned = () => marks.length > 1 && marks[1].offsetParent !== null;
-  const clampTo = (list, step) => Math.min(step, list.length - 1);
-  const posOf = (el, step) => (step < Number(el.dataset.from) ? "below" : step > Number(el.dataset.to) ? "above" : "current");
+  const from = (el) => Number(el.dataset.from);
+  const to = (el) => Number(el.dataset.to);
+  const posOf = (el, step) => (step < from(el) ? "below" : step > to(el) ? "above" : "current");
 
-  // Only the outgoing and incoming endings animate; the others jump out of sight.
-  const roll = (next, prev) => {
-    endings.forEach((el, i) => {
-      el.classList.toggle("is-instant", i !== prev && i !== next);
-      el.dataset.pos = i < next ? "above" : i > next ? "below" : "current";
-    });
+  // The part a link points to (#kontakt, say), if it is one of the parts.
+  const partOf = (hash) => {
+    const part = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    return part && part.hasAttribute("data-from") ? part : null;
   };
-
-  // The sidebar starts at the first service, so step 1 is its first name.
-  const placeKnob = () => {
-    if (!rail || !stopY.length) return;
-    const y = stopY[Math.min(Math.max(current - 1, 0), stopY.length - 1)];
-    const len = stopY[stopY.length - 1] - stopY[0];
-    rail.style.setProperty("--y", `${y}px`);
-    rail.style.setProperty("--f", len ? (y - stopY[0]) / len : 0);
-  };
+  const stops = [...document.querySelectorAll(".sidebar__stop")].map((el) => ({ el, part: partOf(el.getAttribute("href")) }));
 
   const measure = () => {
-    if (rail && stops.length) {
-      const base = rail.getBoundingClientRect().top;
-      stopY = stops.map((el) => {
-        const box = el.getBoundingClientRect();
-        return box.top + box.height / 2 - base;
-      });
-      rail.style.setProperty("--top", `${stopY[0]}px`);
-      rail.style.setProperty("--len", `${stopY[stopY.length - 1] - stopY[0]}px`);
-      placeKnob();
-    }
     // Phones: the parts keep clear of the bar along the foot of the screen.
     const bar = sidebar && phone.matches ? sidebar.offsetHeight : 0;
     if (story) story.style.setProperty("--bar-h", `${bar}px`);
@@ -83,22 +61,34 @@
     if (next === current) return;
     const prev = current;
     settle();
-    roll(clampTo(endings, next), clampTo(endings, prev));
+    const jumped = [];
     parts.forEach((el) => {
       const pos = posOf(el, next);
-      el.classList.toggle("is-instant", pos !== "current" && posOf(el, prev) !== "current");
+      const was = posOf(el, prev);
+      el.classList.toggle("is-instant", pos !== "current" && was !== "current");
       el.dataset.pos = pos;
+      if (to(el) > from(el)) {
+        const beat = String(Math.min(Math.max(next - from(el), 0), to(el) - from(el)));
+        // Coming back to a part from further on, it is set to its step without a show.
+        if (pos === "current" && was !== "current" && el.dataset.beat !== beat) {
+          el.classList.add("is-jump");
+          jumped.push(el);
+        }
+        el.dataset.beat = beat;
+      }
     });
-    stops.forEach((stop, i) => {
-      if (i === next - 1) stop.setAttribute("aria-current", "true");
-      else stop.removeAttribute("aria-current");
+    if (jumped.length) {
+      requestAnimationFrame(() => requestAnimationFrame(() => jumped.forEach((el) => el.classList.remove("is-jump"))));
+    }
+    stops.forEach(({ el, part }) => {
+      if (part && posOf(part, next) === "current") el.setAttribute("aria-current", "true");
+      else el.removeAttribute("aria-current");
     });
     if (story) {
       story.dataset.step = next;
       story.dataset.prev = prev; // leaving the card, the next part waits until the card has emptied
     }
     current = next;
-    placeKnob();
   };
 
   // The screen is pinned, so a jump is instant: the parts themselves animate the change, and the steps in between
@@ -109,7 +99,7 @@
     window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
   };
 
-  if (marks.length && endings.length) {
+  if (marks.length && parts.length) {
     // The reading line runs across the middle of the screen, and one step always covers it.
     const watcher = new IntersectionObserver(
       (entries) => {
@@ -122,10 +112,10 @@
     marks.forEach((mark) => watcher.observe(mark));
   }
 
-  // Links to a part (the button, the sidebar, the menu) move to that part's step; Kontakt goes straight to the card.
+  // Links to a part (the button, the sidebar, the menu) move to that part's first step; Kontakt goes straight to the card.
   const stepOf = (hash) => {
-    const part = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-    return part && part.hasAttribute("data-from") ? Number(part.dataset.from) : -1;
+    const part = partOf(hash);
+    return part ? from(part) : -1;
   };
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -141,7 +131,7 @@
     main.addEventListener("focusin", (event) => {
       const part = event.target.closest(".panel__item, .scene, .finale");
       if (!part || !pinned() || posOf(part, current) === "current") return;
-      goTo(Number(part.dataset.from));
+      goTo(from(part));
     });
   }
 
@@ -157,8 +147,8 @@
     [main, sidebar, intro, ...services].forEach((el) => el && resized.observe(el));
   }
 
-  /* 3. Cards that lean towards the pointer, with a soft shine where it is: the cells in How I work and the card.
-        Only with a mouse or trackpad, and only when the visitor has not asked for less motion. */
+  /* 3. Things that lean towards the pointer, with a soft shine where it is: the cells in How I work, the portrait and
+        the card. Only with a mouse or trackpad, and only when the visitor has not asked for less motion. */
   function settle() {
     tilted.forEach((card) => {
       card.classList.remove("is-tilting");
@@ -168,7 +158,7 @@
   }
 
   document.querySelectorAll("[data-tilt]").forEach((card) => {
-    const max = card.classList.contains("bcard") ? 5 : 8; // degrees at the edge; the big card leans less
+    const max = Number(card.dataset.tilt) || 8; // degrees at the edge; data-tilt="5" for the big card, say
     let frame = 0;
     card.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse" || !leaning.matches) return;

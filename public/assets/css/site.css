@@ -76,7 +76,7 @@
   --gap: 32px;
   --header-h: 72px;
   --edge: clamp(20px, 2.6vw, 44px); /* site: the screen's edge, for the header and the sidebar */
-  --side-w: 208px; /* site: the sidebar */
+  --side-w: 196px; /* site: the sidebar, with room for the name of the part on show */
   --side-gap: clamp(28px, 3.6vw, 64px);
   --radius: 12px; /* site: surfaces (the cells in How I work, the card); controls keep the design system's 2px */
 
@@ -663,9 +663,6 @@ svg {
 
 .panel__list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--gap);
-  max-width: 860px;
   margin-top: clamp(14px, 3svh, 34px);
   color: var(--text-2);
   font-size: clamp(15px, min(1.35vw, 2.5svh), 19px);
@@ -687,89 +684,228 @@ svg {
   color: var(--text);
 }
 
-/* ---------- The sidebar: where you are, and a link to every part. Only on the pinned screen. ---------- */
+/* Each service is two columns: the lead and the points, and a picture of the work. In the picture things lie about
+   in a mess, and on the service's second step they sort themselves out (the pinned screen, further down). */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: clamp(24px, 3.4vw, 56px);
+  align-items: start;
+}
+
+.viz {
+  position: relative;
+  align-self: stretch;
+  min-height: clamp(240px, 38svh, 420px);
+  container-type: size;
+}
+
+/* The board fills the picture, and its type is measured in the picture's size, so the things scale with it. */
+.viz__board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  font-size: clamp(8px, min(2.7cqw, 4.1cqh), 14px);
+}
+
+/* Twelve people, four to a row, one row per licence. Tidy, they keep to the left of the board; the mess spreads
+   over all of it and past its right edge. */
+.viz--users .viz__board {
+  right: 30%;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  place-items: center;
+}
+
+.viz__user {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  row-gap: 0.55em;
+}
+
+.viz__face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.8em;
+  height: 3.8em;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.viz__face > .icon {
+  width: 1.9em;
+  height: 1.9em;
+}
+
+.viz__tag {
+  padding: 0.25em 0.75em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* On the shoulder: how each one signs in (before), and the shield (after). */
+.viz__badge {
+  position: absolute;
+  top: -0.3em;
+  right: -0.4em;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-2);
+}
+
+.viz__badge .icon {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.viz__badge--was {
+  opacity: 0;
+}
+
+.viz__badge--now {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* Six requests in a queue, each one ticked off. */
+.viz--requests .viz__board {
+  right: 20%;
+  align-content: center;
+  justify-items: center;
+  row-gap: 0.6em;
+}
+
+.viz__req {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  width: min(100%, 24em);
+  padding: 0.45em 0.9em 0.45em 0.45em;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.viz__reqicon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 7px;
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+}
+
+.viz__reqicon .icon {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.viz__reqtext {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.05em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.viz__check .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* ---------- The sidebar: an icon for every part, the one on show with its name. Only on the pinned screen. ---------- */
 
 .sidebar {
-  --rail-w: 28px;
   display: none;
 }
 
-.sidebar__label {
+.sidebar__stops {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* A stop is a pill like the ones in the header: round with only its icon, longer when its name unfolds. */
+.sidebar__stop {
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 999px;
   color: var(--text-2);
   font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-}
-
-.sidebar__stops {
-  margin-top: clamp(4px, 1svh, 10px);
-}
-
-.sidebar__stops--more {
-  margin-top: clamp(12px, 2.6svh, 28px);
-}
-
-.sidebar__stop {
-  display: block;
-  width: fit-content;
-  padding-block: clamp(3px, 0.7svh, 7px);
-  color: var(--text-2);
-  font-size: clamp(17px, min(1.4vw, 2.6svh), 21px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-decoration: none;
-  transition: color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.sidebar__stop .icon {
+  width: 22px;
+  height: 22px;
 }
 
 .sidebar__stop:hover,
-.sidebar__stop[aria-current] {
+.sidebar__stop:focus-visible {
   color: var(--text);
 }
 
-/* The rail: a hairline track, a brass fill up to where you are, and a knob beside the part on show. site.js places it. */
-.sidebar__rail {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: var(--rail-w);
-  pointer-events: none;
+.sidebar__stop[aria-current] {
+  color: var(--text);
+  background: var(--toggle-on);
 }
 
-.sidebar__rail::before,
-.sidebar__fill {
-  content: "";
-  position: absolute;
-  top: var(--top, 0px);
-  left: 6px;
-  width: 1px;
-  height: var(--len, 0px);
+/* The name unfolds beside the icon: for the part on show, and under the pointer or keyboard focus. */
+.sidebar__name {
+  display: grid;
+  grid-template-columns: 0fr;
+  overflow: hidden;
+  overflow: clip;
+  transition: grid-template-columns 360ms var(--ease-out);
 }
 
-.sidebar__rail::before {
-  background: var(--line);
+.sidebar__name > span {
+  min-width: 0;
+  padding: 0 5px 0 10px;
+  white-space: nowrap;
 }
 
-.sidebar__fill {
-  background: var(--accent);
-  transform-origin: top;
-  transform: scaleY(var(--f, 0));
-  transition: transform 480ms var(--ease-out);
-}
-
-.sidebar__knob {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--bg);
-  transform: translateY(calc(var(--y, 0px) - 50%));
-  transition: transform 480ms var(--ease-out);
+.sidebar__stop[aria-current] .sidebar__name,
+.sidebar__stop:hover .sidebar__name,
+.sidebar__stop:focus-visible .sidebar__name {
+  grid-template-columns: 1fr;
 }
 
 /* ---------- The other parts: how I work, about, and the card. Each has its own layout. ---------- */
@@ -1178,11 +1314,11 @@ a.chip:hover {
   text-wrap: pretty;
 }
 
-/* The four services, as headings with their icons on brass tiles. */
+/* The two services, as headings with their icons on brass tiles, one under the other. */
 .bcard__services {
   grid-area: services;
   display: grid;
-  grid-template-columns: repeat(2, max-content);
+  grid-template-columns: max-content;
   gap: clamp(10px, 2.2cqw, 20px) clamp(16px, 4cqw, 40px);
 }
 
@@ -1539,6 +1675,35 @@ a.chip:hover {
     transition: none;
   }
 
+  /* The picture beside a service. On the service's first step everything lies about; on its second the points come
+     in and everything finds its place. Scrolling back up scatters it again. */
+  .js .panel__item[data-beat="0"] .panel__list li {
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  .js .panel__item[data-beat="0"] .viz__user,
+  .js .panel__item[data-beat="0"] .viz__req {
+    translate: calc(var(--dx) * 1cqw) calc(var(--dy) * 1cqh);
+    rotate: calc(var(--r) * 1deg);
+  }
+
+  .js .panel__item[data-beat="0"] .viz__badge--was {
+    opacity: 1;
+  }
+
+  .js .panel__item[data-beat="0"] .viz__badge--now,
+  .js .panel__item[data-beat="0"] .viz__check {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  /* Coming back to a service from further on, its picture is set to its step without a show (site.js holds the class
+     for a frame). */
+  .js .panel__item.is-jump :is(.panel__list li, .viz__user, .viz__req, .viz__badge, .viz__check) {
+    transition: none !important;
+  }
+
   /* What each part does while it waits: the cells and tags wait below, and the portraits wait under their own foot. */
   .js .scene--how:not([data-pos="current"]) .how__cell {
     opacity: 0;
@@ -1623,7 +1788,13 @@ a.chip:hover {
     flex-direction: column;
     justify-content: center;
     width: var(--side-w);
-    padding: 0 0 var(--header-h) var(--rail-w);
+    padding-bottom: var(--header-h);
+  }
+
+  /* The picture runs on to the right edge of the screen, so the mess is cut off there. */
+  .js .viz {
+    width: calc(100% + max(var(--gutter), (100vw - var(--max-w)) / 2 + var(--gutter)));
+    max-width: 680px;
   }
 
   .js .sidebar[data-pos="below"] {
@@ -1668,6 +1839,36 @@ a.chip:hover {
 
   .js .bcard__art img {
     height: 76%;
+  }
+}
+
+/* A short desktop window: a service's words sit tighter, and its picture may be lower. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 640px) {
+  .js .panel__icon {
+    --tile: 40px;
+    border-radius: 12px;
+  }
+
+  .js .panel__title {
+    font-size: 22px;
+  }
+
+  .js .panel__lead {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+
+  .js .panel__list {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .js .panel__list li {
+    padding-block: 4px;
+  }
+
+  .js .viz {
+    min-height: 170px;
   }
 }
 
@@ -1742,6 +1943,27 @@ a.chip:hover {
     gap: 8px;
     padding-block: clamp(2px, 0.5svh, 6px);
     border-top: 0;
+  }
+
+  /* The picture comes under the points, short, and cut off at the screen's edge. */
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(10px, 1.8svh, 18px);
+  }
+
+  .viz {
+    min-height: 0;
+    height: clamp(150px, 24svh, 220px);
+  }
+
+  .viz__board {
+    font-size: clamp(8px, min(3.2cqw, 5.5cqh), 12px);
+  }
+
+  /* Four requests are enough for a phone. */
+  .viz--requests .viz__req:nth-child(4),
+  .viz--requests .viz__req:nth-child(6) {
+    display: none;
   }
 
   /* How I work: the cells stack, each with its icon beside the words. */
@@ -1994,16 +2216,20 @@ a.chip:hover {
   }
 }
 
+/* A short phone has no room for the picture; the points say the same. */
+@media (max-width: 899px) and (max-height: 759px) {
+  .js .viz {
+    display: none;
+  }
+}
+
 /* Phones, pinned: the sidebar becomes a bar along the foot of the screen, under the thumb. */
 @media (max-width: 899px) and (min-height: 641px) {
   .js .sidebar {
-    --bar-gap: clamp(10px, 3.2vw, 16px);
     right: 0;
     bottom: 0;
     left: 0;
-    flex-wrap: wrap;
-    column-gap: var(--bar-gap);
-    padding: 8px var(--gutter) max(10px, env(safe-area-inset-bottom));
+    padding: 6px var(--gutter) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
     background: var(--bg);
   }
@@ -2020,32 +2246,24 @@ a.chip:hover {
     pointer-events: none;
   }
 
-  .js .sidebar__label,
-  .js .sidebar__rail {
-    display: none;
-  }
-
+  /* The icons share the width; the one on show has its name. */
   .js .sidebar__stops {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--bar-gap);
-    margin: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2px;
+    width: 100%;
   }
 
-  /* At least 32px tall, so every name is easy to tap. */
   .js .sidebar__stop {
-    display: flex;
-    align-items: center;
-    min-height: 32px;
-    padding-block: 0;
-    font-size: clamp(14px, 3.8vw, 15px);
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 9px;
+    font-size: 13px;
   }
 
-  .js .sidebar__stop[aria-current] {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+  .js .sidebar__stop .icon {
+    width: 20px;
+    height: 20px;
   }
 
   /* Room at the foot for the bar; site.js measures it. */
@@ -2203,6 +2421,36 @@ a.chip:hover {
     transition: opacity 200ms var(--ease), transform 320ms var(--ease);
   }
 
+  /* On a service's second step the points come in one after another, and the things in the picture settle into
+     place, then the shields and ticks appear. Going back, everything scatters quicker. */
+  .js .panel__list li {
+    transition: opacity 420ms var(--ease-out) calc(var(--i, 0) * 70ms + 250ms), translate 620ms var(--ease-out) calc(var(--i, 0) * 70ms + 250ms);
+  }
+
+  .js .panel__item[data-beat="0"] .panel__list li {
+    transition: opacity 200ms var(--ease), translate 300ms var(--ease);
+  }
+
+  .js .viz__user,
+  .js .viz__req {
+    transition: translate 900ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 55ms + 100ms), rotate 900ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 55ms + 100ms);
+  }
+
+  .js .panel__item[data-beat="0"] .viz__user,
+  .js .panel__item[data-beat="0"] .viz__req {
+    transition: translate 640ms var(--ease) calc(var(--i, 0) * 25ms), rotate 640ms var(--ease) calc(var(--i, 0) * 25ms);
+  }
+
+  .js .viz__badge,
+  .js .viz__check {
+    transition: opacity 320ms var(--ease-out) calc(var(--i, 0) * 55ms + 750ms), scale 420ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 55ms + 750ms);
+  }
+
+  .js .panel__item[data-beat="0"] .viz__badge,
+  .js .panel__item[data-beat="0"] .viz__check {
+    transition: opacity 200ms var(--ease), scale 200ms var(--ease);
+  }
+
   /* The sidebar slides in once the landing gives way, and the menu in the header hands over to it. */
   .js .sidebar {
     transition: opacity 460ms var(--ease-out) calc(160ms + var(--enter, 0ms)), transform 640ms var(--ease-out) calc(160ms + var(--enter, 0ms)), visibility 0s;
@@ -2295,9 +2543,13 @@ a.chip:hover {
   .scene,
   .finale,
   .sidebar,
-  .sidebar__knob,
-  .sidebar__fill,
+  .sidebar__name,
   .nav,
+  .panel__list li,
+  .viz__user,
+  .viz__req,
+  .viz__badge,
+  .viz__check,
   .how__cell,
   .about__points li,
   .about__row,
