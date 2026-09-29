@@ -684,193 +684,250 @@ svg {
   color: var(--text);
 }
 
-/* The two services side by side, each with its points, and under them the picture of the work. In the picture
-   things lie about in a mess when the page arrives, and a moment later they sort themselves out (the pinned screen,
-   further down). Nothing in it is smaller than 12px type or a 16px icon. */
+/* The services page: four services in a list, and beside them a mock-up of an admin page, drawn with the site's own
+   parts (bars for text, an icon for each service). The mock-up arrives in a mess and a moment later its parts slide into
+   place and the shields and ticks appear (the pinned screen, further down). Nothing in it is smaller than 12px type or
+   a 16px icon. */
 .services {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(24px, 4vw, 64px);
-  align-items: start;
-}
-
-.viz {
-  position: relative;
-  height: clamp(170px, 27svh, 300px);
-  margin-top: clamp(14px, 2.6svh, 28px);
-  container-type: size;
-}
-
-/* The board fills the picture: the people on the left, the queue beside them, and room to the right for the mess. */
-.viz__board {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 36em) minmax(0, 24em);
-  column-gap: 3em;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: clamp(28px, 4vw, 72px);
   align-items: center;
-  justify-content: start;
-  font-size: clamp(12px, min(1.2cqw, 4.6cqh), 14px);
 }
 
-/* Twelve people, four to a row, one row per licence. */
-.viz__people {
+.offer {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  row-gap: 0.6em;
-  justify-items: center;
+  gap: clamp(12px, 2.4svh, 24px);
 }
 
-.viz__user {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  row-gap: 0.55em;
-}
-
-.viz__face {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 3.8em;
-  height: 3.8em;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text-2);
-}
-
-.viz__face > .icon {
-  width: 1.9em;
-  height: 1.9em;
-}
-
-.viz__tag {
-  padding: 0.25em 0.75em;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--text-2);
-  font-size: 1em;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-/* On the shoulder: how each one signs in (before), and the shield (after). */
-.viz__badge {
-  position: absolute;
-  top: -0.45em;
-  right: -0.55em;
-  display: grid;
-  place-items: center;
-  width: 2em;
-  height: 2em;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--text-2);
-}
-
-.viz__badge .icon {
-  width: 1.35em;
-  height: 1.35em;
-}
-
-.viz__badge--was {
-  opacity: 0;
-}
-
-.viz__badge--now {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--ink);
-}
-
-/* Four requests in a queue, each one ticked off. */
-.viz__queue {
-  display: grid;
-  row-gap: 0.6em;
-}
-
-.viz__req {
+.offer__item {
   display: flex;
-  align-items: center;
-  gap: 0.8em;
-  padding: 0.3em 0.9em 0.3em 0.3em;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
+  align-items: flex-start;
+  gap: clamp(12px, 1.2vw, 16px);
 }
 
-.viz__reqicon {
+.offer__icon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.4em;
-  height: 2.4em;
-  border-radius: 7px;
+  width: clamp(38px, 5svh, 46px);
+  height: clamp(38px, 5svh, 46px);
+  border-radius: 12px;
   background: var(--tile-bg);
   color: var(--tile-ink);
 }
 
-.viz__reqicon .icon {
-  width: 1.4em;
-  height: 1.4em;
+.offer__icon .icon {
+  width: 50%;
+  height: 50%;
 }
 
-.viz__reqtext {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  font-size: 1.05em;
-  font-weight: 500;
+.offer__title {
+  font-size: clamp(17px, min(1.5vw, 2.7svh), 21px);
+  line-height: 1.25;
   letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.viz__check {
+.offer p {
+  max-width: 40ch;
+  margin-top: 3px;
+  color: var(--text-2);
+  font-size: clamp(14px, min(1.15vw, 2.2svh), 16px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* The window: a bar with three dots and an address, then a side menu and four tiles. */
+.mock {
+  position: relative;
+  height: clamp(220px, 36svh, 380px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  container-type: size;
+}
+
+.mock__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mock__bar > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.mock__url {
+  width: 34%;
+  height: 12px;
+  margin-left: 10px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+/* The parts are measured in the window's own size, and never fall under 12px. */
+.mock__body {
+  position: absolute;
+  inset: 34px 0 0;
   display: grid;
-  flex: none;
+  grid-template-columns: 22% repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  padding: 1em;
+  padding-right: calc(1em + var(--cut, 0px));
+  font-size: clamp(12px, 1.7cqw, 14px);
+}
+
+.mock__part {
+  min-width: 0;
+  min-height: 0;
+}
+
+.mock__side {
+  display: grid;
+  grid-row: 1 / 3;
+  align-content: start;
+  gap: 0.9em;
+  padding: 0.9em 0.8em 0.9em 0;
+  border-right: 1px solid var(--line);
+}
+
+.mock__side > span {
+  height: 0.7em;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.mock__side > span:nth-child(1) {
+  width: 62%;
+  background: var(--tile-bg);
+}
+
+.mock__side > span:nth-child(2) {
+  width: 84%;
+}
+
+.mock__side > span:nth-child(3) {
+  width: 70%;
+}
+
+.mock__side > span:nth-child(4) {
+  width: 78%;
+}
+
+.mock__tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.8em;
+  padding: 1em;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.mock__icon {
+  display: grid;
   place-items: center;
-  width: 2em;
-  height: 2em;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 8px;
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+}
+
+.mock__icon .icon,
+.mock__avatar > .icon,
+.mock__mark .icon {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.mock__lines {
+  display: grid;
+  align-content: end;
+  gap: 0.55em;
+}
+
+.mock__lines > span {
+  height: 0.6em;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.mock__lines > span:nth-child(2) {
+  width: 68%;
+}
+
+.mock__lines > span:nth-child(3) {
+  width: 44%;
+}
+
+/* People in the Microsoft 365 tile, each with a shield once everything is in place. */
+.mock__people {
+  display: flex;
+  gap: 0.7em;
+}
+
+.mock__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+/* The marks that appear once everything is in place: shields on the people, a tick on the other tiles. */
+.mock__mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
   border-radius: 50%;
   background: var(--accent);
   color: var(--ink);
 }
 
-.viz__check .icon {
-  width: 1.35em;
-  height: 1.35em;
+.mock__avatar .mock__mark {
+  top: -0.6em;
+  right: -0.7em;
 }
 
-/* A short board holds two rows of people and three requests, a shorter one none; a narrow one the people only. */
-@container (max-height: 240px) {
-  .viz__user:nth-child(n + 9) {
+.mock__tile > .mock__mark {
+  top: 1em;
+  right: 1em;
+}
+
+/* A short window loses the bars of text; a narrow one the side menu. */
+@container (max-height: 250px) {
+  .mock__lines {
     display: none;
+  }
+
+  .mock__tile {
+    grid-template-rows: auto;
+    align-content: center;
   }
 }
 
-@container (max-height: 180px) {
-  .viz__req:nth-child(4) {
+@container (max-width: 480px) {
+  .mock__side {
     display: none;
   }
-}
 
-@container (max-height: 135px) {
-  .viz__queue {
-    display: none;
-  }
-}
-
-@container (max-width: 640px) {
-  .viz__board {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .viz__queue {
-    display: none;
+  .mock__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1345,11 +1402,11 @@ a.chip:hover {
   text-wrap: pretty;
 }
 
-/* The two services, as headings with their icons on brass tiles, one under the other. */
+/* The four services, as headings with their icons on brass tiles, two by two. */
 .bcard__services {
   grid-area: services;
   display: grid;
-  grid-template-columns: max-content;
+  grid-template-columns: repeat(2, max-content);
   gap: clamp(10px, 2.2cqw, 20px) clamp(16px, 4cqw, 40px);
 }
 
@@ -1706,26 +1763,20 @@ a.chip:hover {
     transition: none;
   }
 
-  /* The picture under the services lies in a mess when the page arrives, and site.js sorts it a moment later. */
-  .js .panel__item[data-sorted="false"] .viz__user,
-  .js .panel__item[data-sorted="false"] .viz__req {
+  /* The mock-up beside the services lies in a mess when the page arrives, and site.js sorts it a moment later. */
+  .js .panel__item[data-sorted="false"] .mock__part {
     translate: calc(var(--dx) * 1cqw) calc(var(--dy) * 1cqh);
     rotate: calc(var(--r) * 1deg);
   }
 
-  .js .panel__item[data-sorted="false"] .viz__badge--was {
-    opacity: 1;
-  }
-
-  .js .panel__item[data-sorted="false"] .viz__badge--now,
-  .js .panel__item[data-sorted="false"] .viz__check {
+  .js .panel__item[data-sorted="false"] .mock__mark {
     opacity: 0;
     scale: 0.5;
   }
 
   /* Coming back to the services from further on, the picture is set tidy without a show (site.js holds the class for
      a frame). */
-  .js .panel__item.is-jump :is(.viz__user, .viz__req, .viz__badge, .viz__check) {
+  .js .panel__item.is-jump :is(.mock__part, .mock__mark) {
     transition: none !important;
   }
 
@@ -1767,29 +1818,40 @@ a.chip:hover {
     translate: 0 -40px;
   }
 
-  /* The card is as big as the screen allows, up to 960px wide, in the middle of the space above the base line. */
-  .js .finale__place {
+  /* How I work and the card sit a little above the middle of the height, like the sentence: about a quarter of the room
+     above them, three quarters below. (About does the same, further down.) */
+  .js .scene--how {
+    display: grid;
+    grid-template-rows: minmax(0, 0.24fr) auto auto minmax(0, 0.76fr);
+  }
+
+  .js .scene--how .scene__title {
+    grid-row: 2;
+  }
+
+  .js .scene--how .how {
+    grid-row: 3;
+  }
+
+  /* The card's room is as big as the screen allows, up to a 960px card; when the screen is shorter, the card shrinks. */
+  .js .finale {
     --place-m: clamp(12px, 2.4svh, 32px);
-    flex: 0 1 auto;
-    height: calc(960px / 1.586 + 2 * var(--place-m));
+    --place-h: calc(960px / 1.586 + 2 * var(--place-m));
+    display: grid;
+    grid-template-rows: minmax(0, 0.24fr) minmax(0, var(--place-h)) minmax(0, 0.76fr) auto;
+  }
+
+  .js .finale__place {
+    grid-row: 2;
+    height: 100%;
     min-height: 0;
-    margin: auto 0;
+    margin: 0;
     padding-block: var(--place-m);
     container-type: size;
   }
 
-  /* How I work: the title and the cells sit in the middle of the height, and never under the header. */
-  .js .scene--how {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .js .scene--how .scene__title {
-    margin-top: auto;
-  }
-
-  .js .how {
-    margin-bottom: auto;
+  .js .finale__base {
+    grid-row: 4;
   }
 }
 
@@ -1816,29 +1878,31 @@ a.chip:hover {
     padding-bottom: var(--header-h);
   }
 
-  /* The picture runs on to the right edge of the screen, so the mess is cut off there. */
-  .js .viz {
-    width: calc(100% + max(var(--gutter), (100vw - var(--max-w)) / 2 + var(--gutter)));
+  /* The window runs a little past the right edge of the screen, like a screenshot cut off there; its tiles stay on it. */
+  .js .mock {
+    --cut: min(96px, max(var(--gutter), (100vw - var(--max-w)) / 2 + var(--gutter)));
+    width: calc(100% + var(--cut));
   }
 
   .js .sidebar[data-pos="below"] {
     transform: translateX(-16px);
   }
 
-  .js .scene--how {
-    padding-bottom: clamp(12px, 5svh, 72px);
-  }
-
   .js .how {
-    flex: 1 1 auto;
+    height: clamp(260px, 100svh - 228px, 560px);
     min-height: 0;
-    max-height: 560px;
   }
 
-  /* About: the words and the portrait share one line through the middle of the screen, the face level with the
-     greeting. */
+  /* About: a quarter of the room above, three quarters below; the words and the portrait share one line through it, the
+     face level with the greeting. */
+  .js .scene--about {
+    grid-template-rows: minmax(0, 0.24fr) auto minmax(0, 0.76fr);
+    align-items: center;
+  }
+
   .js .about__text,
   .js .about__photo {
+    grid-row: 2;
     align-self: center;
   }
 
@@ -1866,35 +1930,29 @@ a.chip:hover {
   }
 }
 
-/* A laptop screen: the picture is lower. A short desktop window: the words sit tighter, and there is no picture. */
-@media (min-width: 900px) and (min-height: 521px) and (max-height: 800px) {
-  .js .viz {
-    height: clamp(150px, 22svh, 200px);
-    margin-top: clamp(12px, 2svh, 24px);
-  }
-}
-
+/* A short desktop window: the list sits tighter, and the window is lower. */
 @media (min-width: 900px) and (min-height: 521px) and (max-height: 640px) {
-  .js .panel__icon {
-    --tile: 40px;
-    border-radius: 12px;
+  .js .offer {
+    gap: 8px;
   }
 
-  .js .panel__title {
-    font-size: 20px;
+  .js .offer__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
 
-  .js .panel__list {
-    margin-top: 8px;
-    font-size: 15px;
+  .js .offer__title {
+    font-size: 16px;
   }
 
-  .js .panel__list li {
-    padding-block: 4px;
+  .js .offer p {
+    font-size: 14px;
+    line-height: 1.4;
   }
 
-  .js .viz {
-    display: none;
+  .js .mock {
+    height: clamp(200px, 40svh, 260px);
   }
 
   .js .scene--about .scene__title {
@@ -1975,16 +2033,32 @@ a.chip:hover {
     border-top: 0;
   }
 
-  /* The services one under the other, and the picture under them, as tall as the room allows (two rows of people
-     at least), cut off at the screen's edge. */
+  /* The list, and the window under it, as tall as the room allows, cut off at the screen's edge. */
   .services {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(10px, 1.8svh, 18px);
+    row-gap: clamp(14px, 2.4svh, 24px);
   }
 
-  .viz {
-    height: clamp(156px, 100svh - 700px, 212px);
-    margin-top: clamp(8px, 1.4svh, 16px);
+  .offer {
+    gap: clamp(8px, 1.4svh, 14px);
+  }
+
+  .offer__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .offer__title {
+    font-size: 17px;
+  }
+
+  .offer p {
+    font-size: 14px;
+  }
+
+  .mock {
+    height: clamp(170px, 100svh - 620px, 300px);
   }
 
   /* How I work: the cells stack, each with its icon beside the words. */
@@ -2241,16 +2315,16 @@ a.chip:hover {
   }
 }
 
-/* A tablet has the width for the two services side by side. */
+/* A tablet has the width for the list and the window side by side. */
 @media (min-width: 600px) and (max-width: 899px) {
   .services {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }
 }
 
-/* A short phone has no room for the picture; the points say the same. */
+/* A short phone has no room for the window; the list says the same. */
 @media (max-width: 899px) and (max-height: 759px) {
-  .js .viz {
+  .js .mock {
     display: none;
   }
 }
@@ -2311,9 +2385,12 @@ a.chip:hover {
     height: auto;
   }
 
+  .js .finale {
+    --place-h: calc(400px / 0.7 + 2 * var(--place-m));
+  }
+
   .js .finale__place {
     justify-content: center;
-    height: calc(400px / 0.7 + 2 * var(--place-m));
   }
 
   .js .bcard {
@@ -2453,25 +2530,21 @@ a.chip:hover {
     transition: opacity 200ms var(--ease), transform 320ms var(--ease);
   }
 
-  /* The things in the picture settle into place one after another, then the shields and ticks appear. Scattering
-     again is quicker. */
-  .js .viz__user,
-  .js .viz__req {
-    transition: translate 900ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 45ms), rotate 900ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 45ms);
+  /* The parts of the window slide into place one after another, then the shields and ticks appear. Scattering again
+     is quicker. */
+  .js .mock__part {
+    transition: translate 800ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 70ms), rotate 800ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 70ms);
   }
 
-  .js .panel__item[data-sorted="false"] .viz__user,
-  .js .panel__item[data-sorted="false"] .viz__req {
-    transition: translate 640ms var(--ease) calc(var(--i, 0) * 20ms), rotate 640ms var(--ease) calc(var(--i, 0) * 20ms);
+  .js .panel__item[data-sorted="false"] .mock__part {
+    transition: translate 500ms var(--ease) calc(var(--i, 0) * 30ms), rotate 500ms var(--ease) calc(var(--i, 0) * 30ms);
   }
 
-  .js .viz__badge,
-  .js .viz__check {
-    transition: opacity 320ms var(--ease-out) calc(var(--i, 0) * 45ms + 650ms), scale 420ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 45ms + 650ms);
+  .js .mock__mark {
+    transition: opacity 300ms var(--ease-out) calc(var(--i, 0) * 70ms + var(--j, 0) * 90ms + 650ms), scale 420ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 70ms + var(--j, 0) * 90ms + 650ms);
   }
 
-  .js .panel__item[data-sorted="false"] .viz__badge,
-  .js .panel__item[data-sorted="false"] .viz__check {
+  .js .panel__item[data-sorted="false"] .mock__mark {
     transition: opacity 200ms var(--ease), scale 200ms var(--ease);
   }
 
@@ -2569,10 +2642,8 @@ a.chip:hover {
   .sidebar,
   .sidebar__name,
   .nav,
-  .viz__user,
-  .viz__req,
-  .viz__badge,
-  .viz__check,
+  .mock__part,
+  .mock__mark,
   .how__cell,
   .about__points li,
   .about__row,

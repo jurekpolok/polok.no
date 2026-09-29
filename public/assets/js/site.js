@@ -13,9 +13,9 @@
 
   /* 2. The steps. The site is one pinned screen, and each screen of scrolling is one step:
         0 the landing, 1 the services, 2 how I work, 3 about, 4 Kontakt, the card.
-        Every part says which steps it is on show for (data-from, data-to). The step also sets the ending of the
-        sentence and the stop in the sidebar, and the services' picture: it arrives in a mess and is sorted a moment
-        later (data-sorted). */
+        Every part says which steps it is on show for (data-from, data-to). The step also sets the stop in the sidebar
+        and the services' mock-up, which arrives in a mess and is sorted a moment later (data-sorted); on the services
+        page the ending of the sentence rolls through the services on its own. */
   const story = document.querySelector(".story");
   const main = document.querySelector(".story__main");
   const marks = [...document.querySelectorAll(".story__mark")];
@@ -26,12 +26,16 @@
   const intro = document.querySelector(".panel__item--intro");
   const services = [...document.querySelectorAll(".panel__item:not(.panel__item--intro)")];
   const picture = document.querySelector(".panel__item[data-sorted]");
+  const endings = [...document.querySelectorAll(".phrase__item")];
   const phone = matchMedia("(max-width: 899px)");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const leaning = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const tilted = new Set(); // cards leaning right now
   let current = 0;
-  let sorting = 0; // the timer that sorts the picture
+  let sorting = 0; // the timer that sorts the mock-up
+  let ending = 0; // the ending of the sentence on show
+  let rolling = 0; // the timer that rolls the endings on the services page
+  let rolled = 0; // the timer that puts the last ending back below, out of sight
 
   // The screen is pinned only when the steps are laid out (JavaScript on, and the screen tall enough).
   const pinned = () => marks.length > 1 && marks[1].offsetParent !== null;
@@ -60,7 +64,35 @@
     }
   };
 
-  // The picture under the services. Scrolling down to them, it lies in a mess and sorts itself out a moment later;
+  // The sentence's endings all sit in one place. The one on show gives way upwards and the next rises from below;
+  // the rest wait below, out of sight.
+  const roll = (to) => {
+    if (to === ending) return;
+    const from = ending;
+    clearTimeout(rolled);
+    endings.forEach((el, i) => {
+      el.classList.toggle("is-instant", i !== from && i !== to);
+      el.dataset.pos = i === to ? "current" : i === from ? "above" : "below";
+    });
+    ending = to;
+    rolled = setTimeout(() => {
+      endings[from].classList.add("is-instant");
+      endings[from].dataset.pos = "below";
+    }, 750);
+  };
+
+  // On the services page the ending rolls on to the next service every couple of seconds (not with reduced motion).
+  const cycle = (on) => {
+    clearInterval(rolling);
+    rolling = 0;
+    if (on && endings.length > 1 && !calm.matches) {
+      rolling = setInterval(() => {
+        if (!document.hidden) roll((ending + 1) % endings.length);
+      }, 2600);
+    }
+  };
+
+  // The mock-up beside the services. Scrolling down to them, it lies in a mess and sorts itself out a moment later;
   // coming back from further on, it is already sorted. Scrolling back up past it sets the mess up again.
   const arrange = (next, prev) => {
     clearTimeout(sorting);
@@ -93,6 +125,11 @@
       el.dataset.pos = pos;
     });
     if (picture) arrange(next, prev);
+    if (picture && posOf(picture, next) === "current") cycle(true);
+    else {
+      cycle(false);
+      roll(0);
+    }
     stops.forEach(({ el, part }) => {
       if (part && posOf(part, next) === "current") el.setAttribute("aria-current", "true");
       else el.removeAttribute("aria-current");

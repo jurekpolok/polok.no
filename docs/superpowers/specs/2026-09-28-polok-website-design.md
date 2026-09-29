@@ -1,7 +1,7 @@
 # polok.no website: design spec
 
 Date: 2026-09-28
-Status: direction A chosen; revised after Jurek’s review (sections 8 to 16)
+Status: direction A chosen; revised after Jurek’s review (sections 8 to 17)
 Process: superpowers `brainstorming` (architectural path: new project), `design-taste-frontend`, `minimalist-ui`, on top of the Polok IT Consulting design system.
 
 ## 1. Understanding
@@ -257,3 +257,13 @@ The portrait is `jurek.webp`, cut from Jurek's `jurek-bg.png`. A short fade mask
 **The sidebar folds.** The folded names had left a sliver of their first letter showing beside the icons. The name now folds to zero width and unfolds to its full width.
 
 **About.** "Hei, jeg er Jurek." felt odd to meet after scrolling a while. The heading is now "Det er meg dere møter." ("You'll be working with me."), which says what a one-person consultancy means: the person on the site is the person who does the work.
+
+## 17. Revision 11: a simpler services page, a sentence that rolls, and pages that sit higher
+
+**Simpler services.** The services page of revision 10 was too much: two columns of five points and a picture of sixteen things. It now lists the four services in one column, each an icon, a name and one line: Microsoft 365 (setup and tidying: users, licences, email, SharePoint and Teams), Sikkerhet (two-factor, backup and up-to-date phishing training), IT-støtte (someone to ask when something isn't working, from passwords to printers) and Rådgivning (an honest look before you choose a system or a vendor). The card names the same four, two by two.
+
+**A mock-up that tidies itself.** Beside the list stands a mock-up of an admin page, as Jurek suggested: a browser window with a side menu and a tile for each service, drawn with the site's own parts (bars for text, an icon on a brass tile, three people in the Microsoft 365 tile). The window runs a little past the right edge of the screen, like a screenshot cut off there. It arrives with its five parts lying about, slightly turned, and a moment later they slide into place one after another; then the people get their shields and the tiles their ticks. Five moving parts instead of sixteen, and small turns instead of big ones. A short window drops the bars of text, a narrow one the side menu; short phones show the list only. Nothing is under 12px type or a 16px icon.
+
+**The sentence rolls.** On the services page the ending of "En ekstra hånd med ..." rolls through the services on its own: IT-en, sikkerheten, Microsoft 365, IT-støtten, veivalgene, one every 2.6 seconds, each giving way upwards as the next rises. On the landing it stands still at "IT-en", and it rolls back there when you scroll up. With reduced motion it does not roll.
+
+**Pages that sit higher.** Jurek found too much dead space above How I work, About and the card, which were centred in the height. They now sit like the sentence does: about a third of the free room above them and two thirds below (grid rows of 0.32fr and 0.68fr), so the eye meets them sooner.
