@@ -3,6 +3,9 @@
   // The name must match the Worker in the Cloudflare dashboard.
   "name": "polok-no",
   "compatibility_date": "2026-09-01",
+  // The site is served on polok.no only (a custom domain set in the dashboard), not
+  // also on polok-no.<subdomain>.workers.dev. Preview URLs are left as they are.
+  "workers_dev": false,
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash"
