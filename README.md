@@ -18,6 +18,7 @@ public/                 web root, deploy this folder
 concepts/               throwaway prototypes of the two other directions
 docs/                   design spec
 wrangler.jsonc          Cloudflare Workers: deploys public/ as static assets
+.node-version           the Node.js the Cloudflare build runs wrangler on
 ```
 
 ## Preview locally
@@ -27,6 +28,8 @@ npx serve public
 ```
 
 Then open http://localhost:3000. (Opening the files directly also works, but the copy button needs http.)
+
+`npx` runs on your own Node.js: keep it at 22.23.4, 24.22.1, 26.12.1 or later in its line, the releases that fix CVE-2026-111497 (Brotli decoder).
 
 ## Edit
 
@@ -47,7 +50,7 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 
 Any static host works. Point it at `public/` as the publish directory:
 
-- Cloudflare Workers (the Git integration, deploy command `npx wrangler deploy`): `wrangler.jsonc` in the root uploads `public/` as static assets. Its `name` must match the Worker's name in the dashboard.
+- Cloudflare Workers (the Git integration, deploy command `npx wrangler deploy`): `wrangler.jsonc` in the root uploads `public/` as static assets. Its `name` must match the Worker's name in the dashboard. `.node-version` pins the Node.js the build runs on to 24.22.1, which fixes CVE-2026-111497; the build image's default (24.18.0 when this was written) does not. Pinned, it no longer follows the build image's updates, so raise it when Node.js puts out a security release.
 - Cloudflare Pages / Netlify / Vercel: build command empty, output directory `public`.
 - GitHub Pages: deploy `public/` with a Pages workflow (branch deploys only serve `/` or `/docs`).
 
