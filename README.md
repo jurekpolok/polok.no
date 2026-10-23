@@ -1,6 +1,6 @@
 # polok.no
 
-Website for Polok IT Consulting. Static HTML, CSS and a little JavaScript: no framework, no build step, no dependencies.
+Website for Polok IT Consulting. Static HTML, CSS and a little JavaScript: no framework, no build step, no dependencies in the site. The one package, `wrangler`, only deploys it.
 
 Design: the Polok IT Consulting design system (paper, ink, brass, IBM Plex Sans). Decisions and the three directions considered are in [`docs/superpowers/specs/2026-09-28-polok-website-design.md`](docs/superpowers/specs/2026-09-28-polok-website-design.md).
 
@@ -19,6 +19,7 @@ concepts/               throwaway prototypes of the two other directions
 docs/                   design spec
 wrangler.jsonc          Cloudflare Workers: deploys public/ as static assets
 .node-version           the Node.js the Cloudflare build runs wrangler on
+package.json            wrangler, pinned; package-lock.json pins everything it pulls in
 ```
 
 ## Preview locally
@@ -50,7 +51,7 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 
 Any static host works. Point it at `public/` as the publish directory:
 
-- Cloudflare Workers (the Git integration, deploy command `npx wrangler deploy`): `wrangler.jsonc` in the root uploads `public/` as static assets. Its `name` must match the Worker's name in the dashboard. `.node-version` pins the Node.js the build runs on to 24.22.1, which fixes CVE-2026-111497; the build image's default (24.18.0 when this was written) does not. Pinned, it no longer follows the build image's updates, so raise it when Node.js puts out a security release.
+- Cloudflare Workers (the Git integration, deploy command `npx wrangler deploy`): `wrangler.jsonc` in the root uploads `public/` as static assets. Its `name` must match the Worker's name in the dashboard. `.node-version` pins the Node.js the build runs on to 24.22.1, which fixes CVE-2026-111497; the build image's default (24.18.0 when this was written) does not. Pinned, it no longer follows the build image's updates, so raise it when Node.js puts out a security release. The build installs `wrangler` from `package-lock.json` (4.152.0 and every package under it, each with a checksum), so `npx wrangler deploy` runs that copy, not the latest from npm. To move to a new version, run `npm install --save-exact --save-dev wrangler@<version>` and commit both files. `allowScripts` in `package.json` keeps the install scripts of `esbuild` and `workerd` off; neither is needed, as their binaries come in their own packages.
 - Cloudflare Pages / Netlify / Vercel: build command empty, output directory `public`.
 - GitHub Pages: deploy `public/` with a Pages workflow (branch deploys only serve `/` or `/docs`).
 

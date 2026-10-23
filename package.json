@@ -1,0 +1,11 @@
+{
+  "name": "polok-no",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.152.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "workerd": false
+  }
+}
