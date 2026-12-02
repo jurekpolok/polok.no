@@ -382,7 +382,8 @@
   });
 
   /* 6. The homepage drifts continuously. The project index keeps its swipeable, snapping cards. */
-  const loop = document.querySelector("[data-project-loop]");
+  // Phones list the projects one under another instead, so there is no sideways gesture to fight the page's scroll.
+  const loop = phone.matches ? null : document.querySelector("[data-project-loop]");
   if (loop) {
     const scene = loop.closest(".scene--projects");
     const rotation = scene.querySelector("[data-project-rotation]");

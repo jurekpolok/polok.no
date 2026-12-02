@@ -1160,6 +1160,13 @@ svg {
   min-width: 0;
 }
 
+/* A narrow phone has no room for two columns of capabilities. */
+@media (max-width: 399px) {
+  .collab__can {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .collab__can .offer__icon {
   width: clamp(32px, 4.4svh, 40px);
   height: clamp(32px, 4.4svh, 40px);
@@ -2726,58 +2733,75 @@ a.chip:hover {
   }
 }
 
-/* Phones, pinned: the sidebar becomes a bar along the foot of the screen, under the thumb. */
+/* Phones, pinned: the sidebar becomes a row of tabs under the header. The foot of the screen belongs to the
+   browser's own toolbar, which Safari draws over the page. */
 @media (max-width: 899px) and (min-height: 641px) {
   .js .sidebar {
+    top: var(--header-h);
     right: 0;
-    bottom: 0;
+    bottom: auto;
     left: 0;
-    padding: 6px var(--gutter) max(8px, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
+    padding: 0 var(--gutter);
+    border-bottom: 1px solid var(--line);
     background: var(--bg);
   }
 
   .js .sidebar[data-pos="below"] {
-    transform: translateY(16px);
+    transform: translateY(-8px);
   }
 
-  /* A tab bar: every stop its icon with its name under it, sharing the width. */
+  /* Text tabs, as on the project pages: the stop on show is coloured and underlined. */
   .js .sidebar__stops {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2px;
+    display: flex;
+    flex-direction: row;
+    gap: 0 clamp(14px, 4.5vw, 28px);
     width: 100%;
   }
 
   .js .sidebar__stop {
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-    min-height: 44px;
-    padding: 5px 2px;
-    border-radius: 10px;
-    font-size: 12px;
-    line-height: 1.15;
-    text-align: center;
+    position: relative;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text);
+    font-size: 16px;
   }
 
   .js .sidebar__stop .icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  .js .sidebar__name {
-    white-space: normal;
+    display: none;
   }
 
   .js .sidebar__name > span {
     padding: 0;
   }
 
-  /* Room at the foot for the bar; site.js measures it. */
+  .js .sidebar__stop[aria-current] {
+    background: none;
+    color: var(--accent-text);
+  }
+
+  .js .sidebar__stop::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    content: "";
+    transform: scaleX(0);
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .js .sidebar__stop[aria-current]::after {
+    transform: none;
+  }
+
+  /* Room at the top for the tabs; site.js measures them. */
   .js .scene,
   .js .finale {
-    padding-bottom: calc(var(--bar-h, 96px) + 12px);
+    padding-top: calc(var(--top-pad) + var(--bar-h, 45px));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 
   .js .scene--about {
@@ -4013,6 +4037,93 @@ a.chip:hover {
     padding-block: 19px;
     scroll-padding-inline: 0;
   }
+}
+
+/* Phones: compact rows, one under another, so every project is in view without a sideways gesture. Each row
+   is a small screenshot beside the title and a two-line summary; the whole row opens the project. */
+@media (max-width: 899px) {
+  .scene--projects .projects-grid--carousel {
+    display: grid;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 4px 0;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .scene--projects .project-loop__rail {
+    display: contents;
+    transform: none !important;
+  }
+
+  .scene--projects .project-loop__rail > [aria-hidden="true"] {
+    display: none;
+  }
+
+  .scene--projects .project-card {
+    display: grid;
+    grid-template-columns: clamp(104px, 32vw, 150px) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px 10px 10px;
+  }
+
+  .scene--projects .project-card__image {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1.5;
+    padding: 6px;
+    border-radius: calc(var(--radius) - 6px);
+  }
+
+  .scene--projects .project-card__image img {
+    border-radius: 3px;
+  }
+
+  .scene--projects .project-card__body {
+    position: relative;
+    gap: 3px;
+    padding: 0 26px 0 0;
+  }
+
+  .scene--projects .project-card__body::before {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    color: var(--accent-text);
+    font-size: 20px;
+    line-height: 1;
+    content: "→";
+    translate: 0 -50%;
+  }
+
+  .scene--projects .project-meta {
+    display: none;
+  }
+
+  .scene--projects .project-card__title {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+
+  /* The summary is cut to two lines, so taps on it go to the row's link instead. */
+  .scene--projects .project-card__text {
+    position: static;
+    pointer-events: none;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .scene--projects .project-card__actions {
+    display: none;
+  }
+
 }
 
 @media (max-height: 620px) and (min-width: 900px) {
