@@ -1,6 +1,6 @@
 # polok.no
 
-Website for Polok IT Consulting. Static HTML, CSS and a little JavaScript: no framework, no build step, no dependencies in the site. The one package, `wrangler`, only deploys it.
+The Polok portfolio uses static HTML, CSS and a little JavaScript. The project generator writes pages to `public/` ahead of deployment. The site has no framework or runtime dependencies. Wrangler handles deployment.
 
 Design: the Polok IT Consulting design system (paper, ink, brass, IBM Plex Sans). Decisions and the three directions considered are in [`docs/superpowers/specs/2026-09-28-polok-website-design.md`](docs/superpowers/specs/2026-09-28-polok-website-design.md).
 
@@ -15,10 +15,11 @@ public/                 web root, deploy this folder
   assets/css/site.css   tokens, layout, motion
   assets/js/site.js     entrance, the steps (sentence, sidebar, parts, beats), lean, theme, copy email
   assets/js/particles.js decorative pointer-reactive background
+  assets/js/project-gallery.js  detail page screenshot carousel
   assets/fonts/         IBM Plex Sans, variable woff2 (OFL)
   assets/img/           Open Graph images and the portrait
   favicon.svg, favicon.ico, apple-touch-icon.png, robots.txt, sitemap.xml
-content/projects.json   project copy, screenshots and destinations for both languages
+content/projects/       one manifest per project with copy and screenshots for both languages
 scripts/build-projects.mjs  regenerates project pages, homepage previews and sitemap
 concepts/               throwaway prototypes of the two other directions
 docs/                   design spec
@@ -54,18 +55,30 @@ Then open http://localhost:3000. (Opening the files directly also works, but the
 
 ## Projects
 
-Edit `content/projects.json`, then run `node scripts/build-projects.mjs`. Run it also after changing the homepage header, language picker, or theme setup. Commit the generated pages, homepage previews and sitemap with the source changes. When removing or renaming a project, remove its old generated detail page in both languages. The web server still serves the files directly from `public/`.
+### Add a project
 
-To add a project, copy an entry in `content/projects.json` and give it a unique URL slug and a featured order. The shared template uses:
+```sh
+npm run project:new -- my-project "My Project"
+```
 
-- A title, one-sentence summary, type, status, contribution, and up to three tags in both `nb` and `en`.
-- A lead screenshot, optional supporting screenshots, and a social image. Supply alt text and captions for each language. The lead screenshot also serves as the card thumbnail.
-- A short problem, solution, decision, and outcome in each language. Add collaborators, lessons, or next steps when there is supporting information.
-- Optional `website`, `app`, `repository`, and `demo` links. A link can be a shared URL or a map of localized URLs.
+This creates a draft in `content/projects/my-project.json` and a folder at `public/assets/img/projects/my-project/`. Drop in screenshots and list them in the manifest in the order you want visitors to see them. A screenshot can be a PNG, WebP, JPG, or AVIF. Give each image Norwegian and English alt text and a caption. The first image is the project cover and the social preview unless you provide a separate `socialImage`.
 
-Regeneration applies the same layout to every detail page and uses the first two projects in the homepage carousel.
+Fill in the Norwegian (`nb`) and English (`en`) summary, type, and status. Keep the remaining case-study copy short and omit fields you do not need. Add verified `website`, `app`, `repository`, or `demo` links as available. You can use a shared URL or separate URLs per language. Set `featured` to `false` to leave the project out of the homepage carousel. Lower `order` values appear earlier.
 
-Project screenshots in `public/assets/img/projects/` have 720px and 1440px WebP variants. The polok.no images are captures from site commit `5503f4f`. The Hearth images come from the [Hearth repository at commit 678ed7e](https://github.com/jurekpolok/hearth/tree/678ed7e0385be1167435d97456eb074588f996fe/docs/images). Add optional app, repository, or demo destinations only when there is a verified public URL.
+When the project is ready, set `draft` to `false` and run:
+
+```sh
+npm run projects:build
+npm run projects:check
+```
+
+The build checks translations, link formats, and screenshot files. It updates both detail pages, both project listings, the homepages, next-project links, and the sitemap. Deleting or unpublishing a manifest removes its generated detail pages on the next build. Run the build after changes to the shared homepage header, language picker, or theme setup as well. Commit the manifest, images, and generated changes together. Cloudflare still serves `public/` directly.
+
+For an AI coding assistant, use a prompt like:
+
+> Add **[project name]** to the Polok portfolio using the project workflow. Use the attached screenshots in the order provided. Base the Norwegian and English copy on **[project notes]**, use only the supplied links, and run the project build and check.
+
+The existing polok.no screenshots are from site commit `5503f4f`. The Hearth images come from the [Hearth repository at commit 678ed7e](https://github.com/jurekpolok/hearth/tree/678ed7e0385be1167435d97456eb074588f996fe/docs/images).
 
 ## Deploy
 

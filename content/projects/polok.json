@@ -1,0 +1,69 @@
+{
+  "slug": "polok",
+  "title": "polok.no",
+  "order": 1,
+  "links": {
+    "website": {
+      "nb": "https://polok.no/",
+      "en": "https://polok.no/en/"
+    }
+  },
+  "images": [
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Forsiden av polok.no i mørkt tema, med overskriften «En ekstra hånd med IT-en».",
+        "en": "The polok.no homepage in dark mode with the heading ‘An extra hand with your IT’."
+      },
+      "caption": {
+        "nb": "Forsiden introduserer IT-hjelpen jeg tilbyr små bedrifter.",
+        "en": "The homepage introduces the IT support I offer small businesses."
+      },
+      "src": "/assets/img/projects/polok-home-{lang}-1440.webp",
+      "small": "/assets/img/projects/polok-home-{lang}-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Tjenesteoversikten på polok.no, med fire tjenester og en illustrasjon av et administrasjonspanel.",
+        "en": "The polok.no services overview with four services and an illustrated admin panel."
+      },
+      "caption": {
+        "nb": "Tjenesteoversikten viser hva bedrifter kan få hjelp med.",
+        "en": "The services section shows what businesses can get help with."
+      },
+      "src": "/assets/img/projects/polok-services-{lang}-1440.webp",
+      "small": "/assets/img/projects/polok-services-{lang}-720.webp"
+    }
+  ],
+  "socialImage": {
+    "path": "/assets/img/og-{lang}.png",
+    "width": 1200,
+    "height": 630,
+    "alt": {
+      "nb": "Polok. En ekstra hånd med IT-en.",
+      "en": "Polok. An extra hand with your IT."
+    }
+  },
+  "nb": {
+    "summary": "Nettsiden min for små bedrifter som trenger praktisk IT-hjelp.",
+    "type": "Bedriftsnettside",
+    "status": "Publisert",
+    "problem": "Gi små bedrifter en enkel vei fra tjenesteoversikt til kontakt.",
+    "solution": "Fire tjenester, innhold på norsk og engelsk og kontakt på e-post.",
+    "decision": "Innhold og navigasjon fungerer i statisk HTML. JavaScript legger til blant annet temavelger og rulleoverganger.",
+    "result": "Nettsiden er publisert på polok.no."
+  },
+  "en": {
+    "summary": "My website for small businesses that need practical IT support.",
+    "type": "Business website",
+    "status": "Live",
+    "problem": "Give small businesses a clear path from finding a service to getting in touch.",
+    "solution": "Four services, Norwegian and English content, and contact by email.",
+    "decision": "Content and navigation work in static HTML. JavaScript adds features such as the theme switch and scroll transitions.",
+    "result": "The site is live at polok.no."
+  },
+  "featured": true
+}
