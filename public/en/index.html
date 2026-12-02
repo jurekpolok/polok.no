@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Polok · IT consultant for small businesses</title>
-  <meta name="description" content="Jurek Polok is an independent IT consultant and an extra hand for small businesses that can’t do it all themselves. Microsoft 365, security, IT support and advice.">
+  <title>Jurek Polok · apps, tools and IT</title>
+  <meta name="description" content="Jurek Polok builds apps, tools and websites, and helps with IT operations and security. Microsoft 365, security, IT support and development.">
   <link rel="canonical" href="https://polok.no/en/">
   <link rel="alternate" hreflang="nb" href="https://polok.no/">
   <link rel="alternate" hreflang="en" href="https://polok.no/en/">
@@ -15,8 +15,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Polok IT Consulting">
-  <meta property="og:title" content="Polok · IT consultant for small businesses">
-  <meta property="og:description" content="An extra hand with IT for small businesses. Microsoft 365, security, IT support and advice.">
+  <meta property="og:title" content="Jurek Polok · apps, tools and IT">
+  <meta property="og:description" content="Apps, tools and websites, plus practical IT help. Microsoft 365, security, IT support and development.">
   <meta property="og:url" content="https://polok.no/en/">
   <meta property="og:image" content="https://polok.no/assets/img/og-en.png">
   <meta property="og:image:width" content="1200">
@@ -45,6 +45,7 @@
     } catch (e) {}
   </script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/particles.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -56,7 +57,7 @@
     "founder": { "@type": "Person", "name": "Jurek Polok" },
     "areaServed": { "@type": "Country", "name": "Norway" },
     "knowsLanguage": ["nb", "en"],
-    "description": "Independent IT consultant for small businesses: Microsoft 365, security, IT support and advice."
+    "description": "Jurek Polok builds apps, tools and websites, and helps with IT operations and security."
   }
   </script>
 </head>
@@ -65,12 +66,11 @@
 
   <main id="content">
     <!-- The whole site is one pinned screen, and each screen of scrolling is one step. Step 0 is the landing: the
-         sentence, the lead and a button. Step 1 is the services: the four of them in a list, and beside them a mock-up
-         of an admin page that arrives in a mess and sorts itself out, while the sentence's ending rolls through the
-         services on its own. Then about (2), how I work (3) and
-         Kontakt, the business card (4). Every part says which steps it is on show for (data-from, data-to). From step 1
-         the sidebar on the left shows where you are: an icon for every part, the one on show with its name, and each is
-         a link to its step. Without JavaScript, or on a short screen, it is an ordinary page. -->
+         sentence, the lead and two buttons, while the sentence's ending rolls through what Jurek builds. Then about
+         (1), projects (2), collaborate (3) and contact, the business card (4). Every part says which steps it is on show
+         for (data-from, data-to). From step 1 the sidebar on the left shows where you are: an icon for every part, the
+         one on show with its name, and each is a link to its step. Without JavaScript, or on a short screen, it is an
+         ordinary page. -->
     <section class="story" aria-labelledby="title" data-step="0">
       <span class="story__mark" aria-hidden="true" style="--k: 0"></span>
       <span class="story__mark" aria-hidden="true" style="--k: 1"></span>
@@ -86,9 +86,9 @@
               </svg>
             </a>
             <nav class="nav" aria-label="Main" data-from="0" data-to="0">
-              <a href="#services">Services</a>
               <a href="#about">About</a>
-              <a href="#how">How I work</a>
+              <a class="nav__projects" href="#projects">Projects</a>
+              <a href="#collaborate">Collaborate</a>
               <a href="#contact">Contact</a>
             </nav>
             <div class="header__tools">
@@ -115,103 +115,40 @@
         <!-- The sidebar: an icon and a name for every part; the one on show is marked. -->
         <nav class="sidebar" aria-label="Contents" data-from="1" data-to="4" data-pos="below">
           <ul class="sidebar__stops">
-            <li><a class="sidebar__stop" href="#services"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span class="sidebar__name"><span>Services</span></span></a></li>
             <li><a class="sidebar__stop" href="#about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="sidebar__name"><span>About</span></span></a></li>
-            <li><a class="sidebar__stop" href="#how"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span class="sidebar__name"><span>How I work</span></span></a></li>
+            <li><a class="sidebar__stop" href="#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sidebar__name"><span>Projects</span></span></a></li>
+            <li><a class="sidebar__stop" href="#collaborate"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg><span class="sidebar__name"><span>Collaborate</span></span></a></li>
             <li><a class="sidebar__stop" href="#contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span class="sidebar__name"><span>Contact</span></span></a></li>
           </ul>
         </nav>
 
         <div class="story__main">
-          <div class="story__wrap" data-from="0" data-to="1" data-pos="current">
+          <div class="story__wrap" data-from="0" data-to="0" data-pos="current">
             <h1 class="story__title" id="title">
-              <span class="sr-only">An extra hand with your IT.</span>
+              <span class="sr-only">Welcome. See what I’ve made, get to know me, let’s make something, or get in touch.</span>
               <span aria-hidden="true">
-                <span class="line"><span class="line__inner" style="--i: 0">An extra hand with</span></span>
+                <span class="line"><span class="line__inner" style="--i: 0">Welcome</span></span>
                 <span class="line"><span class="line__inner" style="--i: 1"><span class="phrase">
-                  <span class="phrase__item" data-pos="current">your IT<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">security<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">Microsoft 365<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">IT support<span class="dot">.</span></span>
-                  <span class="phrase__item" data-pos="below">the next steps<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="current">see what I’ve made<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="below">get to know me<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="below">let’s make something<span class="dot">.</span></span>
+                  <span class="phrase__item" data-pos="below">get in touch<span class="dot">.</span></span>
                 </span></span></span>
               </span>
             </h1>
 
             <div class="panel">
               <div class="panel__item panel__item--intro" data-from="0" data-to="0" data-pos="current">
-                <p class="story__lead" data-hero style="--i: 2">I help small businesses with the IT work they don’t have the time or people for.</p>
-                <p class="panel__go" data-hero style="--i: 3"><a class="btn btn--go" href="#services">Find out more<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></p>
+                <p class="panel__go" data-hero style="--i: 2">
+                  <a class="btn btn--go" href="#about">Get to know me<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+                  <a class="btn btn--go btn--outline" href="#projects">See my projects<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+                </p>
               </div>
 
-              <article class="panel__item" id="services" data-from="1" data-to="1" data-pos="below" data-sorted="false" aria-labelledby="services-title">
-                <h2 class="sr-only" id="services-title">Services</h2>
-                <div class="services">
-                  <ul class="offer">
-                  <li class="offer__item" id="microsoft-365">
-                    <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span>
-                    <div>
-                      <h3 class="offer__title">Microsoft 365</h3>
-                      <p>Setup and tidying: users, licences, email, SharePoint and Teams.</p>
-                    </div>
-                  </li>
-                  <li class="offer__item" id="security">
-                    <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-                    <div>
-                      <h3 class="offer__title">Security</h3>
-                      <p>Two-factor, backups and up-to-date phishing training.</p>
-                    </div>
-                  </li>
-                  <li class="offer__item" id="it-support">
-                    <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
-                    <div>
-                      <h3 class="offer__title">IT support</h3>
-                      <p>Someone to ask when something isn’t working, from passwords to networks.</p>
-                    </div>
-                  </li>
-                  <li class="offer__item" id="advice">
-                    <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
-                    <div>
-                      <h3 class="offer__title">Advice</h3>
-                      <p>An honest look before you choose a system or a vendor.</p>
-                    </div>
-                  </li>
-                  </ul>
-                <!-- A mock-up of an admin page: a side menu and a tile for each service. Untidy, the parts lie about; tidy,
-                     they sit in their places and the shields and ticks appear. Like the cards, it leans towards the pointer. -->
-                <div class="mock" aria-hidden="true" data-tilt="5">
-                  <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url"></span></div>
-                  <div class="mock__body">
-                    <div class="mock__part mock__side" style="--i: 0; --dx: 26; --dy: -10; --r: -4">
-                      <span></span><span></span><span></span><span></span>
-                    </div>
-                    <div class="mock__part mock__tile mock__tile--users" style="--i: 1; --dx: 44; --dy: 18; --r: 5">
-                      <span class="mock__people"><span class="mock__avatar" style="--j: 0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="mock__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span><span class="mock__avatar" style="--j: 1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="mock__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span><span class="mock__avatar" style="--j: 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="mock__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span></span>
-                      <span class="mock__lines"><span></span><span></span></span>
-                    </div>
-                    <div class="mock__part mock__tile" style="--i: 2; --dx: -12; --dy: 34; --r: -5">
-                      <span class="mock__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-                      <span class="mock__lines"><span></span><span></span></span>
-                      <span class="mock__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    </div>
-                    <div class="mock__part mock__tile" style="--i: 3; --dx: 36; --dy: -22; --r: 4">
-                      <span class="mock__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
-                      <span class="mock__lines"><span></span><span></span></span>
-                      <span class="mock__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    </div>
-                    <div class="mock__part mock__tile" style="--i: 4; --dx: 8; --dy: -30; --r: -3">
-                      <span class="mock__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
-                      <span class="mock__lines"><span></span><span></span><span></span></span>
-                      <span class="mock__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    </div>
-                  </div>
-                </div>
-                </div>
-              </article>
             </div>
           </div>
 
-          <section class="scene scene--about" id="about" data-from="2" data-to="2" data-pos="below" aria-labelledby="about-title">
+          <section class="scene scene--about" id="about" data-from="1" data-to="1" data-pos="below" aria-labelledby="about-title">
             <div class="about__text">
               <h2 class="scene__title" id="about-title">A bit about me<span class="dot">.</span></h2>
               <p class="about__lead">I have 5+&nbsp;years of experience in IT operations, support and security, especially with Microsoft&nbsp;365, Intune, Entra&nbsp;ID and Azure.</p>
@@ -271,14 +208,82 @@
             </figure>
           </section>
 
-          <section class="scene scene--how" id="how" data-from="3" data-to="3" data-pos="below" aria-labelledby="how-title">
-            <h2 class="scene__title" id="how-title">How I work<span class="dot">.</span></h2>
+          <!-- Home projects start -->
+          <section class="scene scene--projects" id="projects" data-from="2" data-to="2" data-pos="below" aria-labelledby="home-projects-title">
+            <header class="home-projects__header">
+              <h2 class="scene__title" id="home-projects-title">Projects<span class="dot">.</span></h2>
+              <a class="btn btn--outline" href="/en/projects/">All projects<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+              <button type="button" class="btn btn--outline project-loop-toggle" aria-controls="project-list" data-project-rotation data-pause="Pause project carousel" data-play="Play project carousel" hidden>Pause project carousel</button>
+            </header>
+            <div class="projects-grid projects-grid--carousel" id="project-list" data-project-loop>
+    <article class="project-card" aria-labelledby="title-polok" data-tilt>
+      <div class="project-card__image"><img src="/assets/img/projects/polok-home-en-720.webp" srcset="/assets/img/projects/polok-home-en-720.webp 720w, /assets/img/projects/polok-home-en-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" alt="The polok.no homepage in dark mode with the heading ‘An extra hand with your IT’." decoding="async" loading="lazy"></div>
+      <div class="project-card__body">
+        <p class="project-meta">Business website <span aria-hidden="true"></span> Live</p>
+        <h3 id="title-polok" class="project-card__title"><a href="/en/projects/polok/" aria-labelledby="view-polok title-polok">polok.no</a></h3>
+        <p class="project-card__text">My website for small businesses that need practical IT support.</p>
+        <ul class="project-tags"><li class="chip">HTML and CSS</li><li class="chip">Accessibility</li></ul>
+        <div class="project-card__actions">
+          <span class="project-card__view" id="view-polok">View project <span class="project-arrow" aria-hidden="true">→</span></span>
+          <a href="https://polok.no/en/" target="_blank" rel="noopener noreferrer">Open website<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="project-card" aria-labelledby="title-hearth" data-tilt>
+      <div class="project-card__image"><img src="/assets/img/projects/hearth-banner-720.webp" srcset="/assets/img/projects/hearth-banner-720.webp 720w, /assets/img/projects/hearth-banner-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="640" alt="Hearth shows a screensaver on the TV and music controls on the phone." decoding="async" loading="lazy"></div>
+      <div class="project-card__body">
+        <p class="project-meta">Desktop app <span aria-hidden="true"></span> Open source</p>
+        <h3 id="title-hearth" class="project-card__title"><a href="/en/projects/hearth/" aria-labelledby="view-hearth title-hearth">Hearth</a></h3>
+        <p class="project-card__text">Turn a TV into a shared media screen you can control from a phone on the same local network.</p>
+        <ul class="project-tags"><li class="chip">Media playback</li><li class="chip">Local network</li><li class="chip">macOS</li></ul>
+        <div class="project-card__actions">
+          <span class="project-card__view" id="view-hearth">View project <span class="project-arrow" aria-hidden="true">→</span></span>
+          <a href="https://github.com/jurekpolok/hearth" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </article>
+    </div>
+          </section>
+          <!-- Home projects end -->
+
+
+          <section class="scene scene--collab" id="collaborate" data-from="3" data-to="3" data-pos="below" aria-labelledby="collaborate-title">
+            <h2 class="scene__title" id="collaborate-title">Collaborate<span class="dot">.</span></h2>
             <ul class="how">
               <li class="how__cell how__cell--main" style="--i: 0" data-tilt>
-                <span class="how__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg></span>
                 <div class="how__body">
-                  <h3 class="how__title">Where you need a hand</h3>
-                  <p>I take on the work you don’t have the time or people for.</p>
+                  <h3 class="how__title">Let’s make something together.</h3>
+                  <ul class="collab__can">
+                    <li>
+                      <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span>
+                      <div>
+                        <h4 class="offer__title">Microsoft 365</h4>
+                        <p>Users, email, SharePoint and Teams.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                      <div>
+                        <h4 class="offer__title">Security</h4>
+                        <p>Two-factor, backup and phishing training.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
+                      <div>
+                        <h4 class="offer__title">IT support</h4>
+                        <p>Passwords, devices and networks.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="offer__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
+                      <div>
+                        <h4 class="offer__title">Advice and development</h4>
+                        <p>Honest advice, and apps when you need them.</p>
+                      </div>
+                    </li>
+                  </ul>
+                  <p class="collab__go"><a class="btn btn--go" href="#contact">Get in touch<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></p>
                 </div>
               </li>
               <li class="how__cell" style="--i: 1" data-tilt>
@@ -298,32 +303,29 @@
             </ul>
           </section>
 
-          <!-- Kontakt: the heading and its line, then the business card. -->
+          <!-- Contact: the heading and its line, then the business card. -->
           <section class="finale" id="contact" data-from="4" data-to="4" data-pos="below" aria-labelledby="contact-title">
             <div class="finale__head">
               <h2 class="scene__title" id="contact-title">Get in touch<span class="dot">!</span></h2>
-              <p class="finale__lead">Tell me what you need help with. If it’s something I can’t do, I’ll say so.</p>
+              <p class="finale__lead">Tell me what you want to build, or what isn’t working. If it’s something I can’t do, I’ll say so.</p>
             </div>
-            <!-- The card: ID-1 proportions, printed on ink, no portrait (About has that): the wordmark, the four services,
-                 the name, role and email. Each row falls into it from above, lowest first, and flies back up when you
-                 scroll away. The services repeat the page, so screen readers skip them. -->
+            <!-- The card: ID-1 proportions, printed on ink. Wordmark, portrait, name and email.
+                 Each row falls into it from above, lowest first, and flies back up when you scroll away. -->
             <div class="finale__place">
               <div class="bcard" data-tilt="5">
-                <svg class="bcard__mark bcard__row" style="--i: 6" viewBox="0 0 132 44" aria-hidden="true">
+                <svg class="bcard__mark bcard__row" style="--i: 3" viewBox="0 0 132 44" aria-hidden="true">
                   <text x="0" y="34" font-family="IBM Plex Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="500" font-size="38" letter-spacing="-1.4" fill="currentColor">polok<tspan class="wordmark__dot" dx="3">.</tspan></text>
                 </svg>
-                <ul class="bcard__services" aria-hidden="true">
-                  <li class="bcard__row" style="--i: 5"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span>Microsoft 365</li>
-                  <li class="bcard__row" style="--i: 4"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Security</li>
-                  <li class="bcard__row" style="--i: 3"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>IT support</li>
-                  <li class="bcard__row" style="--i: 2"><span class="bcard__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>Advice</li>
-                </ul>
+                <figure class="bcard__photo bcard__row" style="--i: 2">
+                  <img class="bcard__img bcard__img--light" src="../assets/img/jurek-card-light.webp?v=3" alt="" width="810" height="1015" decoding="async">
+                  <img class="bcard__img bcard__img--dark" src="../assets/img/jurek-card.webp" alt="" width="820" height="1015" decoding="async">
+                </figure>
                 <div class="bcard__who bcard__row" style="--i: 1">
                   <p class="bcard__name">Jurek Polok</p>
-                  <p class="bcard__role">Independent IT consultant</p>
+                  <p class="bcard__role">Apps, tools and IT</p>
                 </div>
                 <div class="bcard__reach bcard__row" style="--i: 0">
-                  <a class="email" href="mailto:jurek@polok.no">jurek@polok.no</a>
+                  <a class="email" href="mailto:jurek@polok.no">jurek@polok<span class="email__dot">.</span>no</a>
                   <button class="copy" type="button" hidden data-copy="jurek@polok.no" data-done="Copied" data-fail="Couldn’t copy" data-announce="Email address copied.">
                     <svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                     <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>

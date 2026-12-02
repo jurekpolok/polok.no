@@ -12,10 +12,9 @@
   ready.then(() => requestAnimationFrame(() => root.classList.add("is-ready")));
 
   /* 2. The steps. The site is one pinned screen, and each screen of scrolling is one step:
-        0 the landing, 1 the services, 2 how I work, 3 about, 4 Kontakt, the card.
-        Every part says which steps it is on show for (data-from, data-to). The step also sets the stop in the sidebar
-        and the services' mock-up, which arrives in a mess and sorts itself out (data-sorted); while the sentence is on
-        show its ending rolls through the services on its own. */
+        0 the landing, 1 about, 2 projects, 3 collaborate, 4 contact.
+        Every part says which steps it is on show for (data-from, data-to). The step also sets the stop in the sidebar.
+        While the landing sentence is on show, its ending rolls through what Jurek builds. */
   const story = document.querySelector(".story");
   const main = document.querySelector(".story__main");
   const marks = [...document.querySelectorAll(".story__mark")];
@@ -34,7 +33,7 @@
   let current = 0;
   let sorting = 0; // the timer that sorts the mock-up
   let ending = 0; // the ending of the sentence on show
-  let rolling = 0; // the timer that rolls the endings on the services page
+  let rolling = 0; // the timer that rolls the endings on the landing
   let rolled = 0; // the timer that puts the last ending back below, out of sight
 
   // The screen is pinned only when the steps are laid out (JavaScript on, and the screen tall enough).
@@ -54,9 +53,7 @@
     // Phones: the parts keep clear of the bar along the foot of the screen.
     const bar = sidebar && phone.matches ? sidebar.offsetHeight : 0;
     if (story) story.style.setProperty("--bar-h", `${bar}px`);
-    // The sentence and what stands under it sit a little above the middle of the screen: the lead and the button on
-    // the landing, then the services. The sentence is big on the landing and the size of the other headings from
-    // then on (0.64 of it, --scene-size in site.css), so each step is measured with the sentence at its own size.
+    // The landing title and its lead sit just above the middle of the screen. Only the landing has a larger title.
     if (main && wrap && title && intro) {
       const top = title.offsetTop;
       const now = title.offsetHeight;
@@ -64,7 +61,6 @@
       const under = (bottom) => bottom - top - now; // what stands under the sentence
       const dropFor = (height) => `${Math.max(0, Math.round((main.clientHeight - bar - height) * 0.44 - top))}px`;
       wrap.style.setProperty("--drop", dropFor(big + under(intro.offsetTop + intro.offsetHeight)));
-      wrap.style.setProperty("--drop-services", dropFor(big * 0.64 + under(Math.max(...services.map((el) => el.offsetTop + el.offsetHeight)))));
     }
   };
 
@@ -85,8 +81,7 @@
     }, 750);
   };
 
-  // While the sentence is on show (the landing and the services page) its ending rolls on to the next service every
-  // couple of seconds (not with reduced motion).
+  // While the landing sentence is on show, its ending rolls on every couple of seconds (not with reduced motion).
   const cycle = (on) => {
     clearInterval(rolling);
     rolling = 0;
@@ -153,6 +148,7 @@
     const mark = marks[step];
     if (!mark) return;
     window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+    show(step);
   };
 
   // The wheel moves one step at a time, and only after a real push: about 400px of wheel travel (four notches of a
@@ -198,10 +194,12 @@
   if (marks.length && parts.length) {
     // The reading line runs across the middle of the screen, and one step always covers it.
     const watcher = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) show(marks.indexOf(entry.target));
-        }
+      () => {
+        if (!pinned()) return;
+        // Read the current viewport because queued intersections can predate a fragment jump.
+        const firstMark = marks[0].getBoundingClientRect();
+        const step = Math.floor((window.innerHeight / 2 - firstMark.top) / firstMark.height);
+        if (step >= 0 && step < marks.length) show(step);
       },
       { rootMargin: "-50% 0px -49% 0px" }
     );
@@ -231,14 +229,22 @@
     });
   }
 
-  // Arriving with a part in the address (#kontakt): go to its step. Otherwise the landing's sentence starts rolling
-  // once the entrance is over.
-  ready.then(() => {
-    measure();
-    const step = stepOf(window.location.hash);
-    if (step > 0 && pinned()) goTo(step);
-    else if (pinned()) cycle(true);
-  });
+  // Follow a section in the address on arrival or when the fragment changes on the same page.
+  if (story) {
+    const followHash = () => {
+      const step = stepOf(window.location.hash);
+      if (step < 0 || !pinned()) return false;
+      goTo(step);
+      return true;
+    };
+    window.addEventListener("hashchange", followHash);
+    // The browser can perform its initial fragment jump after fonts and the first layout are ready.
+    window.addEventListener("load", () => requestAnimationFrame(followHash), { once: true });
+    ready.then(() => {
+      measure();
+      if (!followHash() && pinned()) cycle(true);
+    });
+  }
 
   if ("ResizeObserver" in window) {
     const resized = new ResizeObserver(measure);
@@ -374,4 +380,249 @@
       }, 2000);
     });
   });
+
+  /* 6. The homepage drifts continuously. The project index keeps its swipeable, snapping cards. */
+  const loop = document.querySelector("[data-project-loop]");
+  if (loop) {
+    const scene = loop.closest(".scene--projects");
+    const rotation = scene.querySelector("[data-project-rotation]");
+    const cards = [...loop.children];
+    const count = cards.length;
+    const duplicate = (card) => {
+      const copy = card.cloneNode(true);
+      copy.inert = true;
+      copy.setAttribute("aria-hidden", "true");
+      copy.removeAttribute("aria-labelledby");
+      copy.removeAttribute("data-tilt");
+      copy.querySelectorAll("[id], [aria-labelledby]").forEach((node) => {
+        node.removeAttribute("id");
+        node.removeAttribute("aria-labelledby");
+      });
+      return copy;
+    };
+    const rail = document.createElement("div");
+    rail.className = "project-loop__rail";
+    rail.append(...cards.map(duplicate), ...cards, ...cards.map(duplicate));
+    loop.append(rail);
+    loop.setAttribute("data-loop-ready", "");
+
+    let stride = 0;
+    let cycle = 0;
+    let firstCenter = 0;
+    let inset = 0;
+    let position = 0;
+    let velocity = 0;
+    let frame = 0;
+    let lastTime;
+    let gesture;
+    let suppressClick = false;
+    let inView = false;
+    let paused = false;
+    let pointerOver = false;
+
+    // The matching sets either side of the originals allow the rail to wrap without reaching a scroll edge.
+    const wrapPosition = (left) => cycle + ((left - cycle) % cycle + cycle) % cycle;
+
+    const alignOriginals = () => {
+      const center = (position + loop.clientWidth / 2 - firstCenter) / stride;
+      cards.forEach((card, i) => {
+        const slot = rail.children[i + count * Math.max(0, Math.min(2, Math.round((center - i) / count)))];
+        if (slot === card || card.contains(document.activeElement)) return;
+        const placeholder = document.createComment("");
+        card.before(placeholder);
+        slot.replaceWith(card);
+        placeholder.replaceWith(slot);
+      });
+    };
+
+    function render(left) {
+      if (!cycle) return;
+      position = wrapPosition(left);
+      alignOriginals();
+      rail.style.transform = `translate3d(${-position}px, 0, 0)`;
+    }
+
+    const canDrift = () => !calm.matches && !paused && !pointerOver && !gesture &&
+      !scene.contains(document.activeElement);
+
+    function drift(now) {
+      if (lastTime !== undefined) {
+        const seconds = Math.min(now - lastTime, 50) / 1000;
+        const speed = velocity || (canDrift() ? (phone.matches ? 9 : 12) : 0);
+        render(position + seconds * speed);
+        velocity *= Math.exp(-6 * seconds);
+        if (Math.abs(velocity) < 12) velocity = 0;
+      }
+      lastTime = now;
+      frame = 0;
+      refresh();
+    }
+
+    function refresh() {
+      const run = cycle > 0 && inView && !document.hidden && !gesture &&
+        (!pinned() || scene.dataset.pos === "current") && (velocity || canDrift());
+      if (run && !frame) frame = requestAnimationFrame(drift);
+      if (!run) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        lastTime = undefined;
+      }
+    }
+
+    const measureLoop = () => {
+      const before = cycle ? (position - cycle) / cycle : 0;
+      const style = getComputedStyle(rail);
+      const width = parseFloat(style.gridAutoColumns);
+      stride = width + parseFloat(style.columnGap);
+      cycle = count * stride;
+      inset = parseFloat(style.paddingLeft);
+      firstCenter = inset + width / 2;
+      render(cycle + before * cycle);
+      refresh();
+    };
+
+    loop.addEventListener("wheel", (event) => {
+      const delta = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+      if (event.ctrlKey || !delta || (!event.shiftKey && Math.abs(delta) <= Math.abs(event.deltaY))) return;
+      event.preventDefault();
+      event.stopPropagation();
+      velocity = 0;
+      refresh();
+      const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? loop.clientWidth : 1;
+      render(position + delta * scale);
+    }, { passive: false });
+
+    loop.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      if (event.pointerType === "mouse" && event.target.closest(".project-card__text, .project-meta, .project-tags")) return;
+      suppressClick = false;
+      velocity = 0;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, speed: 0, dragging: false };
+      refresh();
+    });
+    loop.addEventListener("pointermove", (event) => {
+      if (gesture?.id !== event.pointerId) return;
+      const delta = gesture.x - event.clientX;
+      if (!gesture.dragging) {
+        if (Math.abs(delta) < 6 || Math.abs(delta) <= Math.abs(gesture.y - event.clientY)) return;
+        gesture.dragging = true;
+        loop.setPointerCapture(event.pointerId);
+        loop.classList.add("is-dragging");
+        settle();
+      }
+      event.preventDefault();
+      render(position + delta);
+      const elapsed = Math.max(8, event.timeStamp - gesture.time);
+      gesture.speed = gesture.speed * 0.65 + delta * 350 / elapsed;
+      gesture.x = event.clientX;
+      gesture.time = event.timeStamp;
+    });
+    const endDrag = (event) => {
+      if (gesture?.id !== event.pointerId) return;
+      suppressClick = gesture.dragging;
+      if (event.type === "pointerup" && gesture.dragging && !calm.matches && event.timeStamp - gesture.time < 80) {
+        velocity = Math.max(-1200, Math.min(1200, gesture.speed));
+      }
+      gesture = null;
+      loop.classList.remove("is-dragging");
+      refresh();
+    };
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    loop.addEventListener("dragstart", (event) => event.preventDefault());
+    loop.addEventListener("click", (event) => {
+      if (suppressClick && event.detail) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      suppressClick = false;
+    }, true);
+
+    loop.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      pointerOver = true;
+      refresh();
+    });
+    loop.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      pointerOver = false;
+      refresh();
+    });
+    scene.addEventListener("focusin", (event) => {
+      velocity = 0;
+      refresh();
+      const card = event.target.closest(".project-card");
+      if (!card || !loop.contains(card) || gesture) return;
+      const bounds = card.getBoundingClientRect();
+      const viewport = loop.getBoundingClientRect();
+      if (bounds.left < viewport.left + inset || bounds.right > viewport.right - inset) {
+        // Keep a keyboard-focused card in its own set, even if it sits across the wrap.
+        position = Math.max(0, Math.min(rail.scrollWidth - loop.clientWidth,
+          position + (bounds.left + bounds.right - viewport.left - viewport.right) / 2));
+        rail.style.transform = `translate3d(${-position}px, 0, 0)`;
+      }
+    });
+    scene.addEventListener("focusout", () => requestAnimationFrame(refresh));
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("resize", measureLoop, { passive: true });
+    new MutationObserver(refresh).observe(scene, { attributes: true, attributeFilter: ["data-pos"] });
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      refresh();
+    }, { threshold: 0.15 }).observe(loop);
+
+    const updateRotation = () => {
+      rotation.hidden = calm.matches;
+      if (calm.matches) velocity = 0;
+      rotation.textContent = paused ? rotation.dataset.play : rotation.dataset.pause;
+      refresh();
+    };
+    rotation.addEventListener("click", () => {
+      paused = !paused;
+      updateRotation();
+    });
+    calm.addEventListener("change", updateRotation);
+    updateRotation();
+    measureLoop();
+  }
+
+  const track = document.querySelector(".projects-page .projects-grid--carousel");
+  if (track) {
+    const cards = [...track.children];
+    const controls = document.querySelector(".projects-controls");
+    const buttons = [...controls.querySelectorAll("[data-project-step]")];
+    const index = controls.querySelector("[data-project-index]");
+    const status = controls.querySelector("[data-project-status]");
+    const last = cards.length - 1;
+    let active = 0;
+    let stops = [];
+
+    const update = () => {
+      const closest = stops.reduce((nearest, stop, i) =>
+        Math.abs(track.scrollLeft - stop) < Math.abs(track.scrollLeft - stops[nearest]) ? i : nearest, 0);
+      if (closest === active) return;
+      active = closest;
+      index.textContent = active + 1;
+      status.textContent = `${status.dataset.prefix} ${active + 1} ${status.dataset.of} ${cards.length}`;
+      buttons[0].setAttribute("aria-disabled", String(active === 0));
+      buttons[1].setAttribute("aria-disabled", String(active === last));
+    };
+
+    const measureStops = () => {
+      if (!phone.matches) return;
+      const end = track.scrollWidth - track.clientWidth;
+      stops = cards.map((card, i) => i === last ? end : card.offsetLeft - cards[0].offsetLeft);
+      update();
+    };
+
+    track.addEventListener("scroll", update, { passive: true });
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      const next = active + Number(button.dataset.projectStep);
+      track.scrollTo({ left: stops[next], behavior: calm.matches ? "instant" : "smooth" });
+    }));
+    window.addEventListener("resize", measureStops, { passive: true });
+    controls.hidden = false;
+    measureStops();
+  }
 })();

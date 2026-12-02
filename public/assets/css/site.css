@@ -148,6 +148,7 @@ html {
 }
 
 body {
+  isolation: isolate;
   margin: 0;
   background: var(--bg);
   color: var(--text-2);
@@ -317,7 +318,8 @@ svg {
   bottom: 2px;
 }
 
-.nav a:hover::after {
+.nav a:hover::after,
+.nav a[aria-current]::after {
   transform: scaleX(1);
 }
 
@@ -510,7 +512,18 @@ svg {
   transform: translate(2px, -2px);
 }
 
-/* site: the landing's one button, big enough to be the obvious next step. */
+.btn--outline {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn--outline:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+/* site: the landing actions. */
 .btn--go {
   gap: 16px;
   padding: 22px 32px;
@@ -537,7 +550,7 @@ svg {
 .story {
   --title-size: clamp(34px, min((min(100vw, var(--max-w)) - 2 * var(--gutter)) * 0.113, 10svh), 96px);
   --scene-size: calc(var(--title-size) * 0.64);
-  --top-pad: clamp(12px, 4svh, 48px);
+  --top-pad: clamp(8px, (100svh - 565px) * 0.14, 96px);
   position: relative;
 }
 
@@ -576,6 +589,10 @@ svg {
   display: block;
 }
 
+.story__title .line + .line {
+  margin-top: 0.12em;
+}
+
 /* The ending of the sentence: every variant sits in one grid cell and rolls in or out. */
 .phrase {
   display: grid;
@@ -610,7 +627,10 @@ svg {
 }
 
 .panel__go {
-  margin-top: clamp(24px, 4.6svh, 52px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0;
 }
 
 /* ---------- The services: the part under the sentence. Without JavaScript every part is simply listed. ---------- */
@@ -618,7 +638,7 @@ svg {
 .panel {
   display: grid;
   gap: clamp(56px, 8vw, 96px);
-  margin-top: clamp(20px, 3.6svh, 44px);
+  margin-top: clamp(28px, 3.4svh, 40px);
 }
 
 .panel__item {
@@ -747,7 +767,7 @@ svg {
   height: clamp(220px, 36svh, 380px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: linear-gradient(var(--surface), var(--surface)) var(--bg);
   container-type: size;
 }
 
@@ -1032,13 +1052,13 @@ svg {
   padding: clamp(18px, min(2.4vw, 3.6svh), 36px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: linear-gradient(var(--surface), var(--surface)) var(--bg);
 }
 
 .how__cell--main {
   grid-row: 1 / span 2;
   border-color: transparent;
-  background: var(--tile-bg);
+  background: linear-gradient(var(--tile-bg), var(--tile-bg)) var(--bg);
   color: var(--text);
 }
 
@@ -1103,6 +1123,77 @@ svg {
   color: var(--text);
   font-size: clamp(17px, min(1.7vw, 3svh), 23px);
   line-height: 1.4;
+}
+
+/* Samarbeid: the brass cell is the invitation and the four things I can do. The two beside it say how I work.
+   The title stays at the top, the four points sit in the middle, and the button rests at the bottom left. */
+.scene--collab .how__cell--main .how__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 0;
+}
+
+.scene--collab .how__cell--main .how__title {
+  font-size: clamp(22px, min(2.2vw, 3.6svh), 34px);
+  line-height: 1.15;
+}
+
+.scene--collab .how__cell--main .how__body > p:not(.collab__start):not(.collab__go) {
+  max-width: 48ch;
+  font-size: clamp(15px, min(1.35vw, 2.4svh), 18px);
+}
+
+.collab__can {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4svh, 28px) clamp(20px, 2.4vw, 40px);
+  align-content: center;
+  width: min(100%, 34rem);
+  margin: auto;
+}
+
+.collab__can li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.collab__can .offer__icon {
+  width: clamp(32px, 4.4svh, 40px);
+  height: clamp(32px, 4.4svh, 40px);
+}
+
+.collab__can .offer__title {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+  font-size: clamp(15px, min(1.25vw, 2.2svh), 17px);
+}
+
+.scene--collab .how__cell--main .collab__can p {
+  max-width: none;
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: clamp(13px, min(1.05vw, 1.9svh), 15px);
+  line-height: 1.4;
+}
+
+.scene--collab .how__cell--main .collab__start {
+  max-width: 48ch;
+  margin-top: clamp(14px, 2.2svh, 20px);
+  color: var(--text-2);
+  font-size: clamp(14px, min(1.15vw, 2.1svh), 16px);
+  line-height: 1.45;
+}
+
+.collab__go {
+  margin-top: clamp(16px, 2.4svh, 24px);
+}
+
+.collab__go .btn {
+  min-height: 44px;
 }
 
 /* About: the words on the left, the portrait on the right, rising from the foot of the screen. */
@@ -1271,10 +1362,11 @@ a.chip:hover {
   transform-origin: 50% 100%;
 }
 
-/* The shine under the pointer, on the cells, the mock-up window and the card. site.js moves it and fades it in. */
+/* The shine under the pointer. site.js moves it and fades it in. */
 .how__cell::after,
 .mock::after,
-.bcard::after {
+.bcard::after,
+.project-card::after {
   content: "";
   position: absolute;
   inset: -1px;
@@ -1318,33 +1410,39 @@ a.chip:hover {
 }
 
 /* The card: ID-1 proportions (85.6 x 54 mm), printed on ink, the size of a card in the hand rather than a page. The
-   wordmark and the four services at the top, the name and the email at the foot. Its type is measured in the card's
+   wordmark and the portrait at the top, the name and the email at the foot. Its type is measured in the card's
    own width, so it reads the same at every size. */
 .bcard {
   --card-w: min(100cqw, 640px);
-  --text: var(--ink-paper);
-  --text-2: var(--ink-paper-2);
-  --text-3: var(--ink-5);
-  --line: rgba(244, 241, 232, 0.2);
-  --accent: var(--brass);
-  --focus: var(--brass);
-  --glare: rgba(244, 241, 232, 0.14);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
   position: relative;
   isolation: isolate;
   display: grid;
   flex: none;
   grid-template-areas:
-    "mark services"
-    "who services"
-    "reach reach";
-  grid-template-columns: minmax(0, 1fr) auto;
+    "mark"
+    "who"
+    "reach";
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  column-gap: calc(var(--card-w) * 0.06);
   width: var(--card-w);
   aspect-ratio: 1.586;
   padding: calc(var(--card-w) * 0.07);
+  padding-right: calc(var(--card-w) * 0.4);
   border-radius: var(--radius);
   color: var(--text-2);
+  --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 404' preserveAspectRatio='none'%3E%3Cfilter id='e' x='-6%25' y='-6%25' width='112%25' height='112%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.045' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='4'/%3E%3C/filter%3E%3Crect x='4' y='4' width='632' height='396' rx='10' fill='%23fff' filter='url(%23e)'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--worn);
+  mask-image: var(--worn);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  box-shadow: none;
+  filter:
+    drop-shadow(0 1px 1px rgba(26, 46, 42, 0.22))
+    drop-shadow(0 14px 22px rgba(26, 46, 42, 0.16))
+    drop-shadow(0 32px 48px rgba(26, 46, 42, 0.14));
   container-type: inline-size;
 }
 
@@ -1356,8 +1454,74 @@ a.chip:hover {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--card-bg);
-  box-shadow: inset 0 0 0 1px rgba(244, 241, 232, 0.07), var(--card-shadow);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(130% 90% at 0% 0%, transparent 50%, rgba(110, 82, 40, 0.09) 100%),
+    radial-gradient(70% 80% at 100% 110%, rgba(90, 68, 32, 0.07), transparent 62%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.45), transparent 40%, rgba(26, 46, 42, 0.05)),
+    var(--grain);
+  background-size: auto, auto, auto, 140px 140px;
+  background-blend-mode: normal, normal, normal, multiply;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(26, 46, 42, 0.08), inset 0 0 28px rgba(110, 82, 40, 0.06), inset 0 0 0 1px var(--paper-edge);
+}
+
+/* The light portrait is printed on paper. On ink, the card darkens with the page and the cut-out portrait takes its place. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bcard {
+    box-shadow: none;
+    filter:
+      drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45))
+      drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35))
+      drop-shadow(0 36px 50px rgba(0, 0, 0, 0.28));
+  }
+
+  :root:not([data-theme="light"]) .bcard::before {
+    background-color: var(--card-bg);
+    background-image:
+      radial-gradient(130% 90% at 0% 0%, transparent 48%, rgba(0, 0, 0, 0.28) 100%),
+      radial-gradient(70% 80% at 100% 110%, rgba(0, 0, 0, 0.22), transparent 64%),
+      linear-gradient(165deg, rgba(244, 241, 232, 0.08), transparent 38%, rgba(0, 0, 0, 0.22)),
+      var(--grain);
+    background-size: auto, auto, auto, 140px 140px;
+    background-blend-mode: normal, normal, normal, overlay;
+    box-shadow: inset 0 1px 0 rgba(244, 241, 232, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.35), inset 0 0 28px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(244, 241, 232, 0.07);
+  }
+}
+
+:root[data-theme="dark"] .bcard {
+  box-shadow: none;
+  filter:
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35))
+    drop-shadow(0 36px 50px rgba(0, 0, 0, 0.28));
+}
+
+:root[data-theme="dark"] .bcard::before {
+  background-color: var(--card-bg);
+  background-image:
+    radial-gradient(130% 90% at 0% 0%, transparent 48%, rgba(0, 0, 0, 0.28) 100%),
+    radial-gradient(70% 80% at 100% 110%, rgba(0, 0, 0, 0.22), transparent 64%),
+    linear-gradient(165deg, rgba(244, 241, 232, 0.08), transparent 38%, rgba(0, 0, 0, 0.22)),
+    var(--grain);
+  background-size: auto, auto, auto, 140px 140px;
+  background-blend-mode: normal, normal, normal, overlay;
+  box-shadow: inset 0 1px 0 rgba(244, 241, 232, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.35), inset 0 0 28px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(244, 241, 232, 0.07);
+}
+
+:root[data-theme="light"] .bcard {
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .bcard::before {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(130% 90% at 0% 0%, transparent 50%, rgba(110, 82, 40, 0.09) 100%),
+    radial-gradient(70% 80% at 100% 110%, rgba(90, 68, 32, 0.07), transparent 62%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.45), transparent 40%, rgba(26, 46, 42, 0.05)),
+    var(--grain);
+  background-size: auto, auto, auto, 140px 140px;
+  background-blend-mode: normal, normal, normal, multiply;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(26, 46, 42, 0.08), inset 0 0 28px rgba(110, 82, 40, 0.06), inset 0 0 0 1px var(--paper-edge);
 }
 
 .bcard__row {
@@ -1377,13 +1541,54 @@ a.chip:hover {
   fill: var(--accent);
 }
 
-/* The four services, as headings with their icons on brass tiles, two by two. */
-.bcard__services {
-  grid-area: services;
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: clamp(12px, 3.6cqw, 20px) clamp(14px, 4.4cqw, 24px);
-  align-self: start;
+/* The portrait stands on the right and meets the card at its foot, the same way it meets the page in About. */
+.bcard__photo {
+  position: absolute;
+  z-index: 0;
+  top: 2%;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  margin: 0;
+  pointer-events: none;
+}
+
+.bcard__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.bcard__img--dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bcard__img--light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .bcard__img--dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .bcard__img--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .bcard__img--dark {
+  display: block;
+}
+
+:root[data-theme="light"] .bcard__img--light {
+  display: block;
+}
+
+:root[data-theme="light"] .bcard__img--dark {
+  display: none;
 }
 
 .bcard__services li {
@@ -1420,7 +1625,7 @@ a.chip:hover {
 
 .bcard__name {
   color: var(--text);
-  font-size: clamp(22px, 5cqw, 32px);
+  font-size: clamp(28px, 6.6cqw, 44px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
@@ -1428,7 +1633,7 @@ a.chip:hover {
 
 .bcard__role {
   margin-top: clamp(4px, 1cqw, 6px);
-  font-size: clamp(13px, 2.3cqw, 15px);
+  font-size: clamp(16px, 3.1cqw, 20px);
   line-height: 1.35;
 }
 
@@ -1440,7 +1645,11 @@ a.chip:hover {
   gap: 8px 16px;
   margin-top: clamp(14px, 3.4cqw, 24px);
   padding-top: clamp(14px, 3.4cqw, 24px);
-  border-top: 1px solid var(--line);
+  border-top: 0;
+  background-image: linear-gradient(var(--line), var(--line));
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: min(14rem, 62%) 1px;
 }
 
 /* The whole card is the email link: the address's underline pseudo-element spreads over the card (the link is static, so
@@ -1451,13 +1660,18 @@ a.chip:hover {
 
 .bcard .email {
   position: static;
-  font-size: clamp(16px, 3cqw, 20px);
+  color: var(--text);
+  font-size: clamp(17px, 3.2cqw, 22px);
   letter-spacing: -0.02em;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.16em;
   transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.bcard .email__dot {
+  color: var(--accent);
 }
 
 /* Every row is positioned (it stands over the card's face); this one must not be, or it would hold the link's spread. */
@@ -1663,8 +1877,8 @@ a.chip:hover {
 
 @media (min-width: 900px) and (min-height: 521px), (max-width: 899px) and (min-height: 641px) {
   .js .story {
-    height: 500vh;
-    height: 500svh;
+    height: 600vh;
+    height: 600svh;
   }
 
   .js .story__mark {
@@ -1717,11 +1931,7 @@ a.chip:hover {
     align-self: start;
   }
 
-  /* The sentence and what stands under it sit a little above the middle of the screen; site.js measures how far down. */
-  .js .story__wrap {
-    translate: 0 var(--drop-services, 0px);
-  }
-
+  /* Only the landing has a separately centered title. */
   .js .story[data-step="0"] .story__wrap {
     translate: 0 var(--drop, 0px);
   }
@@ -1794,7 +2004,8 @@ a.chip:hover {
   }
 
   /* What each part does while it waits: the cells and tags wait below, and the portraits wait under their own foot. */
-  .js .scene--how:not([data-pos="current"]) .how__cell {
+  .js .scene--how:not([data-pos="current"]) .how__cell,
+  .js .scene--collab:not([data-pos="current"]) .how__cell {
     opacity: 0;
     translate: 0 24px;
   }
@@ -1812,29 +2023,16 @@ a.chip:hover {
     scale: 1.04;
   }
 
-  /* The card: before its step it is not there yet, and everything it holds waits above the screen. */
-  .js .finale:not([data-pos="current"]) .bcard::before {
+  /* The card arrives as one piece. Its face and its contents stay together. */
+  .js .finale:not([data-pos="current"]) .bcard {
     opacity: 0;
-    scale: 0.97;
+    translate: 0 24px;
+    transform: perspective(1400px) rotateX(14deg);
   }
 
-  .js .finale:not([data-pos="current"]) .bcard__row {
-    translate: 0 -100vh;
-    translate: 0 -100svh;
-  }
-
-  /* The email and its button are the card's only controls. They drop a short way only, so tabbing to them never
-     has to scroll the page up to find them. */
-  .js .finale:not([data-pos="current"]) .bcard__reach {
-    opacity: 0;
-    translate: 0 -40px;
-  }
-
-  /* How I work and the card sit a little above the middle of the height, like the sentence: about a quarter of the room
-     above them, three quarters below. (About does the same, further down.) */
   .js .scene--how {
     display: grid;
-    grid-template-rows: minmax(0, 0.24fr) auto auto minmax(0, 0.76fr);
+    grid-template-rows: 0 auto auto minmax(0, 1fr);
   }
 
   .js .scene--how .scene__title {
@@ -1850,7 +2048,7 @@ a.chip:hover {
     --place-m: clamp(12px, 2.4svh, 32px);
     --place-h: calc(640px / 1.586 + 2 * var(--place-m));
     display: grid;
-    grid-template-rows: minmax(0, 0.24fr) auto minmax(0, var(--place-h)) minmax(0, 0.76fr) auto;
+    grid-template-rows: 0 auto minmax(0, var(--place-h)) minmax(0, 1fr) auto;
   }
 
   .js .finale__head {
@@ -1904,20 +2102,31 @@ a.chip:hover {
     min-height: 0;
   }
 
-  /* About: a quarter of the room above, three quarters below; the words and the portrait share one line through it, the
-     face level with the greeting. */
+  /* Same top inset as the other steps, and a clear gap above the foot of the screen. */
+  .js .scene--collab {
+    align-self: start;
+    height: auto;
+    max-height: 100%;
+    padding-bottom: clamp(28px, 5svh, 64px);
+  }
+
+  .js .scene--collab .how {
+    height: auto;
+    max-height: none;
+    grid-template-rows: auto auto;
+  }
+
   .js .scene--about {
-    grid-template-rows: minmax(0, 0.24fr) auto minmax(0, 0.76fr);
-    align-items: center;
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .js .about__text,
   .js .about__photo {
-    grid-row: 2;
-    align-self: center;
+    grid-row: 1;
   }
 
   .js .about__photo {
+    align-self: center;
     margin-top: 6svh;
   }
 
@@ -1927,6 +2136,118 @@ a.chip:hover {
 
   .js .bcard {
     --card-w: min(100cqw, 100cqh * 1.586, 640px);
+  }
+}
+
+/* A short pinned desktop, and every pinned phone: the four capabilities keep their titles.
+   The lines under them stay for screen readers, so the invitation and the two ways of working fit the screen. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 760px) {
+  .js .collab__can p,
+  .js .scene--collab .collab__start {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .js .collab__can {
+    gap: 8px 14px;
+  }
+}
+
+/* Pinned phones: one full-width row per point, so Norwegian titles are not squeezed into a half column,
+   and the two notes under the card stay whole above the tab bar. */
+@media (max-width: 899px) and (min-height: 641px) {
+  .js .scene--collab .how {
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .js .scene--collab .how__cell--main {
+    flex-direction: column;
+    padding: 14px 16px 16px;
+  }
+
+  .js .scene--collab .how__cell--main .how__title {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .js .scene--collab .collab__can {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .js .scene--collab .collab__can li {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .js .scene--collab .collab__can .offer__icon {
+    width: 28px;
+    height: 28px;
+    margin-top: 1px;
+    border-radius: 8px;
+  }
+
+  .js .scene--collab .collab__can .offer__title {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .js .scene--collab .how__cell--main .collab__can p {
+    margin-top: 1px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .js .scene--collab .collab__go {
+    margin-top: 14px;
+  }
+
+  .js .scene--collab .how__cell:not(.how__cell--main) {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .js .scene--collab .how__cell:not(.how__cell--main) .how__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .js .scene--collab .how__cell:not(.how__cell--main) .how__title {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .js .scene--collab .how__cell:not(.how__cell--main) .how__body p {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}
+
+/* A laptop-height window: the invitation sits a little tighter so the card's foot stays on screen. */
+@media (min-width: 900px) and (min-height: 761px) and (max-height: 980px) {
+  .js .scene--collab .how__cell {
+    padding: clamp(16px, 2.2svh, 26px);
+  }
+
+  .js .scene--collab .how__cell--main .how__body > p:not(.collab__start):not(.collab__go) {
+    font-size: 15.5px;
+  }
+
+  .js .collab__can {
+    gap: 12px 20px;
+  }
+
+  .js .scene--collab .collab__go {
+    margin-top: 16px;
   }
 }
 
@@ -1953,11 +2274,6 @@ a.chip:hover {
 
   .js .mock {
     height: clamp(200px, 40svh, 260px);
-  }
-
-  .js .scene--about .scene__title,
-  .js .finale__head .scene__title {
-    font-size: calc(var(--scene-size) * 0.84);
   }
 
   .js .finale__lead {
@@ -1997,7 +2313,11 @@ a.chip:hover {
     --header-h: 64px;
   }
 
-  .nav {
+  .story .header__inner {
+    gap: 8px;
+  }
+
+  .story .nav a:not(.nav__projects) {
     display: none;
   }
 
@@ -2006,10 +2326,50 @@ a.chip:hover {
     margin-left: auto;
   }
 
+  .story .header__tools {
+    margin-left: 0;
+  }
+
+  .story .nav__projects {
+    display: none;
+  }
+
+  .story__title {
+    text-align: center;
+  }
+
+  .panel__go {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
   .panel__go .btn {
     justify-content: center;
     width: 100%;
-    max-width: 440px;
+    min-width: 0;
+    min-height: 52px;
+    gap: 6px;
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  .scene--collab .collab__go .btn {
+    gap: 6px;
+    min-height: 0;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .scene--collab .collab__go .btn .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .panel__go .icon {
+    width: 16px;
+    height: 16px;
   }
 
   .panel__icon {
@@ -2200,18 +2560,34 @@ a.chip:hover {
     mask-image: none;
   }
 
-  /* The card on a phone: as wide as the screen and as tall as what it holds; the wordmark, the four services two by
-     two, then the name and the email. */
+  /* The card on a phone: as wide as the screen and as tall as what it holds; the portrait stays on the right. */
   .bcard {
     --card-w: min(100cqw, 400px);
     grid-template-areas:
       "mark"
-      "services"
       "who"
       "reach";
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     padding: calc(var(--card-w) * 0.075);
+    padding-right: calc(var(--card-w) * 0.34);
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: hidden;
+    filter: drop-shadow(0 10px 18px rgba(26, 46, 42, 0.16));
+  }
+
+  .bcard__photo {
+    top: 10%;
+    width: 36%;
+  }
+
+  .bcard .email {
+    font-size: clamp(13px, 3.8cqw, 16px);
+  }
+
+  .bcard__reach {
+    flex-wrap: nowrap;
   }
 
   .bcard__mark {
@@ -2240,12 +2616,12 @@ a.chip:hover {
   }
 
   .bcard__name {
-    font-size: clamp(20px, 7.6cqw, 30px);
+    font-size: clamp(24px, 8cqw, 34px);
   }
 
   .bcard__role {
     margin-top: clamp(3px, 1.2cqw, 6px);
-    font-size: clamp(13px, 3.9cqw, 16px);
+    font-size: clamp(15px, 4.4cqw, 18px);
   }
 
   .bcard__reach {
@@ -2367,8 +2743,8 @@ a.chip:hover {
 
   /* A tab bar: every stop its icon with its name under it, sharing the width. */
   .js .sidebar__stops {
-    flex-direction: row;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2px;
     width: 100%;
   }
@@ -2377,16 +2753,21 @@ a.chip:hover {
     flex-direction: column;
     gap: 3px;
     min-width: 0;
-    min-height: 0;
-    padding: 5px 7px;
+    min-height: 44px;
+    padding: 5px 2px;
     border-radius: 10px;
     font-size: 12px;
     line-height: 1.15;
+    text-align: center;
   }
 
   .js .sidebar__stop .icon {
     width: 20px;
     height: 20px;
+  }
+
+  .js .sidebar__name {
+    white-space: normal;
   }
 
   .js .sidebar__name > span {
@@ -2403,7 +2784,39 @@ a.chip:hover {
     align-content: start;
   }
 
-  /* Kontakt: the heading and the card sit together in the middle of the room, and the foot line stands over the bar. */
+  .js .scene--about .scene__title {
+    align-self: start;
+  }
+
+  /* The landing title sits at three fifths of the way up the screen. The two actions sit on the thumb. */
+  .js .story__wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    height: 100%;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .js .story[data-step="0"] .story__wrap {
+    translate: none;
+  }
+
+  .js .story__wrap .story__title {
+    position: absolute;
+    right: 0;
+    left: 0;
+    top: calc(40vh - var(--header-h));
+    margin-top: 0;
+    translate: 0 -50%;
+  }
+
+  .js .story__wrap .panel {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  /* The card, with its heading, sits in the middle. The footer stays on the foot. */
   .js .finale {
     grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) auto;
   }
@@ -2482,26 +2895,37 @@ a.chip:hover {
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .js [data-tilt] {
-    transform: perspective(1000px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
-    transition: transform 700ms var(--ease-out), box-shadow 400ms var(--ease-out);
+    transform: translateY(var(--tilt-lift, 0px)) perspective(1000px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+    transition: transform 700ms var(--ease-out), box-shadow 400ms var(--ease-out), border-color 230ms var(--ease);
   }
 
   .js .bcard[data-tilt] {
+    transform-origin: 50% 100%;
     transform: perspective(1600px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 640ms var(--ease-out), translate 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js .bcard.is-tilting {
+    transition: transform 160ms var(--ease-out), opacity 640ms var(--ease-out), translate 900ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* While the pointer moves the card follows it closely; on leaving it settles back slowly. */
   .js [data-tilt].is-tilting {
-    transition: transform 160ms var(--ease-out), box-shadow 400ms var(--ease-out);
+    transition: transform 160ms var(--ease-out), box-shadow 400ms var(--ease-out), border-color 230ms var(--ease);
   }
 
   .js .how__cell.is-tilting,
-  .js .mock.is-tilting {
+  .js .mock.is-tilting,
+  .js .project-card.is-tilting {
     box-shadow: var(--lift-shadow);
   }
 
   .js [data-tilt].is-tilting::after {
     opacity: 1;
+  }
+
+  .js .bcard.is-tilting::after {
+    opacity: 0.28;
   }
 }
 
@@ -2644,7 +3068,8 @@ a.chip:hover {
     transition: opacity 200ms var(--ease), transform 300ms var(--ease);
   }
 
-  .js .scene--how:not([data-pos="current"]) .how__cell {
+  .js .scene--how:not([data-pos="current"]) .how__cell,
+  .js .scene--collab:not([data-pos="current"]) .how__cell {
     transition: opacity 200ms var(--ease), translate 300ms var(--ease), transform 700ms var(--ease-out), box-shadow 400ms var(--ease-out);
   }
 
@@ -2658,30 +3083,16 @@ a.chip:hover {
     transition: opacity 500ms var(--ease-out) var(--after), clip-path 1100ms var(--ease-out) var(--after), translate 1100ms var(--ease-out) var(--after), scale 1100ms var(--ease-out) var(--after);
   }
 
-  /* The card forms, then everything it holds falls into it from above, lowest first. Scrolling back up sends it all
-     up again, top first, and the card goes after it. */
-  .js .bcard::before {
-    transition: opacity 300ms var(--ease) 280ms, scale 400ms var(--ease) 280ms;
+  /* The whole card is set down onto the page, hinge at its foot, instead of its rows falling in one by one. */
+  .js .bcard {
+    transform-origin: 50% 100%;
+    transition: opacity 640ms var(--ease-out), translate 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .js .finale[data-pos="current"] .bcard::before {
-    transition: opacity 420ms var(--ease-out) 120ms, scale 600ms var(--ease-out) 120ms;
-  }
-
-  .js .bcard__row {
-    transition: translate 420ms cubic-bezier(0.55, 0, 0.8, 0.2) calc((6 - var(--i, 0)) * 30ms);
-  }
-
-  .js .finale[data-pos="current"] .bcard__row {
-    transition: translate 860ms cubic-bezier(0.2, 0.75, 0.25, 1) calc(var(--i, 0) * 75ms + 200ms);
-  }
-
-  .js .bcard__reach.bcard__row {
-    transition: translate 300ms var(--ease), opacity 200ms var(--ease);
-  }
-
-  .js .finale[data-pos="current"] .bcard__reach.bcard__row {
-    transition: translate 700ms cubic-bezier(0.2, 0.75, 0.25, 1) 280ms, opacity 420ms var(--ease-out) 280ms;
+  .js .finale:not([data-pos="current"]) .bcard {
+    opacity: 0;
+    translate: 0 24px;
+    transform: perspective(1400px) rotateX(14deg);
   }
 }
 
@@ -2706,5 +3117,643 @@ a.chip:hover {
   .bcard::before,
   .bcard__row {
     transition: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .story .header__inner {
+    gap: 6px;
+  }
+
+  .story .brand {
+    margin-right: -14px;
+  }
+
+  .story .nav__projects {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Projects ---------- */
+
+.scene--projects {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(12px, 2.7svh, 24px);
+}
+
+.home-projects__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.scene--projects .project-card__image {
+  max-height: 31svh;
+}
+
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 590px) {
+  .js .scene--projects {
+    gap: 10px;
+  }
+}
+
+@media (max-height: 760px), (max-width: 899px) {
+  .scene--projects .project-card__image {
+    height: clamp(96px, 19svh, 210px);
+    aspect-ratio: auto;
+    padding: 12px;
+  }
+
+  .scene--projects .project-card__body {
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .scene--projects .project-card__title {
+    font-size: clamp(22px, 2.6vw, 30px);
+  }
+
+  .scene--projects .project-card__text {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .scene--projects .project-meta,
+  .scene--projects .project-card__role {
+    font-size: 13px;
+  }
+
+  .scene--projects .project-tags {
+    gap: 4px 6px;
+  }
+
+  .scene--projects .project-tags .chip {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .scene--projects .project-card__actions {
+    gap: 0 8px;
+    padding-top: 0;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 479px) {
+  .home-projects__header .btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+.projects-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.projects-header .nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.projects-header .nav a[aria-current] {
+  color: var(--accent-text);
+}
+
+.projects-page {
+  padding-block: clamp(36px, 5vw, 68px) clamp(64px, 10vw, 120px);
+}
+
+.projects-intro {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(28px, 4.5vw, 48px);
+}
+
+.projects-intro h1 {
+  font-size: clamp(38px, 6.5vw, 72px);
+  text-wrap: balance;
+}
+
+.projects-intro h1 span {
+  color: var(--accent-text);
+}
+
+.projects-intro > p:not(.project-meta) {
+  max-width: 58ch;
+  font-size: clamp(18px, 2vw, 22px);
+  text-wrap: pretty;
+}
+
+.projects-grid,
+.project-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, var(--gap));
+}
+
+.projects-controls {
+  display: none;
+}
+
+.project-card {
+  --project-transition: 230ms var(--ease);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(var(--surface), var(--surface)) var(--bg);
+}
+
+.project-card:focus-within {
+  border-color: var(--accent);
+}
+
+.project-card__image,
+.project-figure__frame {
+  --project-preview: color-mix(in srgb, var(--ink) 14%, var(--surface));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(16px, 3vw, 32px);
+  background: linear-gradient(var(--project-preview), var(--project-preview)) var(--bg);
+}
+
+.project-card__image {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1.6;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+.project-card img,
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: var(--lift-shadow);
+}
+
+.project-card img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.project-meta span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.project-card__title {
+  font-size: clamp(25px, 3vw, 32px);
+}
+
+.project-card__title a {
+  text-decoration: none;
+}
+
+.project-card__title a::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--radius);
+  content: "";
+}
+
+.project-card__title a:focus-visible {
+  outline: none;
+}
+
+.project-card__title a:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Keep copy selectable and independent links above the stretched title link. */
+.project-card__body > :is(.project-meta, .project-card__text, .project-card__role, .project-tags),
+.project-card__actions a {
+  position: relative;
+  z-index: 2;
+}
+
+.project-card__role {
+  font-size: 14px;
+}
+
+.project-card__role strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.project-tags,
+.project-links,
+.project-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.project-card__actions {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.project-card__view,
+.project-card__actions a,
+.project-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.project-card__actions a,
+.project-back {
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.project-card__actions a .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.project-card__actions a:hover,
+.project-back:hover {
+  text-decoration-color: currentColor;
+}
+
+.project-arrow {
+  color: var(--accent-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    border-color: var(--accent);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transform: translateY(var(--tilt-lift, 0px));
+    transition: transform var(--project-transition), border-color var(--project-transition);
+  }
+
+  .project-card img,
+  .project-arrow {
+    transition: transform var(--project-transition);
+  }
+
+  .project-card:hover {
+    --tilt-lift: -4px;
+  }
+
+  .project-card:hover img {
+    transform: scale(1.02);
+  }
+
+  .project-card:hover .project-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.projects-page--detail {
+  padding-top: clamp(24px, 4vw, 46px);
+}
+
+.project-back {
+  margin-bottom: clamp(18px, 3vw, 32px);
+}
+
+.project-links {
+  margin-top: 4px;
+}
+
+.project-figure__frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.project-figure figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin: clamp(28px, 4vw, 48px) 0;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+
+.project-facts dt {
+  margin-bottom: 2px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.project-facts dd {
+  margin: 0;
+}
+
+.project-story {
+  row-gap: clamp(22px, 4vw, 44px);
+}
+
+.project-story h2 {
+  margin-bottom: 12px;
+  font-size: clamp(21px, 2.4vw, 28px);
+}
+
+.project-story p {
+  max-width: 57ch;
+}
+
+.project-gallery {
+  display: grid;
+  gap: clamp(18px, 3vw, 32px);
+}
+
+.project-gallery .project-figure:not(.project-figure--supporting) {
+  grid-column: 1 / -1;
+}
+
+.project-figure--supporting .project-figure__frame {
+  padding: clamp(10px, 2vw, 20px);
+}
+
+.project-story section {
+  padding: clamp(14px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(var(--surface), var(--surface)) var(--bg);
+}
+
+@media (min-width: 900px) {
+  .project-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-gallery .project-figure:first-child:nth-last-child(2) {
+    grid-column: auto;
+  }
+
+  .project-gallery:has(> :first-child:nth-last-child(2)) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 899px) {
+  .projects-header .header__inner {
+    height: auto;
+    min-height: var(--header-h);
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding-top: 8px;
+  }
+
+  .projects-header .nav {
+    order: 1;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0 clamp(12px, 3vw, 28px);
+    margin: 0;
+  }
+
+  .projects-header .nav a {
+    font-size: 14px;
+  }
+
+  .projects-grid,
+  .project-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-grid--carousel {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 12px;
+    margin-inline: 0;
+    padding: 5px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .projects-grid--carousel .project-card {
+    scroll-snap-align: start;
+  }
+
+  .projects-grid--carousel .project-card:last-child {
+    scroll-snap-align: end;
+  }
+
+  .projects-controls:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    color: var(--text-2);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .projects-controls .btn {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .projects-controls .btn .icon {
+    transform: none;
+  }
+
+  .projects-controls [aria-disabled="true"] {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--text-2);
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+  }
+}
+
+.scene--projects .projects-grid--carousel {
+  --carousel-edge: clamp(40px, 5vw, 76px);
+  --carousel-gap: clamp(26px, 3.2vw, 48px);
+  --carousel-inset: var(--carousel-edge);
+  --carousel-card-width: calc((100cqw - 2 * var(--carousel-edge) - var(--carousel-gap)) / 2);
+  position: relative;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--carousel-card-width);
+  gap: var(--carousel-gap);
+  padding: 28px var(--carousel-inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--carousel-edge);
+  scroll-snap-type: none;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 var(--carousel-edge), #000 calc(100% - var(--carousel-edge)), transparent);
+}
+
+.scene--projects .projects-grid--carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.scene--projects [data-loop-ready] {
+  display: block;
+  padding-inline: 0;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
+.project-loop__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--carousel-card-width);
+  gap: var(--carousel-gap);
+  padding-inline: var(--carousel-inset);
+}
+
+[data-loop-ready].is-dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+
+.home-projects__header {
+  position: relative;
+}
+
+.project-loop-toggle {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.project-loop-toggle:hover {
+  background: var(--btn-bg-hover);
+}
+
+.project-loop-toggle[hidden] {
+  display: none;
+}
+
+.project-loop-toggle:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.scene--projects .project-card__image {
+  max-height: 22svh;
+}
+
+@media (max-width: 899px) {
+  .scene--projects .projects-grid--carousel {
+    --carousel-edge: 24px;
+    --carousel-card-width: calc(100cqw - 28px);
+    --carousel-gap: clamp(16px, 4vw, 28px);
+    --carousel-inset: calc(var(--gutter) + 14px);
+    padding-block: 19px;
+    scroll-padding-inline: 0;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 900px) {
+  .scene--projects .projects-grid--carousel {
+    padding-block: 20px;
+  }
+
+  .scene--projects .project-card__image {
+    height: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene--projects .project-loop-toggle {
+    display: none;
+  }
+
+  .projects-header .nav a::after {
+    transition: none;
+  }
+
+  .project-links .btn .icon,
+  .project-links .btn:active,
+  .projects-controls .btn:active,
+  .scene--projects .btn .icon,
+  .scene--projects .btn:active,
+  .panel__go .btn .icon,
+  .panel__go .btn:active {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Pointer-reactive background ---------- */
+
+.site-particles {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #000 4%, #0007 18%, #0007 80%, #000 96%);
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .site-particles {
+    display: none;
   }
 }

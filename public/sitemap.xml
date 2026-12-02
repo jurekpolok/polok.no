@@ -12,4 +12,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/"/>
   </url>
+  <url>
+    <loc>https://polok.no/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/"/>
+  </url>
+  <url>
+    <loc>https://polok.no/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/"/>
+  </url>
+  <url>
+    <loc>https://polok.no/projects/polok/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/polok/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/polok/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/polok/"/>
+  </url>
+  <url>
+    <loc>https://polok.no/en/projects/polok/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/polok/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/polok/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/polok/"/>
+  </url>
+  <url>
+    <loc>https://polok.no/projects/hearth/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/hearth/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/hearth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/hearth/"/>
+  </url>
+  <url>
+    <loc>https://polok.no/en/projects/hearth/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/hearth/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/hearth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/hearth/"/>
+  </url>
 </urlset>
