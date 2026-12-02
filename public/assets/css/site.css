@@ -3568,9 +3568,7 @@ a.chip:hover {
   margin-inline: 0;
 }
 
-.project-gallery[data-loop-ready] .project-figure__frame {
-  cursor: grab;
-}
+
 
 .project-gallery.is-dragging {
   user-select: none;
@@ -3580,9 +3578,197 @@ a.chip:hover {
   cursor: grabbing;
 }
 
+.project-figure__frame {
+  cursor: zoom-in;
+}
+
+.project-figure__frame:focus-visible {
+  outline: none;
+}
+
+.project-figure__frame:focus-visible img {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 4px;
+}
+
+/* On phones the widest screenshot spans the column, and the others share its height. */
 @media (max-width: 700px) {
   .project-gallery {
-    --fade-width: clamp(22px, 8vw, 48px);
+    --shot-limit: calc(100vw - 2 * var(--gutter) - 8px);
+    --shot-height: min(calc(var(--shot-limit) / var(--widest-shot)), 52vh);
+    --fade-width: clamp(14px, 5vw, 28px);
+  }
+
+  .project-gallery__rail {
+    gap: 12px;
+    padding-inline: var(--gutter);
+  }
+
+  .project-figure figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}
+
+.has-lightbox {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(56px, 8vh, 88px) clamp(12px, 6vw, 96px) clamp(24px, 6vh, 64px);
+  border: 0;
+  background: transparent;
+  color: #f4f1ea;
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+  animation: lightbox-in 220ms var(--ease-out);
+}
+
+.lightbox::backdrop {
+  background: rgb(10 14 13 / 0.9);
+  backdrop-filter: blur(6px);
+  animation: lightbox-fade 220ms ease-out;
+}
+
+.lightbox__figure {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  align-content: center;
+  min-height: 0;
+}
+
+.lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - clamp(56px, 8vh, 88px) - clamp(24px, 6vh, 64px) - 5.5em);
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.45);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox__caption {
+  max-width: 60ch;
+  color: rgb(244 241 234 / 0.82);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.lightbox__count {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  margin: 0;
+  color: rgb(244 241 234 / 0.7);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+}
+
+.lightbox__button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(244 241 234 / 0.18);
+  border-radius: 999px;
+  background: rgb(244 241 234 / 0.08);
+  color: inherit;
+  cursor: pointer;
+  transition: background 160ms ease-out, border-color 160ms ease-out;
+}
+
+.lightbox__button:hover {
+  border-color: rgb(244 241 234 / 0.4);
+  background: rgb(244 241 234 / 0.16);
+}
+
+.lightbox__button:focus-visible {
+  outline: 2px solid #f4f1ea;
+  outline-offset: 2px;
+}
+
+.lightbox__close {
+  top: 12px;
+  right: 12px;
+}
+
+.lightbox__prev,
+.lightbox__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__prev {
+  left: clamp(8px, 2vw, 28px);
+}
+
+.lightbox__next {
+  right: clamp(8px, 2vw, 28px);
+}
+
+.lightbox.is-single .lightbox__prev,
+.lightbox.is-single .lightbox__next {
+  display: none;
+}
+
+/* Phones swipe between images, so the arrows sit below the picture instead of over it. */
+@media (max-width: 700px) {
+  .lightbox {
+    padding-bottom: 84px;
+  }
+
+  .lightbox__prev,
+  .lightbox__next {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .lightbox__prev {
+    left: calc(50% - 56px);
+  }
+
+  .lightbox__next {
+    right: calc(50% - 56px);
+  }
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open],
+  .lightbox::backdrop {
+    animation: none;
   }
 }
 
