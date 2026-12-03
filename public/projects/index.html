@@ -82,25 +82,80 @@
   </div>
 </header>
   <main class="wrap projects-page">
+    <a class="project-back" href="/#prosjekter" data-back-home><span aria-hidden="true">←</span> Tilbake til forsiden</a>
     <header class="projects-intro">
       <h1 id="project-content" tabindex="-1">Ting jeg har <span>bygget.</span></h1>
       <p>Apper, verktøy og løsninger – fra egne idéer til praktiske behov.</p>
     </header>
+    <div class="project-filters" role="group" aria-label="Vis prosjekter" data-project-filters hidden>
+      <button type="button" class="project-filter" data-filter="all" aria-pressed="true">Alle <span>6</span></button>
+      <button type="button" class="project-filter" data-filter="app" aria-pressed="false">App <span>4</span></button>
+      <button type="button" class="project-filter" data-filter="guide" aria-pressed="false">Veiledning <span>1</span></button>
+      <button type="button" class="project-filter" data-filter="website" aria-pressed="false">Nettside <span>1</span></button>
+    </div>
     <div class="projects-grid projects-grid--carousel" id="project-list">
-    <article class="project-card" aria-labelledby="title-polok" data-tilt>
-      <div class="project-card__image"><img src="/assets/img/projects/polok-home-nb-720.webp" srcset="/assets/img/projects/polok-home-nb-720.webp 720w, /assets/img/projects/polok-home-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" alt="Forsiden av polok.no i mørkt tema, med overskriften «En ekstra hånd med IT-en»." decoding="async"></div>
+    <article class="project-card" aria-labelledby="title-kantine" data-category="app" data-tilt>
+      <div class="project-card__image project-card__image--stack"><span class="project-category project-category--app project-category--on-image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</span><img src="/assets/img/projects/kantine/cover-nb-720.webp" srcset="/assets/img/projects/kantine/cover-nb-720.webp 720w, /assets/img/projects/kantine/cover-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" alt="Kantine App: navnet og ikonet til venstre, og adminpanelet på en skjerm og ukeoversikten på en mobil til høyre." decoding="async"><img src="/assets/img/projects/kantine/phones-nb-720.webp" srcset="/assets/img/projects/kantine/phones-nb-720.webp 720w, /assets/img/projects/kantine/phones-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"><img src="/assets/img/projects/kantine/overview-nb-720.webp" srcset="/assets/img/projects/kantine/overview-nb-720.webp 720w, /assets/img/projects/kantine/overview-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
       <div class="project-card__body">
-        <p class="project-meta">Bedriftsnettside <span aria-hidden="true"></span> Publisert</p>
+        <p class="project-meta">Webapp <span aria-hidden="true"></span> I bruk</p>
+        <h2 id="title-kantine" class="project-card__title"><a href="/projects/kantine/" aria-labelledby="view-kantine title-kantine">Kantine App</a></h2>
+        <p class="project-card__text">En app for lunsjpåmelding i kantina på jobben, som har gjort hverdagen enklere for både kantinesjefen og de rundt 100 som spiser lunsj.</p>
+        <div class="project-card__actions">
+          <span class="project-card__view" id="view-kantine">Se prosjektet <span class="project-arrow" aria-hidden="true">→</span></span>
+
+        </div>
+      </div>
+    </article>
+    <article class="project-card" aria-labelledby="title-stack" data-category="app" data-tilt>
+      <div class="project-card__image project-card__image--stack"><span class="project-category project-category--app project-category--on-image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</span><img src="/assets/img/projects/stack/cover-nb-720.webp" srcset="/assets/img/projects/stack/cover-nb-720.webp 720w, /assets/img/projects/stack/cover-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" alt="Stack: ikonet og navnet til venstre, og dashbordet på en skjerm og markedsplassen på en mobil til høyre." decoding="async"><img src="/assets/img/projects/stack/dashboard-720.webp" srcset="/assets/img/projects/stack/dashboard-720.webp 720w, /assets/img/projects/stack/dashboard-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"><img src="/assets/img/projects/stack/software-720.webp" srcset="/assets/img/projects/stack/software-720.webp 720w, /assets/img/projects/stack/software-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
+      <div class="project-card__body">
+        <p class="project-meta">Webapp <span aria-hidden="true"></span> I bruk</p>
+        <h2 id="title-stack" class="project-card__title"><a href="/projects/stack/" aria-labelledby="view-stack title-stack">Stack Asset Inventory</a></h2>
+        <p class="project-card__text">Én app for alt utstyret og all programvaren på jobben, med frister, kostnadsfordeling, fakturagrunnlag og en markedsplass.</p>
+        <div class="project-card__actions">
+          <span class="project-card__view" id="view-stack">Se prosjektet <span class="project-arrow" aria-hidden="true">→</span></span>
+
+        </div>
+      </div>
+    </article>
+    <article class="project-card" aria-labelledby="title-m365-ideelle" data-category="guide" data-tilt>
+      <div class="project-card__image project-card__image--stack"><span class="project-category project-category--guide project-category--on-image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Veiledning</span><img src="/assets/img/projects/m365-ideelle/cover-nb-720.webp" srcset="/assets/img/projects/m365-ideelle/cover-nb-720.webp 720w, /assets/img/projects/m365-ideelle/cover-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" alt="Microsoft 365 for ideelle: et lysbilde fra seminaret og innholdsfortegnelsen i veiledningen." decoding="async" loading="lazy"><img src="/assets/img/projects/m365-ideelle/guide-nb-720.webp" srcset="/assets/img/projects/m365-ideelle/guide-nb-720.webp 720w, /assets/img/projects/m365-ideelle/guide-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"><img src="/assets/img/projects/m365-ideelle/seminar-nb-720.webp" srcset="/assets/img/projects/m365-ideelle/seminar-nb-720.webp 720w, /assets/img/projects/m365-ideelle/seminar-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
+      <div class="project-card__body">
+        <p class="project-meta">Veiledning og opplæring <span aria-hidden="true"></span> Gjennomført</p>
+        <h2 id="title-m365-ideelle" class="project-card__title"><a href="/projects/m365-ideelle/" aria-labelledby="view-m365-ideelle title-m365-ideelle">Microsoft 365 for nonprofits</a></h2>
+        <p class="project-card__text">En komplett veiledning og et seminar som viste 19 norske ideelle organisasjoner hvordan de søker om, setter opp og tar i bruk Microsoft 365 gjennom Microsofts tilbud til ideelle organisasjoner.</p>
+        <div class="project-card__actions">
+          <span class="project-card__view" id="view-m365-ideelle">Se prosjektet <span class="project-arrow" aria-hidden="true">→</span></span>
+
+        </div>
+      </div>
+    </article>
+    <article class="project-card" aria-labelledby="title-sharepoint-manager" data-category="app" data-tilt>
+      <div class="project-card__image project-card__image--stack"><span class="project-category project-category--app project-category--on-image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</span><img src="/assets/img/projects/sharepoint-manager/cover-nb-720.webp" srcset="/assets/img/projects/sharepoint-manager/cover-nb-720.webp 720w, /assets/img/projects/sharepoint-manager/cover-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" alt="SharePoint Manager: ikonet og navnet til venstre, og oversikten i dashbordet på en skjerm og en mobil til høyre." decoding="async" loading="lazy"><img src="/assets/img/projects/sharepoint-manager/overview-720.webp" srcset="/assets/img/projects/sharepoint-manager/overview-720.webp 720w, /assets/img/projects/sharepoint-manager/overview-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"><img src="/assets/img/projects/sharepoint-manager/sites-720.webp" srcset="/assets/img/projects/sharepoint-manager/sites-720.webp 720w, /assets/img/projects/sharepoint-manager/sites-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
+      <div class="project-card__body">
+        <p class="project-meta">Verktøy for IT-drift <span aria-hidden="true"></span> Åpen kildekode</p>
+        <h2 id="title-sharepoint-manager" class="project-card__title"><a href="/projects/sharepoint-manager/" aria-labelledby="view-sharepoint-manager title-sharepoint-manager">SharePoint Manager</a></h2>
+        <p class="project-card__text">Et verktøy med åpen kildekode som gir IT-avdelinger innsikt i SharePoint-lagringen: hvor plassen går, hvilke filer som skiller seg ut og hva som vokser.</p>
+        <div class="project-card__actions">
+          <span class="project-card__view" id="view-sharepoint-manager">Se prosjektet <span class="project-arrow" aria-hidden="true">→</span></span>
+          <a href="https://github.com/jurekpolok/sharepoint-manager" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub<span class="sr-only"> (åpner i ny fane)</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="project-card" aria-labelledby="title-polok" data-category="website" data-tilt>
+      <div class="project-card__image project-card__image--stack"><span class="project-category project-category--website project-category--on-image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Nettside</span><img src="/assets/img/projects/polok/cover-nb-720.webp" srcset="/assets/img/projects/polok/cover-nb-720.webp 720w, /assets/img/projects/polok/cover-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" alt="polok.no: ikonet og navnet til venstre, og forsiden på en skjerm og på en mobil til høyre." decoding="async" loading="lazy"><img src="/assets/img/projects/polok-home-nb-720.webp" srcset="/assets/img/projects/polok-home-nb-720.webp 720w, /assets/img/projects/polok-home-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"><img src="/assets/img/projects/polok-about-nb-720.webp" srcset="/assets/img/projects/polok-about-nb-720.webp 720w, /assets/img/projects/polok-about-nb-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="900" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
+      <div class="project-card__body">
+        <p class="project-meta">Personlig nettside <span aria-hidden="true"></span> Publisert</p>
         <h2 id="title-polok" class="project-card__title"><a href="/projects/polok/" aria-labelledby="view-polok title-polok">polok.no</a></h2>
-        <p class="project-card__text">Nettsiden min for små bedrifter som trenger praktisk IT-hjelp.</p>
+        <p class="project-card__text">Min personlige nettside og portefølje, designet og utviklet av meg med hjelp av AI.</p>
         <div class="project-card__actions">
           <span class="project-card__view" id="view-polok">Se prosjektet <span class="project-arrow" aria-hidden="true">→</span></span>
           <a href="https://polok.no/" target="_blank" rel="noopener noreferrer">Åpne nettsiden<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only"> (åpner i ny fane)</span></a>
         </div>
       </div>
     </article>
-    <article class="project-card" aria-labelledby="title-hearth" data-tilt>
-      <div class="project-card__image"><img src="/assets/img/projects/hearth-banner-720.webp" srcset="/assets/img/projects/hearth-banner-720.webp 720w, /assets/img/projects/hearth-banner-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="640" alt="Hearth viser en skjermsparer på TV-en og musikkontroller på mobilen." decoding="async"></div>
+    <article class="project-card" aria-labelledby="title-hearth" data-category="app" data-tilt>
+      <div class="project-card__image project-card__image--stack"><span class="project-category project-category--app project-category--on-image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</span><img src="/assets/img/projects/hearth-banner-720.webp" srcset="/assets/img/projects/hearth-banner-720.webp 720w, /assets/img/projects/hearth-banner-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="640" alt="Hearth viser en skjermsparer på TV-en og musikkontroller på mobilen." decoding="async" loading="lazy"><img src="/assets/img/projects/hearth-pairing-720.webp" srcset="/assets/img/projects/hearth-pairing-720.webp 720w, /assets/img/projects/hearth-pairing-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="671" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"><img src="/assets/img/projects/hearth/queue-720.webp" srcset="/assets/img/projects/hearth/queue-720.webp 720w, /assets/img/projects/hearth/queue-1440.webp 1440w" sizes="(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px" width="1440" height="671" class="project-card__behind" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
       <div class="project-card__body">
         <p class="project-meta">Skrivebordsapp <span aria-hidden="true"></span> Åpen kildekode</p>
         <h2 id="title-hearth" class="project-card__title"><a href="/projects/hearth/" aria-labelledby="view-hearth title-hearth">Hearth</a></h2>
@@ -114,8 +169,8 @@
     </div>
     <div class="projects-controls" role="group" aria-label="Bla i prosjektene" hidden>
       <button type="button" class="btn btn--outline" aria-label="Forrige prosjekt" aria-controls="project-list" aria-disabled="true" data-project-step="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
-      <span aria-hidden="true"><span data-project-index>1</span> / 2</span>
-      <span class="sr-only" role="status" data-project-status data-prefix="Prosjekt" data-of="av">Prosjekt 1 av 2</span>
+      <span aria-hidden="true"><span data-project-index>1</span> / 6</span>
+      <span class="sr-only" role="status" data-project-status data-prefix="Prosjekt" data-of="av">Prosjekt 1 av 6</span>
       <button type="button" class="btn btn--outline" aria-label="Neste prosjekt" aria-controls="project-list" aria-disabled="false" data-project-step="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
     </div>
   </main>

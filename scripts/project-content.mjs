@@ -24,8 +24,12 @@ export async function loadProjects() {
       if (project[key] !== undefined && typeof project[key] !== "boolean") fail(`${key} must be true or false.`);
     }
     if (project.draft) continue;
-    if (!isText(project.title)) fail("Add a title.");
+    // A title is one text for both languages, or { "nb": …, "en": … }.
+    if (!isText(project.title) && !locales.every((lang) => isText(project.title?.[lang]))) fail("Add a title.");
     if (!Number.isFinite(project.order)) fail("Set order to a number.");
+    if (!["app", "guide", "website"].includes(project.category)) {
+      fail('Set category to "app", "guide" or "website".');
+    }
     for (const lang of locales) {
       const copy = project[lang];
       for (const key of ["summary", "type", "status"]) {
@@ -71,6 +75,33 @@ export async function loadProjects() {
       }
       image.src = sources;
       if (image.small !== undefined) image.small = smallSources;
+    }
+    // A picture beside a section of the story: an index into images, or an image entry of its own (alt text required,
+    // no caption, since the section's text says what it shows).
+    const storyKeys = ["problem", "solution", "decision", "result", "learning", "next"];
+    // Every part of the story that has text gets a picture beside it.
+    for (const key of storyKeys) {
+      if (locales.some((lang) => isText(project[lang][key])) && project.storyImages?.[key] === undefined) {
+        fail(`Add storyImages.${key}: a picture for that part of the story (an image index or an image entry).`);
+      }
+    }
+    for (const [key, value] of Object.entries(project.storyImages ?? {})) {
+      if (!storyKeys.includes(key)) fail(`Unknown story section in storyImages: ${key}.`);
+      if (Number.isInteger(value)) {
+        if (!project.images[value]) fail(`storyImages.${key} points to a missing image.`);
+        project.storyImages[key] = project.images[value];
+        continue;
+      }
+      if (!value || typeof value !== "object") fail(`storyImages.${key} must be an image index or an image entry.`);
+      const sources = {};
+      const smallSources = {};
+      for (const lang of locales) {
+        if (!isText(value.alt?.[lang])) fail(`Add storyImages.${key}.alt.${lang}.`);
+        sources[lang] = await verifyAsset(localize(value.src, lang), `storyImages.${key}.src (${lang})`);
+        if (value.small !== undefined) smallSources[lang] = await verifyAsset(localize(value.small, lang), `storyImages.${key}.small (${lang})`);
+      }
+      value.src = sources;
+      if (value.small !== undefined) value.small = smallSources;
     }
     if (project.socialImage) {
       const paths = {};

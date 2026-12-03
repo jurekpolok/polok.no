@@ -87,6 +87,7 @@
       <a class="project-back" href="/projects/"><span aria-hidden="true">←</span> Alle prosjekter</a>
       <header class="projects-intro project-detail__intro">
         <div>
+          <span class="project-category project-category--app"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</span>
           <p class="project-meta">Skrivebordsapp <span aria-hidden="true"></span> Åpen kildekode</p>
           <h1 id="project-content" tabindex="-1">Hearth</h1>
           <p class="project-detail__summary">Gjør en TV til en felles medieskjerm som du kan styre fra mobilen på samme lokalnett.</p>
@@ -104,17 +105,38 @@
           <div class="project-figure__frame"><img src="/assets/img/projects/hearth-pairing-720.webp" srcset="/assets/img/projects/hearth-pairing-720.webp 720w, /assets/img/projects/hearth-pairing-1440.webp 1440w" sizes="(max-width: 700px) 84vw, (max-width: 1380px) 44vw, 610px" width="1440" height="671" alt="Hearth viser en QR-kode på TV-en og et felt for en firesifret kode på mobilen." decoding="async" loading="lazy"></div>
           <figcaption>Mobilen kobles til ved å skanne QR-koden eller taste inn koden på TV-en.</figcaption>
         </figure>
+        <figure class="project-figure">
+          <div class="project-figure__frame"><img src="/assets/img/projects/hearth/queue-720.webp" srcset="/assets/img/projects/hearth/queue-720.webp 720w, /assets/img/projects/hearth/queue-1440.webp 1440w" sizes="(max-width: 700px) 84vw, (max-width: 1380px) 44vw, 610px" width="1440" height="671" alt="Hearth viser et bilde i fullskjerm på TV-en, mens mobilen viser køen med det som spilles nå." decoding="async" loading="lazy"></div>
+          <figcaption>TV-en viser innholdet, mens køen styres fra mobilen.</figcaption>
+        </figure>
       </div>
     </section>
     <div class="wrap">
-      <div class="project-story">
-        <section class="project-story__problem"><h2>Utgangspunktet</h2><p>Styre musikk, bilder og planlagt avspilling på TV-en fra mobilen.</p></section>
-        <section class="project-story__solution"><h2>Løsningen</h2><p>Koble til med QR-kode. Styr kø og volum, lagre spillelister og planlegg avspilling.</p></section>
-        <section class="project-story__decision"><h2>Et viktig valg</h2><p>Kø og nedlastet innhold ligger på maskinen ved TV-en. Mobilen kobles til over lokalnettet.</p></section>
-        <section class="project-story__result"><h2>Resultat</h2><p>Kildekoden er offentlig. GitHub-repositoriet beskriver hvordan du kjører Hearth fra kildekoden og bygger et installasjonsprogram for macOS.</p></section>
+      <div class="project-story project-story--pictured">
+        <section class="project-story__problem has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth/queue-720.webp" srcset="/assets/img/projects/hearth/queue-720.webp 720w, /assets/img/projects/hearth/queue-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="671" alt="Hearth viser et bilde i fullskjerm på TV-en, mens mobilen viser køen med det som spilles nå." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>Utgangspunktet</h2><p>Styre musikk, bilder og planlagt avspilling på TV-en fra mobilen.</p></div>
+        </section>
+        <section class="project-story__solution has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth-pairing-720.webp" srcset="/assets/img/projects/hearth-pairing-720.webp 720w, /assets/img/projects/hearth-pairing-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="671" alt="Hearth viser en QR-kode på TV-en og et felt for en firesifret kode på mobilen." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>Løsningen</h2><p>Koble til med QR-kode. Styr kø og volum, lagre spillelister og planlegg avspilling.</p></div>
+        </section>
+        <section class="project-story__decision has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth/how-nb-720.webp" srcset="/assets/img/projects/hearth/how-nb-720.webp 720w, /assets/img/projects/hearth/how-nb-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="900" alt="Diagram: Hearth kjører på maskinen ved TV-en, som har køen, nedlastet musikk og bilder og planlagt avspilling. Mobilene i rommet kobles til over lokalnettet." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>Slik er den laget</h2><p>Kø og nedlastet innhold ligger på maskinen ved TV-en. Mobilen kobles til over lokalnettet.</p></div>
+        </section>
+        <section class="project-story__result has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth-banner-720.webp" srcset="/assets/img/projects/hearth-banner-720.webp 720w, /assets/img/projects/hearth-banner-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="640" alt="Hearth viser en skjermsparer på TV-en og musikkontroller på mobilen." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>Resultat</h2><p>Kildekoden er offentlig. GitHub-repositoriet beskriver hvordan du kjører Hearth fra kildekoden og bygger et installasjonsprogram for macOS.</p></div>
+        </section>
       </div>
-      <a class="project-next" href="/projects/polok/">
-        <span><span class="project-next__label">Neste prosjekt</span><strong>polok.no</strong></span>
+      <section class="project-findout" aria-labelledby="findout-title">
+        <h2 id="findout-title">Vil du vite mer?</h2>
+        <p>Koden er åpen, så du kan lese den eller bruke den selv.</p>
+        <div class="project-findout__actions"><a class="btn" href="https://github.com/jurekpolok/hearth" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub<span class="sr-only"> (åpner i ny fane)</span></a></div>
+      </section>
+      <a class="project-next" href="/projects/kantine/">
+        <span><span class="project-next__label">Neste prosjekt</span><strong>Kantine App</strong></span>
         <span class="project-arrow" aria-hidden="true">→</span>
       </a>
     </div>

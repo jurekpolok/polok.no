@@ -87,6 +87,7 @@
       <a class="project-back" href="/en/projects/"><span aria-hidden="true">←</span> All projects</a>
       <header class="projects-intro project-detail__intro">
         <div>
+          <span class="project-category project-category--app"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</span>
           <p class="project-meta">Desktop app <span aria-hidden="true"></span> Open source</p>
           <h1 id="project-content" tabindex="-1">Hearth</h1>
           <p class="project-detail__summary">Turn a TV into a shared media screen you can control from a phone on the same local network.</p>
@@ -104,17 +105,38 @@
           <div class="project-figure__frame"><img src="/assets/img/projects/hearth-pairing-720.webp" srcset="/assets/img/projects/hearth-pairing-720.webp 720w, /assets/img/projects/hearth-pairing-1440.webp 1440w" sizes="(max-width: 700px) 84vw, (max-width: 1380px) 44vw, 610px" width="1440" height="671" alt="Hearth shows a QR code on the TV and a four-digit code field on the phone." decoding="async" loading="lazy"></div>
           <figcaption>Pair a phone by scanning the QR code or entering the code on the TV.</figcaption>
         </figure>
+        <figure class="project-figure">
+          <div class="project-figure__frame"><img src="/assets/img/projects/hearth/queue-720.webp" srcset="/assets/img/projects/hearth/queue-720.webp 720w, /assets/img/projects/hearth/queue-1440.webp 1440w" sizes="(max-width: 700px) 84vw, (max-width: 1380px) 44vw, 610px" width="1440" height="671" alt="Hearth shows a photo full screen on the TV while the phone shows the queue with what is playing now." decoding="async" loading="lazy"></div>
+          <figcaption>The TV shows the content while the queue is controlled from the phone.</figcaption>
+        </figure>
       </div>
     </section>
     <div class="wrap">
-      <div class="project-story">
-        <section class="project-story__problem"><h2>The starting point</h2><p>Control music, photos, and scheduled playback on a shared TV from a phone.</p></section>
-        <section class="project-story__solution"><h2>The solution</h2><p>Pair with a QR code. Control the queue and volume, save playlists, and schedule playback.</p></section>
-        <section class="project-story__decision"><h2>A design decision</h2><p>The TV’s computer keeps the queue and downloaded media. The phone connects over the local network.</p></section>
-        <section class="project-story__result"><h2>Outcome</h2><p>The source code is public. The GitHub repository documents how to run Hearth from source and build an installer for macOS.</p></section>
+      <div class="project-story project-story--pictured">
+        <section class="project-story__problem has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth/queue-720.webp" srcset="/assets/img/projects/hearth/queue-720.webp 720w, /assets/img/projects/hearth/queue-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="671" alt="Hearth shows a photo full screen on the TV while the phone shows the queue with what is playing now." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>The starting point</h2><p>Control music, photos, and scheduled playback on a shared TV from a phone.</p></div>
+        </section>
+        <section class="project-story__solution has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth-pairing-720.webp" srcset="/assets/img/projects/hearth-pairing-720.webp 720w, /assets/img/projects/hearth-pairing-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="671" alt="Hearth shows a QR code on the TV and a four-digit code field on the phone." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>The solution</h2><p>Pair with a QR code. Control the queue and volume, save playlists, and schedule playback.</p></div>
+        </section>
+        <section class="project-story__decision has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth/how-en-720.webp" srcset="/assets/img/projects/hearth/how-en-720.webp 720w, /assets/img/projects/hearth/how-en-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="900" alt="Diagram: Hearth runs on the computer by the TV, which holds the queue, downloaded music and photos and scheduled playback. Phones in the room connect over the local network." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>How it’s built</h2><p>The TV’s computer keeps the queue and downloaded media. The phone connects over the local network.</p></div>
+        </section>
+        <section class="project-story__result has-figure">
+          <figure class="project-story__figure"><img src="/assets/img/projects/hearth-banner-720.webp" srcset="/assets/img/projects/hearth-banner-720.webp 720w, /assets/img/projects/hearth-banner-1440.webp 1440w" sizes="(max-width: 799px) 92vw, 640px" width="1440" height="640" alt="Hearth shows a screensaver on the TV and music controls on the phone." decoding="async" loading="lazy"></figure>
+          <div class="project-story__text"><h2>Outcome</h2><p>The source code is public. The GitHub repository documents how to run Hearth from source and build an installer for macOS.</p></div>
+        </section>
       </div>
-      <a class="project-next" href="/en/projects/polok/">
-        <span><span class="project-next__label">Next project</span><strong>polok.no</strong></span>
+      <section class="project-findout" aria-labelledby="findout-title">
+        <h2 id="findout-title">Want to find out more?</h2>
+        <p>The code is open, so you can read it or use it yourself.</p>
+        <div class="project-findout__actions"><a class="btn" href="https://github.com/jurekpolok/hearth" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
+      </section>
+      <a class="project-next" href="/en/projects/kantine/">
+        <span><span class="project-next__label">Next project</span><strong>Kantine App</strong></span>
         <span class="project-arrow" aria-hidden="true">→</span>
       </a>
     </div>

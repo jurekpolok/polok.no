@@ -1,0 +1,148 @@
+{
+  "slug": "sharepoint-manager",
+  "title": "SharePoint Manager",
+  "draft": false,
+  "featured": true,
+  "category": "app",
+  "order": 0.6,
+  "links": {
+    "repository": "https://github.com/jurekpolok/sharepoint-manager"
+  },
+  "images": [
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "SharePoint Manager: ikonet og navnet til venstre, og oversikten i dashbordet på en skjerm og en mobil til høyre.",
+        "en": "SharePoint Manager: the icon and name on the left, with the dashboard overview on a screen and a phone on the right."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/cover-{lang}-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/cover-{lang}-720.webp",
+      "caption": {
+        "nb": "Dashbordet viser hvor lagringen går, på stor skjerm og på mobil.",
+        "en": "The dashboard shows where the storage goes, on a big screen and on a phone."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Oversikten i SharePoint Manager med lagring delt i filer, versjonshistorikk og papirkurv mot kvoten, en liste over hva som trenger oppmerksomhet og lagringen over 90 dager (eksempeldata).",
+        "en": "The SharePoint Manager overview with storage split into files, version history and recycle bins against the quota, a needs-attention list and storage over 90 days (sample data)."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/overview-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/overview-720.webp",
+      "caption": {
+        "nb": "Oversikten: lagringen lag for lag, og det som trenger oppmerksomhet.",
+        "en": "The overview: storage layer by layer, and what needs attention."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Listen over SharePoint-områder med lagring, vekst siste 7 dager, andel versjoner, siste endring og flagg (eksempeldata).",
+        "en": "The list of SharePoint sites with storage, 7-day growth, version share, last change and flags (sample data)."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/sites-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/sites-720.webp",
+      "caption": {
+        "nb": "Alle områder med lagring, vekst og flagg.",
+        "en": "Every site with its storage, growth and flags."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Flaggede filer: store filer, filer som ikke er rørt på to år, mange gamle versjoner og duplikater, med filter etter type og område (eksempeldata).",
+        "en": "Flagged files: large files, files untouched for two years, many old versions and duplicates, filtered by type and site (sample data)."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/files-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/files-720.webp",
+      "caption": {
+        "nb": "Flaggede filer, med filter etter type og område.",
+        "en": "Flagged files, filtered by type and site."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Sannsynlige duplikater: grupper av like filer, antall kopier og hvor mye ekstra plass de bruker (eksempeldata).",
+        "en": "Likely duplicates: groups of identical files, the number of copies and the extra space they use (sample data)."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/duplicates-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/duplicates-720.webp",
+      "caption": {
+        "nb": "Duplikater og plassen de ekstra kopiene bruker.",
+        "en": "Duplicates and the space the extra copies use."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Styringssjekker: områder som ikke er endret på seks måneder, biblioteker utenfor versjonsstandarden, tomme områder og svært store biblioteker (eksempeldata).",
+        "en": "Governance checks: sites unchanged for six months, libraries off the version standard, empty sites and very large libraries (sample data)."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/governance-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/governance-720.webp",
+      "caption": {
+        "nb": "Styringssjekker, som områder ingen har brukt på et halvt år.",
+        "en": "Governance checks, such as sites nobody has used for six months."
+      }
+    }
+  ],
+  "storyImages": {
+    "problem": {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Illustrasjon av utgangspunktet: lagringen er 91 prosent full, og spørsmålene er hvor plassen går, hvor mye som er gamle versjoner, om det finnes kopier, hvilke områder som ikke brukes og hva som ligger i papirkurvene.",
+        "en": "Illustration of the starting point: storage is 91 percent full, and the questions are where the space goes, how much is old versions, whether there are copies, which sites are unused and what is in the recycle bins."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/before-{lang}-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/before-{lang}-720.webp"
+    },
+    "solution": 1,
+    "decision": {
+      "width": 1630,
+      "height": 1080,
+      "alt": {
+        "nb": "Diagram over oppbyggingen: skanneren i Azure Functions leser SharePoint og Microsoft Graph med lesetilgang og skriver til tabeller og et Log Analytics-arbeidsområde. Dashbordet leser begge, og bare en valgfri operatørhandling endrer SharePoint.",
+        "en": "Diagram of the design: the scanner on Azure Functions reads SharePoint and Microsoft Graph with read-only rights and writes to tables and a Log Analytics workspace. The dashboard reads both, and only an optional operator action changes SharePoint."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/architecture-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/architecture-720.webp"
+    },
+    "result": {
+      "width": 1680,
+      "height": 730,
+      "alt": {
+        "nb": "Diagram: organisasjonens private repository med egne verdier mater malen, skanneren og dashbordet i det åpne repositoriet, som rulles ut i organisasjonens eget Azure-abonnement.",
+        "en": "Diagram: the organisation's private repository with its own values feeds the template, scanner and dashboard in the open repository, which are deployed to the organisation's own Azure subscription."
+      },
+      "src": "/assets/img/projects/sharepoint-manager/repositories-1440.webp",
+      "small": "/assets/img/projects/sharepoint-manager/repositories-720.webp"
+    }
+  },
+  "nb": {
+    "summary": "Et verktøy med åpen kildekode som gir IT-avdelinger innsikt i SharePoint-lagringen: hvor plassen går, hvilke filer som skiller seg ut og hva som vokser.",
+    "type": "Verktøy for IT-drift",
+    "status": "Åpen kildekode",
+    "problem": "I Microsoft 365 ser du hvor mye lagring som er brukt, men ikke hvorfor. Versjonshistorikk, papirkurver, duplikater og store, gamle filer tar plass uten at noen ser det, og når kvoten nærmer seg full, er det vanskelig å vite hvor man skal begynne.",
+    "solution": "SharePoint Manager skanner alle områdene og viser lagringen lag for lag: filer, versjonshistorikk, papirkurv og ledig plass mot kvoten. Dashbordet peker ut store og uventede filer, duplikater, områder som ikke brukes og biblioteker utenfor versjonsstandarden, og sender varsel på e-post ved uvanlig vekst.",
+    "decision": "Skanneren kjører på Azure Functions og har bare lesetilgang. Dashbordet leser også bare, med mindre man slår på en operatørhandling som flytter valgte filer til papirkurven med operatørens egne rettigheter. Ingenting slettes permanent, og alt rulles ut med Bicep i organisasjonens eget Azure-abonnement.",
+    "result": "Jeg gjør verktøyet til åpen kildekode under Apache 2.0, slik at andre organisasjoner kan kjøre sin egen kopi på sin egen infrastruktur. Hver organisasjon holder sine egne verdier og navn i et eget, privat repository. Verktøyet er i en tidlig fase."
+  },
+  "en": {
+    "summary": "An open-source tool that gives IT teams insight into their SharePoint storage: where the space goes, which files stand out and what is growing.",
+    "type": "IT operations tool",
+    "status": "Open source",
+    "problem": "Microsoft 365 shows how much storage is used, but not why. Version history, recycle bins, duplicates and large, old files take up space without anyone noticing, and when the quota is nearly full it is hard to know where to start.",
+    "solution": "SharePoint Manager scans every site and shows storage layer by layer: files, version history, recycle bins and headroom against the quota. The dashboard points out large and unexpected files, duplicates, unused sites and libraries off the version standard, and sends an email alert on unusual growth.",
+    "decision": "The scanner runs on Azure Functions with read-only access. The dashboard only reads too, unless you turn on an operator action that moves chosen files to the recycle bin with the operator's own rights. Nothing is deleted permanently, and everything is deployed with Bicep into the organisation's own Azure subscription.",
+    "result": "I'm making the tool open source under Apache 2.0, so other organisations can run their own copy on their own infrastructure. Each organisation keeps its own values and names in a separate private repository. The tool is at an early stage."
+  }
+}

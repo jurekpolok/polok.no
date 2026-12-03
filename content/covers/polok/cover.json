@@ -1,0 +1,11 @@
+{
+  "name": "polok<span style=\"color: #c9a15a\">.</span>no",
+  "tagline": { "nb": "Min personlige nettside<br>og portefølje.", "en": "My personal website<br>and portfolio." },
+  "iconText": "p<span style=\"color: #c9a15a\">.</span>",
+  "background": "#24332f",
+  "iconBackground": "#1a2e2a",
+  "statusBar": "dark",
+  "screenBackground": "#1a2e2a",
+  "desktop": "desktop-{lang}.png",
+  "phone": "phone-{lang}.png"
+}

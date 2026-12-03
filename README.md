@@ -63,7 +63,7 @@ npm run project:new -- my-project "My Project"
 
 This creates a draft in `content/projects/my-project.json` and a folder at `public/assets/img/projects/my-project/`. Drop in screenshots and list them in the manifest in the order you want visitors to see them. A screenshot can be a PNG, WebP, JPG, or AVIF. Give each image Norwegian and English alt text and a caption. The first image is the project cover and the social preview unless you provide a separate `socialImage`.
 
-Fill in the Norwegian (`nb`) and English (`en`) summary, type, and status. Keep the remaining case-study copy short and omit fields you do not need. Add verified `website`, `app`, `repository`, or `demo` links as available. You can use a shared URL or separate URLs per language. Set `featured` to `false` to leave the project out of the homepage carousel. Lower `order` values appear earlier.
+Fill in the Norwegian (`nb`) and English (`en`) summary, type, and status. Keep the remaining case-study copy short and omit fields you do not need. Add verified `website`, `app`, `repository`, or `demo` links as available. You can use a shared URL or separate URLs per language. Set `category` to `app`, `guide` or `website`; it shows as a label on the card and the project page, and the project list can be filtered by it. Set `featured` to `false` to leave the project out of the homepage carousel. Lower `order` values appear earlier.
 
 When the project is ready, set `draft` to `false` and run:
 
@@ -74,11 +74,48 @@ npm run projects:check
 
 The build checks translations, link formats, and screenshot files. It updates both detail pages, both project listings, the homepages, next-project links, and the sitemap. Deleting or unpublishing a manifest removes its generated detail pages on the next build. Run the build after changes to the shared homepage header, language picker, or theme setup as well. Commit the manifest, images, and generated changes together. Cloudflare still serves `public/` directly.
 
+### Pictures beside the story
+
+Every part of the story that has text needs a picture, set in `storyImages`. The detail page shows each part beside its picture, on alternating sides, and a click opens the pictures full screen. A value is either the index of one of the project's `images`, or an image entry of its own (with `src`, `small`, `width`, `height` and `alt`, but no caption):
+
+```json
+"storyImages": {
+  "problem": { "src": "/assets/img/projects/my-project/before-{lang}-1440.webp", "small": "/assets/img/projects/my-project/before-{lang}-720.webp", "width": 1440, "height": 900, "alt": { "nb": "…", "en": "…" } },
+  "solution": 1,
+  "decision": 0,
+  "result": 2
+}
+```
+
+For the starting point, show the manual work the project replaced. If there is no screenshot of it, draw a simple, unbranded illustration.
+
+### Cover for apps with a desktop and a phone view
+
+Projects with both a desktop and a phone view get a standard cover: the app's icon, name and a short line on the left, and on the right a desktop screenshot on a tilted screen with a phone screenshot in front of it, in a burgundy phone frame. Put the screenshots in `content/covers/<slug>/` with a `cover.json`:
+
+```json
+{
+  "name": "Kantine<br>App",
+  "tagline": { "nb": "Lunsjpåmelding,<br>gjort på sekunder.", "en": "Lunch sign-up,<br>done in seconds." },
+  "icon": "<path d=\"…\"/>",
+  "background": "#0e3f37",
+  "iconBackground": "#0b5a4c",
+  "desktop": "desktop-{lang}.png",
+  "phone": "phone-{lang}.png"
+}
+```
+
+- `desktop` is a 1440 × 900 screenshot; `phone` is a 390-point-wide phone screenshot taken at 2×. Use `{lang}` (`nb` or `en`) for one per language, or a plain file name to share one.
+- `icon` is the inner SVG of a 24 × 24 stroke icon (Lucide works well); use `iconText` instead for a letter mark.
+- `statusBar: "dark"` and `screenBackground` suit an app with a dark screen.
+
+Then run `npm run cover -- <slug>`. It needs Google Chrome, and writes `public/assets/img/projects/<slug>/cover-nb-1440.webp`, `cover-en-1440.webp` and their 720 versions. List `/assets/img/projects/<slug>/cover-{lang}-1440.webp` (with the 720 version as `small`) first in the manifest's images, and run the project build.
+
 For an AI coding assistant, use a prompt like:
 
 > Add **[project name]** to the Polok portfolio using the project workflow. Use the attached screenshots in the order provided. Base the Norwegian and English copy on **[project notes]**, use only the supplied links, and run the project build and check.
 
-The existing polok.no screenshots are from site commit `5503f4f`. The Hearth images come from the [Hearth repository at commit 678ed7e](https://github.com/jurekpolok/hearth/tree/678ed7e0385be1167435d97456eb074588f996fe/docs/images).
+The polok.no screenshots show the site as it was in December 2026, in dark mode at 1440 × 900. The Hearth images come from the [Hearth repository at commit 678ed7e](https://github.com/jurekpolok/hearth/tree/678ed7e0385be1167435d97456eb074588f996fe/docs/images).
 
 ## Deploy
 
