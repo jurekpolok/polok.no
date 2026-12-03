@@ -1,0 +1,16 @@
+# Caching for Cloudflare's static assets. Pages always check for a new version; everything else is kept.
+
+# The stylesheet and scripts are requested with a fingerprint of their content (site.css?v=…, added by
+# npm run projects:build), so a changed file gets a new address and the old copy can be kept for a year.
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The fonts never change.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pictures keep their names when replaced, so keep them for a day and refresh them in the background for a week.
+/assets/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

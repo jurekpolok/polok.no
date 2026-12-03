@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { loadProjects, localize, publicDir } from "./project-content.mjs";
@@ -53,7 +54,9 @@ const github = icon('<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5
 function image(item, lang, { card = false, lazy = false, behind = false, story = false } = {}) {
   const src = localize(item.src, lang);
   const small = localize(item.small, lang);
-  const sizes = story ? "(max-width: 799px) 92vw, 640px" : card ? "(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px"
+  // On a phone the homepage lists projects as small rows, so its card pictures are drawn about 150px wide.
+  const sizes = story ? "(max-width: 799px) 92vw, 640px" : card === "row" ? "(max-width: 899px) 150px, (max-width: 1200px) 45vw, 540px"
+    : card ? "(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px"
     : "(max-width: 700px) 84vw, (max-width: 1380px) 44vw, 610px";
   const responsive = small ? ` srcset="${escape(small)} 720w, ${escape(src)} 1440w" sizes="${sizes}"` : "";
   const dimensions = Number.isInteger(item.width) && Number.isInteger(item.height) ? ` width="${item.width}" height="${item.height}"` : "";
@@ -94,7 +97,7 @@ function card(project, lang, index, onHomepage) {
   const heading = onHomepage ? "h3" : "h2";
   const actions = links(project, lang);
   return `<article class="project-card" aria-labelledby="title-${id}" data-category="${project.category}" data-tilt>
-      <div class="project-card__image${project.images.length > 1 ? " project-card__image--stack" : ""}">${category(project, lang, "project-category--on-image")}${image(project.images[0], lang, { card: true, lazy: onHomepage || index > 1 })}${project.images.slice(1, 3).map((item) => image(item, lang, { card: true, behind: true })).join("")}</div>
+      <div class="project-card__image${project.images.length > 1 ? " project-card__image--stack" : ""}">${category(project, lang, "project-category--on-image")}${image(project.images[0], lang, { card: onHomepage ? "row" : true, lazy: onHomepage || index > 1 })}${project.images.slice(1, 3).map((item) => image(item, lang, { card: onHomepage ? "row" : true, behind: true })).join("")}</div>
       <div class="project-card__body">
         ${meta(copy)}
         <${heading} id="title-${id}" class="project-card__title"><a href="${route(lang, id)}" aria-labelledby="view-${id} title-${id}">${escape(localize(project.title, lang))}</a></${heading}>
@@ -252,7 +255,7 @@ function homepageProjects(lang) {
 
 function sharedMarkup(homepage, lang, slug) {
   // The two homepages own the navigation, flags, and pre-paint theme script.
-  const head = homepage.match(/  <link rel="icon"[\s\S]+?<script src="[^"]+particles\.js" defer><\/script>/)[0]
+  const head = homepage.match(/  <link rel="icon"[\s\S]+?<script src="[^"]+particles\.js(?:\?v=[0-9a-f]+)?" defer><\/script>/)[0]
     .replace(/(href|src)="(?:\.\.\/)?(?=(?:favicon|apple-touch-icon|assets\/))/g, '$1="/');
   const header = homepage.match(/<header class="header">[\s\S]+?<\/header>/)[0]
     .replace(/^ {8}/gm, "")
@@ -354,6 +357,25 @@ outputs.set("./sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemap.join("\n")}
 </urlset>
 `);
+
+// Every page asks for the stylesheet and scripts with a fingerprint of their content (site.css?v=…), so browsers can keep
+// them for a year (public/_headers) and still fetch a new copy the moment a file changes.
+const fingerprints = new Map();
+const fingerprint = async (asset) => {
+  if (!fingerprints.has(asset)) {
+    const content = await readFile(new URL("." + asset, publicDir));
+    fingerprints.set(asset, createHash("sha256").update(content).digest("hex").slice(0, 10));
+  }
+  return fingerprints.get(asset);
+};
+const assetReference = /((?:\.\.\/|\/)?assets\/(?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(?=")/g;
+for (const [file, content] of outputs) {
+  if (!file.endsWith(".html")) continue;
+  const references = [...new Set([...content.matchAll(assetReference)].map((match) => match[1]))];
+  const versions = new Map();
+  for (const reference of references) versions.set(reference, await fingerprint("/" + reference.replace(/^(\.\.\/|\/)/, "")));
+  outputs.set(file, content.replace(assetReference, (_match, reference) => `${reference}?v=${versions.get(reference)}`));
+}
 
 const changed = [];
 const stale = [];
