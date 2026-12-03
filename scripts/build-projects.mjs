@@ -280,7 +280,7 @@ function page(homepage, lang, project) {
   const description = escape(project?.[lang].summary ?? labels.intro);
   const social = project
     ? project.socialImage ?? { ...project.images[0], path: project.images[0].src }
-    : { path: "/assets/img/og-{lang}.png", width: 1200, height: 630, alt: { nb: "Polok. En ekstra hånd med IT-en.", en: "Polok. An extra hand with your IT." } };
+    : { path: "/assets/img/og-{lang}.png", width: 1200, height: 630, alt: { nb: "polok. Apper, verktøy og IT. Jurek Polok, personlig nettside og portefølje.", en: "polok. Apps, tools and IT. Jurek Polok, personal website and portfolio." } };
   const canonical = origin + route(lang, slug);
   return `<!doctype html>
 ${generatedMarker} Edit content/projects/ or the generator. -->
@@ -298,7 +298,7 @@ ${generatedMarker} Edit content/projects/ or the generator. -->
   <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1a2e2a" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Polok IT Consulting">
+  <meta property="og:site_name" content="Jurek Polok">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
