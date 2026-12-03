@@ -5,6 +5,18 @@
   const root = document.documentElement;
   let stop;
 
+  // The pixel ratio at 100% zoom, remembered per screen. Browsers keep zoom per site, so the page
+  // may open zoomed; the first whole-number ratio seen on a screen is taken as its unzoomed value.
+  function baseRatio() {
+    const key = `particles-base-ratio:${screen.width}x${screen.height}`;
+    let saved;
+    try { saved = Number(localStorage.getItem(key)); } catch {}
+    if (saved) return saved;
+    if (!Number.isInteger(devicePixelRatio)) return Math.max(1, Math.round(devicePixelRatio));
+    try { localStorage.setItem(key, devicePixelRatio); } catch {}
+    return devicePixelRatio;
+  }
+
   function start() {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
@@ -15,9 +27,7 @@
 
     const events = new AbortController();
     const { signal } = events;
-    const radius = 190;
-    const radiusSquared = radius * radius;
-    let width, height, points, pointer, color;
+    let width, height, points, pointer, color, radius, radiusSquared;
     let frame = 0;
 
     function draw() {
@@ -54,8 +64,12 @@
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       context.setTransform(scale, 0, 0, scale, 0, 0);
+      // Browser zoom changes the CSS pixel, so divide by it to keep the stars the same size on screen.
+      const zoom = devicePixelRatio / baseRatio();
+      radius = 190 / zoom;
+      radiusSquared = radius * radius;
       // Scatter the stars within cells so the density stays even and bounded on large displays.
-      const spacing = Math.max(40, Math.sqrt(width * height / 950));
+      const spacing = Math.max(26, Math.sqrt(width * height * zoom * zoom / 2200)) / zoom;
       const columns = Math.max(1, Math.floor(width / spacing));
       const rows = Math.max(1, Math.floor(height / spacing));
       let seed = 137;
@@ -70,8 +84,8 @@
           y: (Math.floor(index / columns) + random()) * height / rows,
           dx: 0,
           dy: 0,
-          size: 0.55 + intensity ** 3 * 1.25,
-          brightness: 0.28 + intensity * 0.40,
+          size: (0.7 + intensity ** 3 * 1.35) / zoom,
+          brightness: 0.3 + intensity * 0.42,
         };
       });
       schedule();

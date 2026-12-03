@@ -33,6 +33,20 @@
       },
       "src": "/assets/img/projects/hearth-pairing-1440.webp",
       "small": "/assets/img/projects/hearth-pairing-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 671,
+      "alt": {
+        "nb": "Hearth viser et bilde i fullskjerm på TV-en, mens mobilen viser køen med det som spilles nå.",
+        "en": "Hearth shows a photo full screen on the TV while the phone shows the queue with what is playing now."
+      },
+      "caption": {
+        "nb": "TV-en viser innholdet, mens køen styres fra mobilen.",
+        "en": "The TV shows the content while the queue is controlled from the phone."
+      },
+      "src": "/assets/img/projects/hearth/queue-1440.webp",
+      "small": "/assets/img/projects/hearth/queue-720.webp"
     }
   ],
   "socialImage": {
@@ -62,5 +76,21 @@
     "decision": "The TV’s computer keeps the queue and downloaded media. The phone connects over the local network.",
     "result": "The source code is public. The GitHub repository documents how to run Hearth from source and build an installer for macOS."
   },
-  "featured": true
+  "featured": true,
+  "category": "app",
+  "storyImages": {
+    "problem": 2,
+    "solution": 1,
+    "decision": {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Diagram: Hearth kjører på maskinen ved TV-en, som har køen, nedlastet musikk og bilder og planlagt avspilling. Mobilene i rommet kobles til over lokalnettet.",
+        "en": "Diagram: Hearth runs on the computer by the TV, which holds the queue, downloaded music and photos and scheduled playback. Phones in the room connect over the local network."
+      },
+      "src": "/assets/img/projects/hearth/how-{lang}-1440.webp",
+      "small": "/assets/img/projects/hearth/how-{lang}-720.webp"
+    },
+    "result": 0
+  }
 }

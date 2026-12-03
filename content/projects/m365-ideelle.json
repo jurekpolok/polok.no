@@ -1,0 +1,100 @@
+{
+  "slug": "m365-ideelle",
+  "title": "Microsoft 365 for nonprofits",
+  "draft": false,
+  "featured": true,
+  "category": "guide",
+  "order": 0.55,
+  "links": {},
+  "images": [
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Microsoft 365 for ideelle: et lysbilde fra seminaret og innholdsfortegnelsen i veiledningen.",
+        "en": "Microsoft 365 for non-profits: a slide from the seminar and the table of contents of the guide."
+      },
+      "src": "/assets/img/projects/m365-ideelle/cover-{lang}-1440.webp",
+      "small": "/assets/img/projects/m365-ideelle/cover-{lang}-720.webp",
+      "caption": {
+        "nb": "En veiledning og et seminar for 19 ideelle organisasjoner.",
+        "en": "A guide and a seminar for 19 non-profit organisations."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Illustrasjon av veiledningen: innholdsfortegnelse med domene, søknad og godkjenning, lisenser, administrasjon, brukere, grupper og adminroller, og sider med steg og skjermbilder.",
+        "en": "Illustration of the guide: a table of contents with domain, application and approval, licences, administration, users, groups and admin roles, and pages with steps and screenshots."
+      },
+      "src": "/assets/img/projects/m365-ideelle/guide-{lang}-1440.webp",
+      "small": "/assets/img/projects/m365-ideelle/guide-{lang}-720.webp",
+      "caption": {
+        "nb": "Veiledningen tar organisasjonen gjennom hele løpet, steg for steg.",
+        "en": "The guide takes an organisation through the whole process, step by step."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Illustrasjon av seminaret: agenda for lørdag og søndag, en sjekkliste fra workshopen og 19 deltakende organisasjoner.",
+        "en": "Illustration of the seminar: the agenda for Saturday and Sunday, a checklist from the workshop and 19 participating organisations."
+      },
+      "src": "/assets/img/projects/m365-ideelle/seminar-{lang}-1440.webp",
+      "small": "/assets/img/projects/m365-ideelle/seminar-{lang}-720.webp",
+      "caption": {
+        "nb": "På seminaret gikk vi gjennom veiledningen, og hver organisasjon jobbet med sitt eget oppsett.",
+        "en": "At the seminar we went through the guide, and each organisation worked on its own setup."
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Illustrasjon av resultatet: organisasjonens eget Microsoft 365 med områder for styret, økonomi, barn og unge, drift, prosjekter og felles, og egne e-postadresser.",
+        "en": "Illustration of the result: the organisation's own Microsoft 365 with areas for the board, finance, children and youth, operations, projects and common files, and its own email addresses."
+      },
+      "src": "/assets/img/projects/m365-ideelle/structure-{lang}-1440.webp",
+      "small": "/assets/img/projects/m365-ideelle/structure-{lang}-720.webp",
+      "caption": {
+        "nb": "Ett sted for filer, e-post og samarbeid, med egne adresser.",
+        "en": "One place for files, email and working together, with its own addresses."
+      }
+    }
+  ],
+  "storyImages": {
+    "problem": {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Illustrasjon av slik det var før: en chattegruppe med flere versjoner av samme plan, e-post mellom private adresser og mapper med kopier på en privat PC.",
+        "en": "Illustration of how it was before: a chat group with several versions of the same plan, email between private addresses and folders of copies on a personal laptop."
+      },
+      "src": "/assets/img/projects/m365-ideelle/before-{lang}-1440.webp",
+      "small": "/assets/img/projects/m365-ideelle/before-{lang}-720.webp"
+    },
+    "solution": 1,
+    "decision": 2,
+    "result": 3
+  },
+  "nb": {
+    "summary": "En komplett veiledning og et seminar som viste 19 norske ideelle organisasjoner hvordan de søker om, setter opp og tar i bruk Microsoft 365 gjennom Microsofts tilbud til ideelle organisasjoner.",
+    "type": "Veiledning og opplæring",
+    "status": "Gjennomført",
+    "problem": "Mange lokale organisasjoner drev frivillig arbeid med private e-postadresser, filer på egne PC-er og dokumenter delt i chattegrupper. Ingen hadde full oversikt, og det som ble laget, forsvant når folk byttet oppgaver.",
+    "solution": "Jeg laget en trinnvis veiledning for hele løpet: søknaden til Microsoft om tilbudet for ideelle organisasjoner, godkjenningen, aktivering av lisensene, domene, brukere, roller og grupper. Veiledningen ble skrevet slik at også frivillige uten IT-bakgrunn kan følge den.",
+    "decision": "Vi i IT holdt et helgeseminar for organisasjonene. Vi gikk gjennom veiledningen, viste med små historier forskjellen på kaos og orden i et prosjekt, og ga en mal for struktur og rutiner. I workshopen jobbet hver organisasjon med sitt eget oppsett og fikk hjelp underveis. Etterpå hjalp vi videre med oppsett og struktur, og holdt veiledningen oppdatert når Microsoft endret tilbudet.",
+    "result": "Mange av organisasjonene har nå sitt eget Microsoft 365 på samme nivå som hovedorganisasjonen, eller nær det. De lokale menighetene har fått mer kontroll over filer, e-post og kontorverktøy, og ett felles sted å jobbe i stedet for spredte innbokser og lister."
+  },
+  "en": {
+    "summary": "A complete guide and a seminar that showed 19 Norwegian non-profit organisations how to apply for, set up and start using Microsoft 365 through Microsoft's offer for non-profits.",
+    "type": "Guide and training",
+    "status": "Completed",
+    "problem": "Many local organisations ran their volunteer work on private email addresses, files on personal laptops and documents shared in chat groups. Nobody had the full picture, and work disappeared when people changed roles.",
+    "solution": "I wrote a step-by-step guide to the whole process: applying to Microsoft for its non-profit offer, the approval, activating the licences, the domain, users, roles and groups. It was written so that volunteers without an IT background could follow it.",
+    "decision": "We in IT ran a weekend seminar for the organisations. We walked through the guide, used short stories to show the difference between chaos and order in a project, and handed out a template for structure and routines. In the workshop, each organisation worked on its own setup and got help along the way. Afterwards we kept helping with setup and structure, and kept the guide up to date when Microsoft changed its offer.",
+    "result": "Many of the organisations now have their own Microsoft 365 on the same level as the main organisation, or close to it. The local congregations have more control over their files, email and office tools, and one shared place to work instead of scattered inboxes and lists."
+  }
+}

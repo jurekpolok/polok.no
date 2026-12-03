@@ -114,6 +114,28 @@ for (const gallery of document.querySelectorAll(".project-gallery")) {
     frameElement.setAttribute("aria-label", `${label.open}: ${images[i].alt}`);
   });
 
+  // The last picture of each round is followed by a wider gap with a small marker, so the loop shows where it starts again.
+  figures.at(-1).classList.add("project-figure--seam");
+
+  // Dots under the strip: one per picture, the one in the middle marked.
+  let dots = [];
+  if (figures.length > 1) {
+    const bar = document.createElement("div");
+    bar.className = "project-gallery__dots";
+    bar.setAttribute("aria-hidden", "true");
+    dots = figures.map(() => bar.appendChild(document.createElement("span")));
+    gallery.after(bar);
+  }
+  let current = -1;
+  const markCurrent = () => {
+    if (!dots.length || !period) return;
+    const index = starts.reduce((best, _, i) =>
+      Math.abs(centerOf(i, phase) - phase) < Math.abs(centerOf(best, phase) - phase) ? i : best, 0);
+    if (index === current) return;
+    current = index;
+    dots.forEach((dot, i) => dot.classList.toggle("is-current", i === index));
+  };
+
   const cloneSet = () => figures.map((figure) => {
     const copy = figure.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
@@ -129,11 +151,12 @@ for (const gallery of document.querySelectorAll(".project-gallery")) {
     if (!period) return;
     phase = ((position % period) + period) % period;
     rail.style.transform = `translate3d(${-(period + phase)}px, 0, 0)`;
+    markCurrent();
   };
 
   // The phase that puts figure i in the middle of the strip, using the copy nearest `near`.
+  let inset = 0;
   const centerOf = (i, near) => {
-    const inset = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
     const target = inset + starts[i] + widths[i] / 2 - gallery.clientWidth / 2;
     return target + period * Math.round((near - target) / period);
   };
@@ -155,6 +178,8 @@ for (const gallery of document.querySelectorAll(".project-gallery")) {
     const first = !period;
     const progress = period ? phase / period : 0;
     const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    inset = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+    const seam = parseFloat(getComputedStyle(figures.at(-1)).marginInlineEnd) || 0;
     period = 0;
     widths = figures.map((figure) => figure.getBoundingClientRect().width);
     starts = widths.map((width) => {
@@ -162,6 +187,8 @@ for (const gallery of document.querySelectorAll(".project-gallery")) {
       period += width + gap;
       return start;
     });
+    period += seam;
+    current = -1;
     const required = Math.ceil(gallery.clientWidth / period);
     if (trailingSets !== required) {
       resetTilt();
@@ -346,4 +373,28 @@ for (const gallery of document.querySelectorAll(".project-gallery")) {
 
   measure();
   if ("ResizeObserver" in window) new ResizeObserver(measure).observe(gallery);
+}
+
+/* The pictures beside the story open in the same viewer, one after another, each titled by its part of the story. */
+const storyFigures = [...document.querySelectorAll(".project-story__figure")];
+if (storyFigures.length) {
+  const items = storyFigures.map((figure) => ({
+    image: figure.querySelector("img"),
+    caption: figure.closest("section")?.querySelector("h2")?.textContent.trim() || "",
+  }));
+  storyFigures.forEach((figure, index) => {
+    figure.tabIndex = 0;
+    figure.setAttribute("role", "button");
+    figure.setAttribute("aria-label", `${label.open}: ${items[index].image.alt}`);
+    const open = () => {
+      viewer ??= createViewer();
+      viewer.show(items, index, figure);
+    };
+    figure.addEventListener("click", open);
+    figure.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      open();
+    });
+  });
 }

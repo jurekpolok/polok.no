@@ -3,6 +3,19 @@
   const root = document.documentElement;
   window.__polok = true;
 
+  // "Back to the homepage" on the project list: when the visitor came from the homepage, go back in history instead,
+  // so they land exactly where they left it. Otherwise the link opens the homepage at the projects.
+  const backHome = document.querySelector("[data-back-home]");
+  if (backHome) {
+    backHome.addEventListener("click", (event) => {
+      let from;
+      try { from = new URL(document.referrer); } catch { return; }
+      if (from.origin !== location.origin || from.pathname !== new URL(backHome.href).pathname || history.length < 2) return;
+      event.preventDefault();
+      history.back();
+    });
+  }
+
   // The failsafe in <head> drops .js if this file was too slow; then there is nothing to enhance.
   if (!root.classList.contains("js")) return;
 
@@ -38,6 +51,32 @@
 
   // The screen is pinned only when the steps are laid out (JavaScript on, and the screen tall enough).
   const pinned = () => marks.length > 1 && marks[1].offsetParent !== null;
+
+  /* The part on show is kept in the address (#om-meg, #prosjekter …), and the language flags point to the same part in
+     the other language, so a reload, a shared link or a switch of language lands in the same place. */
+  const partIds = { nb: ["topp", "om-meg", "prosjekter", "samarbeid", "kontakt"], en: ["top", "about", "projects", "collaborate", "contact"] };
+  const pageLang = root.lang.startsWith("en") ? "en" : "nb";
+  // The flag of the language already on show stays where you are instead of reloading the page at the top.
+  document.querySelectorAll('.lang a[aria-current="page"]').forEach((link) => {
+    link.addEventListener("click", (event) => event.preventDefault());
+  });
+  const langLinks = [...document.querySelectorAll(".lang a[hreflang]")].map((link) => ({
+    link,
+    base: new URL(link.getAttribute("href"), location.href),
+    ids: partIds[link.hreflang.startsWith("en") ? "en" : "nb"],
+  }));
+  let placed = -1;
+  function markPlace(step) {
+    if (!story || step === placed || !partIds[pageLang][step]) return;
+    placed = step;
+    const hash = step > 0 ? `#${partIds[pageLang][step]}` : "";
+    if (location.hash !== hash) history.replaceState(history.state, "", location.pathname + location.search + hash);
+    langLinks.forEach(({ link, base, ids }) => {
+      const url = new URL(base);
+      url.hash = step > 0 ? ids[step] : "";
+      link.href = url.href;
+    });
+  }
   const from = (el) => Number(el.dataset.from);
   const to = (el) => Number(el.dataset.to);
   const posOf = (el, step) => (step < from(el) ? "below" : step > to(el) ? "above" : "current");
@@ -140,6 +179,7 @@
       story.dataset.prev = prev; // leaving the card, the next part waits until the card has emptied
     }
     current = next;
+    if (pinned()) markPlace(next);
   };
 
   // The screen is pinned, so a jump is instant: the parts themselves animate the change, and the steps in between
@@ -288,6 +328,23 @@
     });
   });
 
+  // Without the pinned screen (a short phone), the part on show is the last one whose top has passed the middle.
+  if (story) {
+    let queued = 0;
+    const track = () => {
+      queued = 0;
+      if (pinned()) return;
+      let step = 0;
+      partIds[pageLang].forEach((id, i) => {
+        const part = document.getElementById(id);
+        if (part && part.getBoundingClientRect().top < innerHeight / 2) step = i;
+      });
+      markPlace(step);
+    };
+    addEventListener("scroll", () => { queued ||= requestAnimationFrame(track); }, { passive: true });
+    ready.then(() => requestAnimationFrame(track));
+  }
+
   /* 4. Light or dark. The page follows the system until the visitor picks one; the pick is remembered, and the
         script in <head> applies it before the first paint. The new theme opens out from the toggle in a circle. */
   const toggle = document.querySelector(".theme-toggle");
@@ -381,7 +438,136 @@
     });
   });
 
-  /* 6. The homepage drifts continuously. The project index keeps its swipeable, snapping cards. */
+  /* 6. The business card leans away from the pointer like the other cards, and turns over when dragged sideways. Let go
+        past a quarter turn and it eases over onto its back, rests there a moment, then carries on round to its face;
+        short of that it eases back. The whole card is the email link, so a plain click still writes an email. */
+  const spinner = document.querySelector("[data-spin]");
+  if (spinner) {
+    const turner = spinner.querySelector(".bcard-spin__turn");
+    const max = 5; // degrees of lean at the edge
+    let angle = 0; // the turn, in degrees
+    let tween = 0;
+    let hold = 0;
+    let drag;
+    let dragged = false;
+    let lean = 0;
+
+    const show = () => turner.style.setProperty("--spin", angle.toFixed(2));
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const stopTween = () => {
+      cancelAnimationFrame(tween);
+      tween = 0;
+      clearTimeout(hold);
+    };
+
+    function turnTo(target, duration) {
+      stopTween();
+      const from = angle;
+      if (calm.matches || from === target) {
+        angle = target;
+        return settle(target);
+      }
+      const start = performance.now();
+      spinner.classList.add("is-spinning");
+      const frame = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        angle = from + (target - from) * ease(t);
+        show();
+        if (t < 1) tween = requestAnimationFrame(frame);
+        else settle(target);
+      };
+      tween = requestAnimationFrame(frame);
+    }
+
+    function settle(target) {
+      tween = 0;
+      spinner.classList.remove("is-spinning");
+      const back = Math.abs(Math.round(target / 180)) % 2 === 1;
+      // Keep the number small: face up is 0, the back is 180 (or -180, so the way round stays the same).
+      angle = back ? 180 * Math.sign(target) : 0;
+      show();
+      if (back) hold = setTimeout(() => turnTo(angle + 180 * Math.sign(angle), 1100), 1800);
+    }
+
+    // Leaning away from the pointer, with a soft shine where it is.
+    spinner.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || !leaning.matches || drag?.moving) return;
+      const box = spinner.getBoundingClientRect();
+      const x = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1);
+      const y = Math.min(Math.max((event.clientY - box.top) / box.height, 0), 1);
+      cancelAnimationFrame(lean);
+      lean = requestAnimationFrame(() => {
+        spinner.classList.add("is-tilting");
+        spinner.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        spinner.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        spinner.style.setProperty("--rx", ((0.5 - y) * 2 * max).toFixed(2));
+        spinner.style.setProperty("--ry", ((x - 0.5) * 2 * max).toFixed(2));
+      });
+    });
+    const straighten = () => {
+      cancelAnimationFrame(lean);
+      spinner.classList.remove("is-tilting");
+      spinner.style.removeProperty("--rx");
+      spinner.style.removeProperty("--ry");
+    };
+    spinner.addEventListener("pointerleave", straighten);
+
+    spinner.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, from: angle, moving: false };
+      dragged = false;
+    });
+    spinner.addEventListener("pointermove", (event) => {
+      if (drag?.id !== event.pointerId) return;
+      // The button came up somewhere the release was not reported: finish the turn now.
+      if (event.pointerType === "mouse" && !(event.buttons & 1)) return end(event);
+      const dx = event.clientX - drag.x;
+      if (!drag.moving) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(event.clientY - drag.y)) return;
+        drag.moving = dragged = true;
+        try { spinner.setPointerCapture(event.pointerId); } catch {}
+        stopTween();
+        drag.from = angle;
+        drag.x = event.clientX;
+        straighten();
+        spinner.classList.add("is-spinning");
+        return;
+      }
+      event.preventDefault();
+      // The card follows the pointer: a drag across its whole width turns it half way round, and no further.
+      const turned = Math.max(-180, Math.min(180, dx * 180 / spinner.offsetWidth));
+      angle = drag.from + turned;
+      show();
+    });
+    const end = (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const { moving, from } = drag;
+      drag = undefined;
+      if (!moving) return;
+      // Past a quarter turn beyond the last half turn in the direction it went, it carries on; short of that it falls
+      // back. Measured from a half turn, so a drag that caught the card mid-turn still lands face up or face down.
+      const way = Math.sign(angle - from) || 1;
+      const base = 180 * (way > 0 ? Math.floor(angle / 180) : Math.ceil(angle / 180));
+      const target = Math.abs(angle - base) > 45 ? base + 180 * way : base;
+      turnTo(target, 380 + Math.abs(target - angle) * 3);
+    };
+    // Listen on the window too: as the card turns edge-on the pointer can end up off it, and a release there, or a lost
+    // capture, must still let the card finish its turn instead of leaving it stuck part way round.
+    addEventListener("pointerup", end, true);
+    addEventListener("pointercancel", end, true);
+    spinner.addEventListener("lostpointercapture", end);
+    addEventListener("blur", () => drag && end({ pointerId: drag.id }));
+    // A drag that turned the card is not a click on the email link, nor a drag of the link itself.
+    spinner.addEventListener("click", (event) => {
+      if (!dragged) return;
+      dragged = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    spinner.addEventListener("dragstart", (event) => event.preventDefault());
+  }
+
+  /* 7. The homepage drifts continuously. The project index keeps its swipeable, snapping cards. */
   // Phones list the projects one under another instead, so there is no sideways gesture to fight the page's scroll.
   const loop = phone.matches ? null : document.querySelector("[data-project-loop]");
   if (loop) {
@@ -587,15 +773,34 @@
     measureLoop();
   }
 
+  /* 8. The full project list can show one kind of project at a time: apps, solutions, guides or websites. */
+  const filters = document.querySelector("[data-project-filters]");
+  if (filters) {
+    const list = document.getElementById("project-list");
+    const buttons = [...filters.querySelectorAll("[data-filter]")];
+    filters.hidden = false;
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      const kind = button.dataset.filter;
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      [...list.children].forEach((card) => { card.hidden = kind !== "all" && card.dataset.category !== kind; });
+      list.scrollLeft = 0;
+      list.dispatchEvent(new Event("projects:filtered"));
+    });
+  }
+
   const track = document.querySelector(".projects-page .projects-grid--carousel");
   if (track) {
-    const cards = [...track.children];
+    const allCards = [...track.children];
+    let cards = allCards;
     const controls = document.querySelector(".projects-controls");
     const buttons = [...controls.querySelectorAll("[data-project-step]")];
     const index = controls.querySelector("[data-project-index]");
+    const total = index.nextSibling;
     const status = controls.querySelector("[data-project-status]");
-    const last = cards.length - 1;
-    let active = 0;
+    let last = cards.length - 1;
+    let active = -1;
     let stops = [];
 
     const update = () => {
@@ -604,6 +809,7 @@
       if (closest === active) return;
       active = closest;
       index.textContent = active + 1;
+      if (total?.nodeType === Node.TEXT_NODE) total.textContent = ` / ${cards.length}`;
       status.textContent = `${status.dataset.prefix} ${active + 1} ${status.dataset.of} ${cards.length}`;
       buttons[0].setAttribute("aria-disabled", String(active === 0));
       buttons[1].setAttribute("aria-disabled", String(active === last));
@@ -615,6 +821,14 @@
       stops = cards.map((card, i) => i === last ? end : card.offsetLeft - cards[0].offsetLeft);
       update();
     };
+
+    // After a filter, count and step through only the projects on show.
+    track.addEventListener("projects:filtered", () => {
+      cards = allCards.filter((card) => !card.hidden);
+      last = cards.length - 1;
+      active = -1;
+      measureStops();
+    });
 
     track.addEventListener("scroll", update, { passive: true });
     buttons.forEach((button) => button.addEventListener("click", () => {

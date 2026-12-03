@@ -1,0 +1,142 @@
+{
+  "slug": "stack",
+  "title": "Stack Asset Inventory",
+  "draft": false,
+  "featured": true,
+  "category": "app",
+  "order": 0.5,
+  "links": {},
+  "images": [
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Stack: ikonet og navnet til venstre, og dashbordet på en skjerm og markedsplassen på en mobil til høyre.",
+        "en": "Stack: the icon and name on the left, with the dashboard on a screen and the marketplace on a phone on the right."
+      },
+      "caption": {
+        "nb": "Stack på jobben og på mobilen: dashbordet for oversikten og markedsplassen for de ansatte.",
+        "en": "Stack at the desk and on the phone: the dashboard for the overview and the marketplace for staff."
+      },
+      "src": "/assets/img/projects/stack/cover-{lang}-1440.webp",
+      "small": "/assets/img/projects/stack/cover-{lang}-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Forsiden i Stack med programvarefrister som nærmer seg eller har gått ut, nylig registrert maskinvare og ansatte uten datamaskin.",
+        "en": "The Stack dashboard with software deadlines that are coming up or overdue, newly registered hardware and staff without a computer."
+      },
+      "caption": {
+        "nb": "Forsiden viser det som trenger oppmerksomhet, som frister for fornyelse og oppsigelse.",
+        "en": "The dashboard shows what needs attention, such as renewal and notice deadlines."
+      },
+      "src": "/assets/img/projects/stack/dashboard-1440.webp",
+      "small": "/assets/img/projects/stack/dashboard-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Programvarelisten i Stack med lisenser i bruk, neste frist, månedlig kostnad og hvordan kostnaden er fordelt.",
+        "en": "The Stack software list with seats in use, the next deadline, the monthly cost and how the cost is split."
+      },
+      "caption": {
+        "nb": "All programvare med lisenser, frister og hva den koster hver måned.",
+        "en": "All software with licences, deadlines and what it costs each month."
+      },
+      "src": "/assets/img/projects/stack/software-1440.webp",
+      "small": "/assets/img/projects/stack/software-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Analysesiden i Stack med egen programvarekostnad, hva som faktureres videre og egen kostnad per avdeling.",
+        "en": "The Stack analytics page with our own software cost, what is invoiced on to others and our own cost per department."
+      },
+      "caption": {
+        "nb": "Kostnadene fordeles på organisasjoner og avdelinger.",
+        "en": "Costs are split across organisations and departments."
+      },
+      "src": "/assets/img/projects/stack/costs-1440.webp",
+      "small": "/assets/img/projects/stack/costs-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Fakturagrunnlaget i Stack: en tabell med personer, organisasjon og hvilke produkter og pakker hver av dem faktureres for.",
+        "en": "The Stack invoice basis: a grid of people, their organisation and which products and packages each of them is billed for."
+      },
+      "caption": {
+        "nb": "Fakturagrunnlaget for hver organisasjon, med eksport til PDF og Excel hver måned.",
+        "en": "The invoice basis for each organisation, exported to PDF and Excel every month."
+      },
+      "src": "/assets/img/projects/stack/invoicing-1440.webp",
+      "small": "/assets/img/projects/stack/invoicing-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Markedsplassen i Stack med brukte skjermer, bærbare, stasjonære og en kontorstol, med priser og bud.",
+        "en": "The Stack marketplace with used monitors, laptops, desktops and an office chair, with prices and offers."
+      },
+      "caption": {
+        "nb": "På markedsplassen kan ansatte by på eller kjøpe utstyr som ikke lenger trengs.",
+        "en": "On the marketplace, staff can bid on or buy equipment that is no longer needed."
+      },
+      "src": "/assets/img/projects/stack/marketplace-1440.webp",
+      "small": "/assets/img/projects/stack/marketplace-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Maskinvarelisten i Stack med hver enhet, hvem som bruker den, status, garanti, innkjøpspris og restverdi.",
+        "en": "The Stack hardware list with every device, who uses it, its status, warranty, purchase price and residual value."
+      },
+      "caption": {
+        "nb": "Hver enhet, hvem som bruker den og hva den er verdt i dag.",
+        "en": "Every device, who uses it and what it is worth today."
+      },
+      "src": "/assets/img/projects/stack/hardware-1440.webp",
+      "small": "/assets/img/projects/stack/hardware-720.webp"
+    }
+  ],
+  "nb": {
+    "summary": "Én app for alt utstyret og all programvaren på jobben, med frister, kostnadsfordeling, fakturagrunnlag og en markedsplass.",
+    "type": "Webapp",
+    "status": "I bruk",
+    "problem": "Jeg ville ha ett sted som er enkelt å bruke, med oversikt over alt utstyret vi har, i stedet for lister spredt på flere steder.",
+    "solution": "Det startet som et register for maskinvare og vokste derfra. Nå holder appen også styr på programvare og lisenser, viser frister for fornyelse og oppsigelse, fordeler kostnadene på avdelinger og organisasjoner og lager fakturagrunnlaget hver måned. På markedsplassen kan ansatte by på eller kjøpe utstyr vi ikke trenger lenger.",
+    "decision": "Jeg har bygget appen med hjelp av AI. Den kjører på Microsoft Azure med innlogging med jobbkontoen, og henter enheter og personer automatisk fra systemene vi allerede bruker.",
+    "result": "Alt om utstyr, programvare, kostnader og fakturering ligger nå på ett sted, og fristene dukker opp før det er for sent."
+  },
+  "en": {
+    "summary": "One app for all the equipment and software at work, with deadlines, cost allocation, an invoice basis and a marketplace.",
+    "type": "Web app",
+    "status": "In use",
+    "problem": "I wanted one easy place with an overview of all the equipment we have, instead of lists spread across several places.",
+    "solution": "It started as a hardware register and grew from there. The app now also tracks software and licences, shows renewal and notice deadlines, splits costs across departments and organisations, and builds the invoice basis every month. On the marketplace, staff can bid on or buy equipment we no longer need.",
+    "decision": "I built the app with the help of AI. It runs on Microsoft Azure with sign-in through the work account, and pulls in devices and people automatically from the systems we already use.",
+    "result": "Everything about equipment, software, costs and invoicing is now in one place, and deadlines show up before it is too late."
+  },
+  "storyImages": {
+    "problem": {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Illustrasjon av slik det var før: flere regneark for utstyr, lisenser og fakturagrunnlag, kopier av de samme listene og en huskelapp om en lisens som må sies opp.",
+        "en": "Illustration of how it was before: several spreadsheets for equipment, licences and the invoice basis, copies of the same lists and a sticky note about a licence to cancel."
+      },
+      "src": "/assets/img/projects/stack/before-{lang}-1440.webp",
+      "small": "/assets/img/projects/stack/before-{lang}-720.webp"
+    },
+    "solution": 2,
+    "decision": 0,
+    "result": 1
+  }
+}

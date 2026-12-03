@@ -14,8 +14,8 @@ const languages = {
     home: "/", locale: "nb_NO", title: "Prosjekter", heading: "Ting jeg har", accent: "bygget.",
     intro: "Apper, verktøy og løsninger – fra egne idéer til praktiske behov.",
     sectionId: "prosjekter",
-    view: "Se prosjektet", back: "Alle prosjekter", collaborators: "Samarbeid",
-    sections: { problem: "Utgangspunktet", solution: "Løsningen", decision: "Et viktig valg", result: "Resultat",
+    view: "Se prosjektet", back: "Alle prosjekter", toHome: "Tilbake til forsiden", findOut: { title: "Vil du vite mer?", website: "Nettsiden er publisert, så du kan se den selv.", app: "Appen er publisert, så du kan prøve den selv.", demo: "Det finnes en demo du kan prøve.", repository: "Koden er åpen, så du kan lese den eller bruke den selv." }, categories: { app: "App", guide: "Veiledning", website: "Nettside" }, all: "Alle", filterLabel: "Vis prosjekter", more: { title: "Se andre prosjekter", text: "Alle prosjektene mine, samlet på ett sted." }, collaborators: "Samarbeid",
+    sections: { problem: "Utgangspunktet", solution: "Løsningen", decision: "Slik er den laget", result: "Resultat",
       learning: "Det jeg lærte", next: "Neste steg" },
     links: { website: "Åpne nettsiden", app: "Åpne appen", repository: "Kildekode", demo: "Se demo" },
     newTab: "(åpner i ny fane)",
@@ -27,8 +27,8 @@ const languages = {
     home: "/en/", locale: "en_GB", title: "Projects", heading: "Things I’ve", accent: "built.",
     intro: "Apps, tools, and solutions shaped by my own ideas and practical needs.",
     sectionId: "projects",
-    view: "View project", back: "All projects", collaborators: "Collaborators",
-    sections: { problem: "The starting point", solution: "The solution", decision: "A design decision", result: "Outcome",
+    view: "View project", back: "All projects", toHome: "Back to the homepage", findOut: { title: "Want to find out more?", website: "The site is live, so you can see it for yourself.", app: "The app is live, so you can try it yourself.", demo: "There is a demo you can try.", repository: "The code is open, so you can read it or use it yourself." }, categories: { app: "App", guide: "Guide", website: "Website" }, all: "All", filterLabel: "Show projects", more: { title: "Check out other projects", text: "All my projects, gathered in one place." }, collaborators: "Collaborators",
+    sections: { problem: "The starting point", solution: "The solution", decision: "How it’s built", result: "Outcome",
       learning: "What I learned", next: "Next steps" },
     links: { website: "Open website", app: "Open app", repository: "Source code", demo: "View demo" },
     newTab: "(opens in a new tab)",
@@ -50,14 +50,16 @@ const external = icon('<path d="M7 17 17 7M7 7h10v10"/>');
 // Use the same Tabler GitHub mark as the profile link.
 const github = icon('<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>');
 
-function image(item, lang, { card = false, lazy = false } = {}) {
+function image(item, lang, { card = false, lazy = false, behind = false, story = false } = {}) {
   const src = localize(item.src, lang);
   const small = localize(item.small, lang);
-  const sizes = card ? "(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px"
+  const sizes = story ? "(max-width: 799px) 92vw, 640px" : card ? "(max-width: 899px) 90vw, (max-width: 1200px) 45vw, 540px"
     : "(max-width: 700px) 84vw, (max-width: 1380px) 44vw, 610px";
   const responsive = small ? ` srcset="${escape(small)} 720w, ${escape(src)} 1440w" sizes="${sizes}"` : "";
   const dimensions = Number.isInteger(item.width) && Number.isInteger(item.height) ? ` width="${item.width}" height="${item.height}"` : "";
-  return `<img src="${escape(small || src)}"${responsive}${dimensions} alt="${escape(item.alt[lang])}" decoding="async"${lazy ? ' loading="lazy"' : ""}>`;
+  // A screenshot stacked behind the cover only hints that there are more, so screen readers skip it.
+  const alt = behind ? ' class="project-card__behind" alt="" aria-hidden="true"' : ` alt="${escape(item.alt[lang])}"`;
+  return `<img src="${escape(small || src)}"${responsive}${dimensions}${alt} decoding="async"${lazy || behind ? ' loading="lazy"' : ""}>`;
 }
 
 function links(project, lang, klass = "") {
@@ -71,6 +73,16 @@ function links(project, lang, klass = "") {
   }).join("\n");
 }
 
+// What kind of project it is, so a visitor sees at once whether it is an app, a solution, a guide or a website.
+const categoryIcons = {
+  app: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  guide: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  website: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+};
+function category(project, lang, klass = "") {
+  return `<span class="project-category project-category--${project.category}${klass ? ` ${klass}` : ""}">${icon(categoryIcons[project.category])}${languages[lang].categories[project.category]}</span>`;
+}
+
 function meta(copy) {
   return `<p class="project-meta">${escape(copy.type)} <span aria-hidden="true"></span> ${escape(copy.status)}</p>`;
 }
@@ -81,11 +93,11 @@ function card(project, lang, index, onHomepage) {
   const id = project.slug;
   const heading = onHomepage ? "h3" : "h2";
   const actions = links(project, lang);
-  return `<article class="project-card" aria-labelledby="title-${id}" data-tilt>
-      <div class="project-card__image">${image(project.images[0], lang, { card: true, lazy: onHomepage || index > 1 })}</div>
+  return `<article class="project-card" aria-labelledby="title-${id}" data-category="${project.category}" data-tilt>
+      <div class="project-card__image${project.images.length > 1 ? " project-card__image--stack" : ""}">${category(project, lang, "project-category--on-image")}${image(project.images[0], lang, { card: true, lazy: onHomepage || index > 1 })}${project.images.slice(1, 3).map((item) => image(item, lang, { card: true, behind: true })).join("")}</div>
       <div class="project-card__body">
         ${meta(copy)}
-        <${heading} id="title-${id}" class="project-card__title"><a href="${route(lang, id)}" aria-labelledby="view-${id} title-${id}">${escape(project.title)}</a></${heading}>
+        <${heading} id="title-${id}" class="project-card__title"><a href="${route(lang, id)}" aria-labelledby="view-${id} title-${id}">${escape(localize(project.title, lang))}</a></${heading}>
         <p class="project-card__text">${escape(copy.summary)}</p>
         <div class="project-card__actions">
           <span class="project-card__view" id="view-${id}">${labels.view} ${arrow}</span>
@@ -107,19 +119,50 @@ function gallery(project, lang) {
     </section>`;
 }
 
+// The end of a project page: where to see more, when the project has a public link. Projects without one skip it.
+function findOut(project, lang) {
+  const labels = languages[lang];
+  const order = ["website", "app", "demo", "repository"];
+  const found = order.flatMap((key) => {
+    const url = localize(project.links?.[key], lang);
+    return url ? [[key, url]] : [];
+  });
+  if (!found.length) return "";
+  const buttons = found.map(([key, url], i) => {
+    const isGitHub = key === "repository" && new URL(url).hostname === "github.com";
+    const content = isGitHub ? `${github}GitHub` : `${labels.links[key]}${external}`;
+    return `<a class="btn${i ? " btn--outline" : ""}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${content}<span class="sr-only"> ${labels.newTab}</span></a>`;
+  });
+  return `<section class="project-findout" aria-labelledby="findout-title">
+        <h2 id="findout-title">${labels.findOut.title}</h2>
+        <p>${labels.findOut[found[0][0]]}</p>
+        <div class="project-findout__actions">${buttons.join("")}</div>
+      </section>`;
+}
+
 function detail(project, lang) {
   const copy = project[lang];
   const labels = languages[lang];
   const actions = links(project, lang, "btn btn--outline");
   const nextProject = projects[(projects.indexOf(project) + 1) % projects.length];
-  const story = Object.entries(labels.sections).flatMap(([key, title]) => copy[key]
-    ? [`<section class="project-story__${key}"><h2>${title}</h2><p>${escape(copy[key])}</p></section>`] : []);
+  // With pictures, each part of the story sits beside one, on alternating sides, so the page shows what the text says.
+  const pictured = Object.keys(project.storyImages ?? {}).length > 0;
+  const story = Object.entries(labels.sections).flatMap(([key, title]) => {
+    if (!copy[key]) return [];
+    const picture = project.storyImages?.[key];
+    const figure = picture ? `
+          <figure class="project-story__figure">${image(picture, lang, { lazy: true, story: true })}</figure>` : "";
+    return [`<section class="project-story__${key}${picture ? " has-figure" : ""}">${figure}
+          <div class="project-story__text"><h2>${title}</h2><p>${escape(copy[key])}</p></div>
+        </section>`];
+  });
   return `<div class="wrap">
       <a class="project-back" href="${route(lang)}"><span aria-hidden="true">←</span> ${labels.back}</a>
       <header class="projects-intro project-detail__intro">
         <div>
+          ${category(project, lang)}
           ${meta(copy)}
-          <h1 id="project-content" tabindex="-1">${escape(project.title)}</h1>
+          <h1 id="project-content" tabindex="-1">${escape(localize(project.title, lang))}</h1>
           <p class="project-detail__summary">${escape(copy.summary)}</p>
         </div>${actions ? `
         <div class="project-links project-detail__actions">${actions}</div>` : ""}
@@ -127,15 +170,34 @@ function detail(project, lang) {
     </div>
     ${gallery(project, lang)}${story.length || copy.collaborators?.length || nextProject !== project ? `
     <div class="wrap">
-      ${story.length ? `<div class="project-story">
+      ${story.length ? `<div class="project-story${pictured ? " project-story--pictured" : ""}">
         ${story.join("\n        ")}
       </div>` : ""}${copy.collaborators?.length ? `
       <p class="project-detail__collaborators"><strong>${labels.collaborators}</strong> ${escape(copy.collaborators.join(", "))}</p>` : ""}
+      ${findOut(project, lang)}
       ${nextProject !== project ? `<a class="project-next" href="${route(lang, nextProject.slug)}">
-        <span><span class="project-next__label">${labels.nextProject}</span><strong>${escape(nextProject.title)}</strong></span>
+        <span><span class="project-next__label">${labels.nextProject}</span><strong>${escape(localize(nextProject.title, lang))}</strong></span>
         ${arrow}
       </a>` : ""}
     </div>` : ""}`;
+}
+
+// The last card in the homepage carousel: the same size as the others, but it leads to the full list.
+function moreCard(lang) {
+  const labels = languages[lang];
+  return `<article class="project-card project-card--more" aria-labelledby="title-more-projects" data-tilt>
+      <div class="project-card__image project-card__more-art" aria-hidden="true">
+        <span class="project-card__more-arrow">${icon('<path d="M5 12h14m-7-7 7 7-7 7"/>')}</span>
+      </div>
+      <div class="project-card__body">
+        <p class="project-meta">${labels.title}</p>
+        <h3 id="title-more-projects" class="project-card__title"><a href="${route(lang)}">${labels.more.title}</a></h3>
+        <p class="project-card__text">${labels.more.text}</p>
+        <div class="project-card__actions">
+          <span class="project-card__view">${labels.back} ${arrow}</span>
+        </div>
+      </div>
+    </article>`;
 }
 
 function projectList(lang, items, onHomepage = false) {
@@ -143,7 +205,8 @@ function projectList(lang, items, onHomepage = false) {
   const count = items.length;
   const carousel = count > 1;
   return `<div class="projects-grid${carousel ? " projects-grid--carousel" : ""}" id="project-list"${onHomepage && carousel ? " data-project-loop" : ""}>
-    ${items.map((project, index) => card(project, lang, index, onHomepage)).join("\n    ")}
+    ${items.map((project, index) => card(project, lang, index, onHomepage)).join("\n    ")}${onHomepage ? `
+    ${moreCard(lang)}` : ""}
     </div>${carousel && !onHomepage ? `
     <div class="projects-controls" role="group" aria-label="${controls.label}" hidden>
       <button type="button" class="btn btn--outline" aria-label="${controls.previous}" aria-controls="project-list" aria-disabled="true" data-project-step="-1">${icon('<path d="M19 12H5m7 7-7-7 7-7"/>')}</button>
@@ -153,12 +216,25 @@ function projectList(lang, items, onHomepage = false) {
     </div>` : ""}`;
 }
 
+// Buttons above the full list that show one category at a time (site.js); without JavaScript every project shows.
+function filters(lang) {
+  const labels = languages[lang];
+  const used = Object.keys(labels.categories).filter((key) => projects.some((project) => project.category === key));
+  const button = (key, text, count) => `<button type="button" class="project-filter" data-filter="${key}" aria-pressed="${key === "all"}">${text} <span>${count}</span></button>`;
+  return `<div class="project-filters" role="group" aria-label="${labels.filterLabel}" data-project-filters hidden>
+      ${button("all", labels.all, projects.length)}
+      ${used.map((key) => button(key, labels.categories[key], projects.filter((project) => project.category === key).length)).join("\n      ")}
+    </div>`;
+}
+
 function overview(lang) {
   const labels = languages[lang];
-  return `<header class="projects-intro">
+  return `<a class="project-back" href="${labels.home}#${labels.sectionId}" data-back-home><span aria-hidden="true">←</span> ${labels.toHome}</a>
+    <header class="projects-intro">
       <h1 id="project-content" tabindex="-1">${labels.heading} <span>${labels.accent}</span></h1>
       <p>${labels.intro}</p>
     </header>
+    ${filters(lang)}
     ${projectList(lang, projects)}`;
 }
 
@@ -200,7 +276,7 @@ function page(homepage, lang, project) {
   const labels = languages[lang];
   const slug = project?.slug;
   const shared = sharedMarkup(homepage, lang, slug);
-  const title = escape((project?.title ?? labels.title) + " · Polok");
+  const title = escape((project ? localize(project.title, lang) : labels.title) + " · Polok");
   const description = escape(project?.[lang].summary ?? labels.intro);
   const social = project
     ? project.socialImage ?? { ...project.images[0], path: project.images[0].src }

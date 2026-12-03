@@ -554,6 +554,14 @@ svg {
   position: relative;
 }
 
+/* On tall desktop windows, such as when the page is zoomed out, move the pages down towards the middle instead of
+   leaving them at the top with empty space below. */
+@media (min-width: 900px) {
+  .story {
+    --top-pad: calc(clamp(8px, (100svh - 565px) * 0.14, 96px) + max(0px, (100svh - 900px) * 0.36));
+  }
+}
+
 /* One invisible step per screen of scrolling: the landing, the four services, how I work, about, and the card. */
 .story__mark {
   display: none;
@@ -1013,6 +1021,20 @@ svg {
 .sidebar__name {
   display: block;
   white-space: nowrap;
+}
+
+/* Back to the very top: above the parts, a little apart from them and quieter. */
+.sidebar__top {
+  margin-bottom: 10px;
+}
+
+.sidebar__top .sidebar__stop {
+  color: var(--text-3, var(--text-2));
+}
+
+.sidebar__top .sidebar__stop:hover,
+.sidebar__top .sidebar__stop:focus-visible {
+  color: var(--text);
 }
 
 .sidebar__name > span {
@@ -1534,6 +1556,82 @@ a.chip:hover {
 .bcard__row {
   position: relative;
   z-index: 1;
+}
+
+/* The card leans away from the pointer (the outer layer, eased in CSS) and turns about its upright when dragged (the
+   inner layer; site.js sets --spin every frame). Front and back are stacked in one cell, each hidden while it faces
+   away, so the card shows its back half way round. */
+.bcard-spin {
+  display: grid;
+  transform: perspective(1600px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  transform-style: preserve-3d;
+  touch-action: pan-y pinch-zoom;
+}
+
+.bcard-spin__turn {
+  display: grid;
+  transform: rotateY(calc(var(--spin, 0) * 1deg));
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .js .bcard-spin {
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js .bcard-spin.is-tilting {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .js .bcard-spin.is-tilting .bcard::after {
+    opacity: 0.28;
+  }
+
+  /* While it turns, the shine and the deep shadow would swing with it; the card keeps only a soft one. */
+  .js .bcard-spin.is-spinning .bcard::after {
+    opacity: 0;
+  }
+}
+
+.bcard-spin.is-spinning .bcard {
+  filter: drop-shadow(0 10px 18px rgba(26, 46, 42, 0.16));
+}
+
+.bcard-spin__turn > .bcard {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* The shine on the back is mirrored, since the card is turned. */
+.bcard--back::after {
+  background: radial-gradient(circle at calc(100% - var(--mx, 50%)) var(--my, 50%), var(--glare), transparent 55%);
+}
+
+.js .bcard-spin.is-spinning,
+.js .bcard-spin.is-spinning * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* The back: the wordmark alone, large and in the middle. */
+.bcard.bcard--back {
+  rotate: y 180deg;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 0;
+}
+
+.bcard__logo {
+  position: relative;
+  z-index: 1;
+  width: 46%;
+  height: auto;
+  color: var(--text);
+}
+
+.bcard__logo .wordmark__dot {
+  fill: var(--accent);
 }
 
 .bcard__mark {
@@ -2771,6 +2869,11 @@ a.chip:hover {
     display: none;
   }
 
+  /* The tabs along the top have no room for it, and the brand in the header already leads to the top. */
+  .js .sidebar__top {
+    display: none;
+  }
+
   .js .sidebar__name > span {
     padding: 0;
   }
@@ -2923,14 +3026,10 @@ a.chip:hover {
     transition: transform 700ms var(--ease-out), box-shadow 400ms var(--ease-out), border-color 230ms var(--ease);
   }
 
-  .js .bcard[data-tilt] {
+  /* The card's faces only carry its entrance; the lean is on .bcard-spin around them. */
+  .js .bcard-spin .bcard {
     transform-origin: 50% 100%;
-    transform: perspective(1600px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
-    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 640ms var(--ease-out), translate 900ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .js .bcard.is-tilting {
-    transition: transform 160ms var(--ease-out), opacity 640ms var(--ease-out), translate 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 640ms var(--ease-out), translate 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 300ms var(--ease-out);
   }
 
   /* While the pointer moves the card follows it closely; on leaving it settles back slowly. */
@@ -2946,10 +3045,6 @@ a.chip:hover {
 
   .js [data-tilt].is-tilting::after {
     opacity: 1;
-  }
-
-  .js .bcard.is-tilting::after {
-    opacity: 0.28;
   }
 }
 
@@ -3320,6 +3415,213 @@ a.chip:hover {
   max-height: 100%;
 }
 
+/* What kind of project it is: a coloured label on the card's picture and above the title on the project page. */
+.project-category {
+  --category: #8a6a2f;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--category) 14%, var(--bg));
+  color: color-mix(in srgb, var(--category) 82%, var(--text));
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--category) 30%, transparent);
+}
+
+.project-category .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.project-category--app { --category: #b4532a; }
+.project-category--guide { --category: #2f5f9e; }
+.project-category--website { --category: #4d7a3a; }
+
+.project-card__image {
+  position: relative;
+}
+
+.project-category--on-image {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: 12px;
+  background: color-mix(in srgb, var(--category) 12%, #fff);
+  color: color-mix(in srgb, var(--category) 88%, #000);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25), inset 0 0 0 1px color-mix(in srgb, var(--category) 25%, transparent);
+}
+
+.project-detail__intro .project-category {
+  margin-bottom: 14px;
+}
+
+/* Buttons above the full list that show one kind of project at a time. */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(18px, 3vw, 28px);
+}
+
+.project-filters[hidden] {
+  display: none;
+}
+
+.project-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.project-filter span {
+  color: var(--text-3, var(--text-2));
+  font-size: 13px;
+}
+
+.project-filter:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+.project-filter[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.project-filter[aria-pressed="true"] span {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.project-filter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-category][hidden] {
+  display: none !important;
+}
+
+/* The card that leads to every project: the same frame as the others, but in brass all over, with an arrow in place of
+   a picture, so it stands out from the projects. */
+.project-card--more {
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+}
+
+.project-card__more-art {
+  background: none;
+}
+
+.project-card__more-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 22%, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  transition: translate 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card__more-arrow .icon {
+  width: 42%;
+  height: 42%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card--more:hover .project-card__more-arrow {
+    translate: 6px 0;
+  }
+}
+
+/* More than one screenshot: the cover on top and the others in a stack behind it, peeking out above. Under the
+   pointer the stack fans out a little, as if lifted at the corner. */
+.project-card__image > img {
+  grid-area: 1 / 1;
+}
+
+/* Room above the cover for the ones behind to show. */
+.project-card__image--stack {
+  padding-top: calc(clamp(16px, 3vw, 32px) + 4%);
+}
+
+.project-card__image--stack > img:not(.project-card__behind) {
+  z-index: 3;
+}
+
+.project-card__behind {
+  z-index: 2;
+  filter: brightness(0.92);
+  translate: 0 -7%;
+  scale: 0.92;
+}
+
+.project-card__behind + .project-card__behind {
+  z-index: 1;
+  filter: brightness(0.84);
+  translate: 0 -13%;
+  scale: 0.84;
+}
+
+/* The pictures are part of the card's link: a click anywhere on them opens the project. */
+.project-card__image img {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Slide out and back in at the same unhurried pace, on the compositor, so the motion stays smooth both ways. */
+  .project-card__image--stack > img {
+    transition:
+      translate 720ms cubic-bezier(0.22, 1, 0.36, 1),
+      rotate 720ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 720ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: translate, rotate;
+    backface-visibility: hidden;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-card__image--stack > img:not(.project-card__behind) {
+    translate: 0 4%;
+  }
+
+  .project-card:hover .project-card__behind {
+    translate: 9% -9%;
+    rotate: 4deg;
+  }
+
+  .project-card:hover .project-card__behind + .project-card__behind {
+    translate: -9% -13%;
+    rotate: -4deg;
+  }
+}
+
+/* The phone list has room for the cover only. */
+@media (max-width: 899px) {
+  .scene--projects .project-card__behind {
+    display: none;
+  }
+}
+
 .project-card__body {
   display: flex;
   flex: 1;
@@ -3592,6 +3894,46 @@ a.chip:hover {
   margin-inline: 0;
 }
 
+/* Where the round starts again: a wider gap after the last picture, with a small loop mark in the middle of it. */
+.project-gallery[data-loop-ready] .project-figure--seam {
+  position: relative;
+  margin-inline-end: clamp(28px, 4vw, 56px);
+}
+
+.project-gallery[data-loop-ready] .project-figure--seam::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--shot-height) / 2);
+  left: 100%;
+  width: clamp(28px, 4vw, 56px);
+  height: 22px;
+  translate: 0 -50%;
+  background:
+    radial-gradient(circle, var(--accent) 3px, transparent 3.5px) center / 100% 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat;
+  opacity: 0.9;
+}
+
+.project-gallery__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.project-gallery__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 22%, transparent);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 320ms ease;
+}
+
+.project-gallery__dots span.is-current {
+  width: 22px;
+  background: var(--accent);
+}
+
 
 
 .project-gallery.is-dragging {
@@ -3822,8 +4164,123 @@ a.chip:hover {
   font-size: clamp(16px, 1.8vw, 20px);
 }
 
+/* The story with pictures: each part is a row, its picture on one side and its text on the other, swapping sides
+   from row to row. */
+.project-story--pictured {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-story--pictured section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 72px);
+  padding-block: clamp(28px, 5vw, 64px);
+}
+
+.project-story--pictured section.has-figure {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.project-story--pictured section.has-figure:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
+.project-story--pictured section.has-figure:nth-child(even) .project-story__figure {
+  order: 2;
+}
+
+.project-story--pictured p,
+.project-story--pictured :is(.project-story__problem, .project-story__solution) p {
+  color: var(--text-2);
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.6;
+}
+
+.project-story__figure {
+  margin: 0;
+  padding: clamp(10px, 1.6vw, 18px);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+}
+
+/* A story picture opens full screen, like the gallery (project-gallery.js). */
+.js .project-story__figure {
+  cursor: zoom-in;
+  transition: translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .js .project-story__figure:hover {
+    translate: 0 -3px;
+  }
+}
+
+.project-story__figure:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.project-story__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: var(--lift-shadow);
+}
+
+@media (max-width: 799px) {
+  .project-story--pictured section.has-figure,
+  .project-story--pictured section.has-figure:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .project-story--pictured section.has-figure:nth-child(even) .project-story__figure {
+    order: 0;
+  }
+}
+
 .project-detail__collaborators {
   margin-top: 20px;
+}
+
+/* The end of a project page: a calm panel pointing to the live site or the code, when there is one. */
+.project-findout {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: clamp(32px, 6vw, 72px);
+  padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 40px);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+  text-align: center;
+}
+
+.project-findout h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 40px);
+  letter-spacing: -0.035em;
+}
+
+.project-findout p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text-2);
+  font-size: clamp(16px, 1.6vw, 19px);
+}
+
+.project-findout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.project-findout + .project-next {
+  margin-top: clamp(24px, 4vw, 40px);
 }
 
 .project-next {
@@ -3968,6 +4425,15 @@ a.chip:hover {
   scroll-snap-type: none;
   scrollbar-width: none;
   mask-image: linear-gradient(to right, transparent, #000 var(--carousel-edge), #000 calc(100% - var(--carousel-edge)), transparent);
+}
+
+/* On wide windows, such as when the page is zoomed out, the carousel reaches out past the text column into the
+   empty space on both sides (stopping short of the sidebar), so more projects are in view at the same card size. */
+@media (min-width: 900px) {
+  .scene--projects .projects-grid--carousel {
+    --carousel-reach: clamp(0px, (100vw - var(--max-w)) / 2 - 300px, 480px);
+    margin-inline: calc(-1 * var(--carousel-reach));
+  }
 }
 
 .scene--projects .projects-grid--carousel::-webkit-scrollbar {

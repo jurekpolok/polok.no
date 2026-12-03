@@ -1,0 +1,114 @@
+{
+  "slug": "kantine",
+  "title": "Kantine App",
+  "draft": false,
+  "featured": true,
+  "category": "app",
+  "order": 0,
+  "links": {},
+  "images": [
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Kantine App: navnet og ikonet til venstre, og adminpanelet på en skjerm og ukeoversikten på en mobil til høyre.",
+        "en": "Kantine App: the name and icon on the left, with the admin panel on a screen and the week view on a phone on the right."
+      },
+      "caption": {
+        "nb": "Én app med to sider: adminpanelet for kantinen og påmeldingen for de ansatte.",
+        "en": "One app with two sides: the admin panel for the canteen and sign-up for employees."
+      },
+      "src": "/assets/img/projects/kantine/cover-{lang}-1440.webp",
+      "small": "/assets/img/projects/kantine/cover-{lang}-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Tre mobilskjermer med Kantine-appen: ukeoversikten med påmeldte dager og gjester, månedskalenderen og valg av allergier.",
+        "en": "Three phone screens of the Kantine app: the week view with registered days and guests, the month calendar and the allergy picker."
+      },
+      "caption": {
+        "nb": "For de ansatte: meld deg på med ett trykk, se hele måneden og legg inn allergier én gang.",
+        "en": "For employees: sign up with one tap, see the whole month and set allergies once."
+      },
+      "src": "/assets/img/projects/kantine/phones-{lang}-1440.webp",
+      "small": "/assets/img/projects/kantine/phones-{lang}-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Adminpanelet i Kantine-appen med antall påmeldte per dag denne uken og en allergirapport med navn.",
+        "en": "The Kantine admin panel with the number signed up each day this week and an allergy report with names."
+      },
+      "caption": {
+        "nb": "Kantinen ser hvor mange som kommer hver dag, og hvem som har hvilke allergier.",
+        "en": "The canteen sees how many are coming each day, and who has which allergies."
+      },
+      "src": "/assets/img/projects/kantine/overview-{lang}-1440.webp",
+      "small": "/assets/img/projects/kantine/overview-{lang}-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Påmeldingsoversikten i adminpanelet: en tabell med ansatte og ukedager, allergier og gjesteforespørsler som kan godkjennes.",
+        "en": "The registrations view in the admin panel: a grid of employees and weekdays, with allergies and guest requests to approve."
+      },
+      "caption": {
+        "nb": "Alle påmeldinger for uka på ett sted, med gjesteforespørsler som godkjennes med ett trykk.",
+        "en": "Every registration for the week in one place, with guest requests approved in one tap."
+      },
+      "src": "/assets/img/projects/kantine/registrations-{lang}-1440.webp",
+      "small": "/assets/img/projects/kantine/registrations-{lang}-720.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Rapportsiden i adminpanelet med antall personer, lunsjer og gjester for måneden og en oversikt per ukedag.",
+        "en": "The reports page in the admin panel with people, lunches and guests for the month and a breakdown by weekday."
+      },
+      "caption": {
+        "nb": "Statistikk over tid, med eksport til Excel.",
+        "en": "Statistics over time, with export to Excel."
+      },
+      "src": "/assets/img/projects/kantine/reports-{lang}-1440.webp",
+      "small": "/assets/img/projects/kantine/reports-{lang}-720.webp"
+    }
+  ],
+  "nb": {
+    "summary": "En app for lunsjpåmelding i kantina på jobben, som har gjort hverdagen enklere for både kantinesjefen og de rundt 100 som spiser lunsj.",
+    "type": "Webapp",
+    "status": "I bruk",
+    "problem": "Hver uke ble det sendt ut et Microsoft Forms-skjema der navn og allergier måtte fylles inn på nytt. Folk glemte hvilke dager de var påmeldt, og hver endring ble en ny melding til kantinesjefen, som måtte holde oversikten i hodet.",
+    "solution": "En app med to sider. De ansatte melder seg på og av med ett trykk, legger inn allergier én gang og kan be om å ta med gjester. Kantinen får et adminpanel med antall per dag, allergirapport, godkjenning av forespørsler, lister til utskrift, statistikk og påminnelser som sendes rett til mobilen.",
+    "decision": "Jeg bygget appen med Claude Code på rundt én uke med kveldsarbeid. Den kjører på Microsoft Azure med innlogging med jobbkontoen og er billig å drifte.",
+    "result": "Kantinesjefen slipper skjemaer, meldinger og Excel-lister og styrer alt fra mobilen, så hun kan bruke tiden på jobben sin. For de rundt 100 som spiser lunsj, tar påmeldingen nå bare noen sekunder."
+  },
+  "en": {
+    "summary": "A lunch sign-up app for the canteen at work that has made the day easier for both the canteen manager and the roughly 100 people who eat lunch.",
+    "type": "Web app",
+    "status": "In use",
+    "problem": "Every week a Microsoft Forms survey went out, and names and allergies had to be filled in again each time. People forgot which days they had signed up for, and every change meant another message to the canteen manager, who had to keep track of it all in her head.",
+    "solution": "An app with two sides. Employees sign up or cancel with one tap, set their allergies once and can ask to bring guests. The canteen gets an admin panel with numbers per day, an allergy report, approval of requests, printable lists, statistics and reminders sent straight to people’s phones.",
+    "decision": "I built the app with Claude Code in about a week of evenings. It runs on Microsoft Azure with sign-in through the work account and is cheap to run.",
+    "result": "The canteen manager no longer deals with forms, messages and Excel lists, and runs everything from her phone, so she can focus on her actual job. For the roughly 100 people who eat lunch, signing up now takes seconds."
+  },
+  "storyImages": {
+    "problem": {
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Illustrasjon av slik det var før: det samme påmeldingsskjemaet hver uke, mange meldinger til kantinesjefen og en liste i Excel som ble ordnet for hånd.",
+        "en": "Illustration of how it was before: the same sign-up form every week, lots of messages to the canteen manager and an Excel list sorted by hand."
+      },
+      "src": "/assets/img/projects/kantine/before-{lang}-1440.webp",
+      "small": "/assets/img/projects/kantine/before-{lang}-720.webp"
+    },
+    "solution": 1,
+    "decision": 0,
+    "result": 2
+  }
+}
