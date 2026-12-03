@@ -301,7 +301,7 @@ ${generatedMarker} Edit content/projects/ or the generator. -->
   <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1a2e2a" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Jurek Polok">
+  <meta property="og:site_name" content="Polok.">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
