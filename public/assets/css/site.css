@@ -1658,7 +1658,9 @@ a.chip:hover {
   pointer-events: none;
 }
 
-.bcard__photo img {
+/* Its specificity stays at one class, so the theme rules below can hide the portrait for the other theme (and the
+   hidden one is then never downloaded). */
+.bcard__img {
   display: block;
   width: 100%;
   height: 100%;

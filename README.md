@@ -111,6 +111,10 @@ Projects with both a desktop and a phone view get a standard cover: the app's ic
 
 Then run `npm run cover -- <slug>`. It needs Google Chrome, and writes `public/assets/img/projects/<slug>/cover-nb-1440.webp`, `cover-en-1440.webp` and their 720 versions. List `/assets/img/projects/<slug>/cover-{lang}-1440.webp` (with the 720 version as `small`) first in the manifest's images, and run the project build.
 
+### Caching
+
+`public/_headers` tells Cloudflare how long browsers keep each file. The stylesheet, scripts and fonts are kept for a year, pictures for a day, and pages are always checked. Because the stylesheet and scripts are kept so long, every page asks for them with a fingerprint of their content (`site.css?v=…`). Run `npm run projects:build` after changing `site.css` or a script, or the pages keep pointing at the old copy; `npm run projects:check` catches it.
+
 For an AI coding assistant, use a prompt like:
 
 > Add **[project name]** to the Polok portfolio using the project workflow. Use the attached screenshots in the order provided. Base the Norwegian and English copy on **[project notes]**, use only the supplied links, and run the project build and check.
