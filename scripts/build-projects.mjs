@@ -283,7 +283,7 @@ function page(homepage, lang, project) {
   const description = escape(project?.[lang].summary ?? labels.intro);
   const social = project
     ? project.socialImage ?? { ...project.images[0], path: project.images[0].src }
-    : { path: "/assets/img/og-{lang}.png", width: 1200, height: 630, alt: { nb: "polok. Apper, verktøy og IT. Jurek Polok, personlig nettside og portefølje.", en: "polok. Apps, tools and IT. Jurek Polok, personal website and portfolio." } };
+    : { path: "/assets/img/og-{lang}.png", width: 1200, height: 630, alt: { nb: "polok. Velkommen – se hva jeg har laget. Bli kjent med meg, eller ta kontakt.", en: "polok. Welcome – see what I’ve made. Get to know me, or get in touch." } };
   const canonical = origin + route(lang, slug);
   return `<!doctype html>
 ${generatedMarker} Edit content/projects/ or the generator. -->
