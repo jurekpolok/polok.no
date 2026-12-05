@@ -1,6 +1,6 @@
 # polok.no
 
-The Polok portfolio uses static HTML, CSS and a little JavaScript. The project generator writes pages to `public/` ahead of deployment. The site has no framework or runtime dependencies. Wrangler handles deployment.
+The Polok portfolio uses static HTML, CSS and a little JavaScript. The project generator writes pages to `public/` ahead of deployment. The site has no framework or runtime dependencies. GitHub Pages hosts it.
 
 Design: the Polok IT Consulting design system (paper, ink, brass, IBM Plex Sans). Decisions and the three directions considered are in [`docs/superpowers/specs/2026-09-28-polok-website-design.md`](docs/superpowers/specs/2026-09-28-polok-website-design.md).
 
@@ -19,13 +19,13 @@ public/                 web root, deploy this folder
   assets/fonts/         IBM Plex Sans, variable woff2 (OFL)
   assets/img/           Open Graph images and the portrait
   favicon.svg, favicon.ico, apple-touch-icon.png, robots.txt, sitemap.xml
+  CNAME                 the custom domain GitHub Pages serves the site on (polok.no)
 content/projects/       one manifest per project with copy and screenshots for both languages
 scripts/build-projects.mjs  regenerates project pages, homepage previews and sitemap
 concepts/               throwaway prototypes of the two other directions
 docs/                   design spec
-wrangler.jsonc          Cloudflare Workers: deploys public/ as static assets
-.node-version           the Node.js the Cloudflare build runs wrangler on
-package.json            wrangler, pinned; package-lock.json pins everything it pulls in
+.github/workflows/pages.yml  checks the generated pages and publishes public/ to GitHub Pages
+package.json            the scripts, and playwright-core (pinned) for the cover maker
 ```
 
 ## Preview locally
@@ -72,7 +72,7 @@ npm run projects:build
 npm run projects:check
 ```
 
-The build checks translations, link formats, and screenshot files. It updates both detail pages, both project listings, the homepages, next-project links, and the sitemap. Deleting or unpublishing a manifest removes its generated detail pages on the next build. Run the build after changes to the shared homepage header, language picker, or theme setup as well. Commit the manifest, images, and generated changes together. Cloudflare still serves `public/` directly.
+The build checks translations, link formats, and screenshot files. It updates both detail pages, both project listings, the homepages, next-project links, and the sitemap. Deleting or unpublishing a manifest removes its generated detail pages on the next build. Run the build after changes to the shared homepage header, language picker, or theme setup as well. Commit the manifest, images, and generated changes together. GitHub Pages serves `public/` as it is; the deploy stops if the generated pages are out of date.
 
 ### Pictures beside the story
 
@@ -113,7 +113,7 @@ Then run `npm run cover -- <slug>`. It needs Google Chrome, and writes `public/a
 
 ### Caching
 
-`public/_headers` tells Cloudflare how long browsers keep each file. The stylesheet, scripts and fonts are kept for a year, pictures for a day, and pages are always checked. Because the stylesheet and scripts are kept so long, every page asks for them with a fingerprint of their content (`site.css?v=…`). Run `npm run projects:build` after changing `site.css` or a script, or the pages keep pointing at the old copy; `npm run projects:check` catches it.
+GitHub Pages sets the caching itself: browsers keep every file for 10 minutes, and it cannot be changed per file. Every page still asks for the stylesheet and scripts with a fingerprint of their content (`site.css?v=…`), so a changed file reaches visitors at once instead of after the 10 minutes. Run `npm run projects:build` after changing `site.css` or a script, or the pages keep pointing at the old copy; `npm run projects:check` catches it, and so does the deploy.
 
 For an AI coding assistant, use a prompt like:
 
@@ -123,10 +123,11 @@ The polok.no screenshots show the site as it was in December 2026, in dark mode 
 
 ## Deploy
 
-Any static host works. Point it at `public/` as the publish directory:
+GitHub Pages hosts the site. Every push to `main` runs `.github/workflows/pages.yml`: it checks that the generated pages are up to date (`node scripts/build-projects.mjs --check`) and publishes `public/` as it is. Nothing is built on the server. A deploy can also be started by hand under Actions → Deploy to GitHub Pages → Run workflow.
 
-- Cloudflare Workers (the Git integration, deploy command `npx wrangler deploy`): `wrangler.jsonc` in the root uploads `public/` as static assets. Its `name` must match the Worker's name in the dashboard. `workers_dev: false` keeps the site off `polok-no.<subdomain>.workers.dev`, and `preview_urls: false` off the workers.dev address each version and branch would get; polok.no is a custom domain set in the dashboard (Settings → Domains & Routes), which wrangler leaves alone while `wrangler.jsonc` lists no routes. `.node-version` pins the Node.js the build runs on to 24.22.1, which fixes CVE-2026-111497; the build image's default (24.18.0 when this was written) does not. Pinned, it no longer follows the build image's updates, so raise it when Node.js puts out a security release. The build installs `wrangler` from `package-lock.json` (4.152.0 and every package under it, each with a checksum), so `npx wrangler deploy` runs that copy, not the latest from npm. To move to a new version, run `npm install --save-exact --save-dev wrangler@<version>` and commit both files. `allowScripts` in `package.json` keeps the install scripts of `esbuild` and `workerd` off; neither is needed, as their binaries come in their own packages.
-- Cloudflare Pages / Netlify / Vercel: build command empty, output directory `public`.
-- GitHub Pages: deploy `public/` with a Pages workflow (branch deploys only serve `/` or `/docs`).
+- Repository settings → Pages: Source is "GitHub Actions", the custom domain is `polok.no`, and "Enforce HTTPS" is on.
+- `public/CNAME` holds the domain. Keep it: a deploy without it drops the custom domain.
+- DNS is at Domeneshop. `polok.no` has the four GitHub Pages A records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and AAAA records (2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153), and `www` is a CNAME to `jurekpolok.github.io`, which GitHub sends on to polok.no.
+- Folders are served with a trailing slash (`/projects/` → `projects/index.html`); GitHub redirects `/projects` to `/projects/`.
 
 Canonical URLs, sitemap and Open Graph tags assume `https://polok.no/`.

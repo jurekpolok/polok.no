@@ -2,20 +2,12 @@
   "name": "polok-no",
   "private": true,
   "devDependencies": {
-    "playwright-core": "1.65.1",
-    "wrangler": "4.165.0"
-  },
-  "allowScripts": {
-    "esbuild": false,
-    "workerd": false
+    "playwright-core": "1.65.1"
   },
   "scripts": {
     "project:new": "node scripts/new-project.mjs",
     "projects:build": "node scripts/build-projects.mjs",
     "projects:check": "node scripts/build-projects.mjs --check",
     "cover": "node scripts/make-cover.mjs"
-  },
-  "overrides": {
-    "ws": "8.23.0"
   }
 }

@@ -358,8 +358,8 @@ ${sitemap.join("\n")}
 </urlset>
 `);
 
-// Every page asks for the stylesheet and scripts with a fingerprint of their content (site.css?v=…), so browsers can keep
-// them for a year (public/_headers) and still fetch a new copy the moment a file changes.
+// Every page asks for the stylesheet and scripts with a fingerprint of their content (site.css?v=…), so browsers fetch a
+// new copy the moment a file changes instead of keeping a cached one.
 const fingerprints = new Map();
 const fingerprint = async (asset) => {
   if (!fingerprints.has(asset)) {
