@@ -61,6 +61,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/m365-ideelle/"/>
   </url>
   <url>
+    <loc>https://polok.no/projects/sikkerhetsopplaering/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/sikkerhetsopplaering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/sikkerhetsopplaering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/sikkerhetsopplaering/"/>
+  </url>
+  <url>
+    <loc>https://polok.no/en/projects/sikkerhetsopplaering/</loc>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/sikkerhetsopplaering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/sikkerhetsopplaering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://polok.no/projects/sikkerhetsopplaering/"/>
+  </url>
+  <url>
     <loc>https://polok.no/projects/sharepoint-manager/</loc>
     <xhtml:link rel="alternate" hreflang="nb" href="https://polok.no/projects/sharepoint-manager/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://polok.no/en/projects/sharepoint-manager/"/>
