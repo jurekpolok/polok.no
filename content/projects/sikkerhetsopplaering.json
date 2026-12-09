@@ -1,0 +1,114 @@
+{
+  "slug": "sikkerhetsopplaering",
+  "title": "Bespoke security awareness training",
+  "draft": true,
+  "featured": true,
+  "category": "guide",
+  "order": 0.56,
+  "links": {},
+  "images": [
+    {
+      "src": "cover-1440.webp",
+      "small": "cover-720.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Mørkt åpningslysbilde med tittelen «Security in the age of AI».",
+        "en": "Dark opening slide titled “Security in the age of AI”."
+      },
+      "caption": {
+        "nb": "Åpningsbildet fra den engelskspråklige sikkerhetsopplæringen.",
+        "en": "The opening slide from the security awareness session."
+      }
+    },
+    {
+      "src": "threats-1440.webp",
+      "small": "threats-720.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Lysbilde med fire eksempler fra offentlige kilder på phishing, stemmekloning og hvordan sikkerhetsbrudd startet.",
+        "en": "Slide with four examples from public sources about phishing, voice cloning and how breaches started."
+      },
+      "caption": {
+        "nb": "Offentlige studier og eksempler satte tilpasset phishing og stemmekloning i sammenheng.",
+        "en": "Public studies and examples put personalised phishing and voice cloning in context."
+      }
+    },
+    {
+      "src": "tasks-1440.webp",
+      "small": "tasks-720.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Lysbilde med tre øvelser og en nedtelling på ti minutter.",
+        "en": "Slide with three exercises and a ten-minute timer."
+      },
+      "caption": {
+        "nb": "Deltakerne lette etter falske meldinger, valgte den tryggeste innloggingen og øvde på passordhåndtering.",
+        "en": "Participants looked for fake messages, picked the safest sign-in and practised using a password manager."
+      }
+    },
+    {
+      "src": "logins-1440.webp",
+      "small": "logins-720.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Tre kort sammenligner passord, passord med flerfaktorautentisering og passnøkler.",
+        "en": "Three cards compare passwords, passwords with multi-factor authentication and passkeys."
+      },
+      "caption": {
+        "nb": "Tre innloggingsmetoder og hvordan de står imot phishing.",
+        "en": "Three ways to sign in and how they hold up against phishing."
+      }
+    },
+    {
+      "src": "passkey-1440.webp",
+      "small": "passkey-720.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Diagram av en enhet som svarer på en forespørsel fra riktig nettadresse og avviser en annen adresse.",
+        "en": "Diagram of a device answering a challenge from the correct web address and rejecting a different address."
+      },
+      "caption": {
+        "nb": "Eksempeladresser viser hvorfor en passnøkkel bare virker på riktig nettsted.",
+        "en": "Example addresses show why a passkey only works on the correct site."
+      }
+    }
+  ],
+  "storyImages": {
+    "problem": 1,
+    "solution": 3,
+    "decision": 2,
+    "result": {
+      "src": "recap-1440.webp",
+      "small": "recap-720.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": {
+        "nb": "Oppsummeringslysbilde om å stoppe opp og sjekke, melde fra raskt, bruke passordhåndtering og la oppdateringer kjøre.",
+        "en": "Recap slide about pausing to check, reporting quickly, using a password manager and letting updates run."
+      }
+    }
+  },
+  "nb": {
+    "summary": "En times skreddersydd sikkerhetsopplæring for et lite programvareselskap om hvordan KI har endret trusselbildet, med mobiloppgaver og eksempler fra utviklernes hverdag.",
+    "type": "Opplæring",
+    "status": "Gjennomført",
+    "problem": "Et lite programvareselskap hadde de tekniske sikkerhetstiltakene i Microsoft 365 på plass. Utviklerteamet trengte å kjenne igjen individuelt tilpasset phishing, klonede stemmer og angrep som kommer raskere enn før. Et standardkurs passet dårlig til arbeidsdagen deres.",
+    "solution": "Jeg laget opplæringen fra bunnen av med eksempler fra utviklernes hverdag. Vi gikk gjennom hvordan KI har endret trusselbildet, hvordan man melder phishing i Outlook, veien fra passord til passnøkler og hvordan teamet bruker passordhåndtereren. Vi avsluttet med øvelser, en gjennomgang av svarene og spørsmål.",
+    "decision": "Jeg bygde presentasjonen som en animert nettside med presentatørvisning, tidtaking per lysbilde og manus i notatene. Deltakerne åpnet øvelsene på mobilen via en QR-kode. De lette etter falske meldinger i stadig vanskeligere runder og valgte den tryggeste innloggingen. Svarene kom rett inn i presentasjonen, og jeg viste også passordhåndtereren live.",
+    "result": "Jeg holdt opplæringen på engelsk over Zoom i desember 2026. Deltakerne fikk et kursnotat etterpå."
+  },
+  "en": {
+    "summary": "A one-hour security awareness session for a small software company on how AI has changed security threats, with phone exercises and examples from the developers’ everyday work.",
+    "type": "Training",
+    "status": "Completed",
+    "problem": "A small software company already had technical safeguards in place in Microsoft 365. The development team needed to recognise personalised phishing, cloned voices and attacks that move faster than before. An off-the-shelf course was a poor fit for their day-to-day work.",
+    "solution": "I built the session from scratch around examples from the developers’ work. We covered how AI has changed security threats, how to report phishing in Outlook, the move from passwords to passkeys and how the team uses its password manager. We finished with exercises, a review of the answers and questions.",
+    "decision": "I built the presentation as an animated web page with a presenter view, a timer for each slide and a script in the notes. Participants opened the exercises on their phones via a QR code. They looked for fake messages in increasingly difficult rounds and picked the safest sign-in. Their answers appeared in the presentation, and I also demonstrated the password manager live.",
+    "result": "I delivered the session in English over Zoom in December 2026. Participants received a handout afterwards."
+  }
+}
